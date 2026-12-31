@@ -6,8 +6,8 @@ Last full run: 30 December 2026. Xcode 26.2 (17C52), iOS 26.2 simulators, source
 
 | App | Tests | Passed | Failed | Skipped | Result bundles in `.build/verification` |
 | --- | --- | --- | --- | --- | --- |
-| AfterlifeLocal | 108 unit, 12 UI | 120 | 0 | 0 | `AfterlifeLocal-split1-1798666167`, `AfterlifeLocal-split2-1798666167` |
-| AfterlifeConnected | 115 unit, 2 UI | 117 | 0 | 0 | `AfterlifeConnected-split1-1798666645`, `AfterlifeConnected-split2-1798666645` |
+| AfterlifeLocal | 108 unit, 12 UI | 120 | 0 | 0 | `AfterlifeLocal-split1-1798676274`, `AfterlifeLocal-split1-1798676780` |
+| AfterlifeConnected | 115 unit, 2 UI | 117 | 0 | 0 | `AfterlifeConnected-split1-1798676698`, `AfterlifeConnected-split1-1798677266` |
 
 The Connected unit tests are the same 108 plus 7 of its own. Debug and Release builds of both apps succeed with no warnings.
 
