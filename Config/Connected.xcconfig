@@ -1,0 +1,7 @@
+// AfterlifeConnected: Family Controls, App Group, report extension and widget.
+#include "App.xcconfig"
+PRODUCT_BUNDLE_IDENTIFIER = $(AFTERLIFE_BUNDLE_PREFIX).afterlife.connected
+PRODUCT_NAME = AfterlifeConnected
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) CONNECTED
+CODE_SIGN_ENTITLEMENTS = Config/Connected.entitlements
+AFTERLIFE_URL_SCHEME = afterlife-connected

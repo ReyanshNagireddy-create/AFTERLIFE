@@ -1,0 +1,1812 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {},
+    "%@ You can still add a reflection." : {},
+    "%@ across %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ across %2$@"
+          }
+        }
+      }
+    },
+    "%@ couldn’t be read. Nothing was removed from storage. Export a backup before changing anything." : {},
+    "%@ energy" : {},
+    "%@ hr" : {},
+    "%@ in this range" : {},
+    "%@ in total. The most was %@ on %@. Nothing was recorded on %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ in total. The most was %2$@ on %3$@. Nothing was recorded on %4$@."
+          }
+        }
+      }
+    },
+    "%@ of “%@”" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of “%2$@”"
+          }
+        }
+      }
+    },
+    "%@ on the weekdays you chose, ending %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ on the weekdays you chose, ending %2$@."
+          }
+        }
+      }
+    },
+    "%@ percentage points" : {},
+    "%@ was ahead by %@ minutes at the median" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ was ahead by %2$@ minutes at the median"
+          }
+        }
+      }
+    },
+    "%@ was ahead by %@ percentage points" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ was ahead by %2$@ percentage points"
+          }
+        }
+      }
+    },
+    "%@ you chose to spend" : {},
+    "%@ × %@ that match" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ × %2$@ that match"
+          }
+        }
+      }
+    },
+    "%@ × %@ × %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ × %2$@ × %3$@"
+          }
+        }
+      }
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@, %@ a week" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@ a week"
+          }
+        }
+      }
+    },
+    "%@, routine %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, routine %2$@"
+          }
+        }
+      }
+    },
+    "%@. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@. %2$@"
+          }
+        }
+      }
+    },
+    "%@. The horizon has one line for each." : {},
+    "%@: %@. %@: %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@. %3$@: %4$@."
+          }
+        }
+      }
+    },
+    "%lld days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld min" : {},
+    "%lld minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minute"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minutes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld moments" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld moment"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld moments"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld moments this week" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld moment this week"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld moments this week"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$@"
+          }
+        }
+      }
+    },
+    "%lld of %@ recorded" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$@ recorded"
+          }
+        }
+      }
+    },
+    "%lld of %@ recorded." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$@ recorded."
+          }
+        }
+      }
+    },
+    "%lld of %@ so far" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$@ so far"
+          }
+        }
+      }
+    },
+    "%lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld recorded days" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %#@total@"
+          },
+          "substitutions" : {
+            "total" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg recorded day"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg recorded days"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of %lld saved memories" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %#@total@"
+          },
+          "substitutions" : {
+            "total" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg saved memory"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg saved memories"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of the %lld moments you rated felt worth your time." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of the %#@total@ you rated felt worth your time."
+          },
+          "substitutions" : {
+            "total" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg moment"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg moments"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld photos" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photo"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld points" : {},
+    "%lld records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld record"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld records"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld sessions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld session"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld sessions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld times" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld time"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld times"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld weeks" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld week"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld weeks"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld wk" : {},
+    "0 min" : {},
+    "15 minutes or less" : {},
+    "28 days" : {},
+    "7 days" : {},
+    "= %@, or %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "= %1$@, or %2$@"
+          }
+        }
+      }
+    },
+    "? means nothing was written down, which isn’t the same as zero." : {},
+    "A" : {},
+    "A comparison needs at least five recorded days for each routine and 70% of planned days." : {},
+    "A daily nudge to pick something" : {},
+    "A few things worth keeping" : {},
+    "A first, then B" : {},
+    "A milestone you chose" : {},
+    "A moment to remember" : {},
+    "A note from you" : {},
+    "A note from you is ready" : {},
+    "A note you wrote is ready to open" : {},
+    "A photo inside it is damaged or has an unexpected name." : {},
+    "A photo, a sentence, or both. It stays on this phone." : {},
+    "A plan you can change anytime" : {},
+    "A projection is arithmetic, not a prediction. It’s never added to what you’ve logged." : {},
+    "A quiet horizon so far this week" : {},
+    "A quiet horizon so far this week, %@" : {},
+    "A rough idea is enough." : {},
+    "A short look back, whenever you like." : {},
+    "A silent video, about %lld seconds long." : {},
+    "A small first action" : {},
+    "A yes or no question" : {},
+    "About how long" : {},
+    "Activities" : {},
+    "Activities you rated" : {},
+    "Activity" : {},
+    "Activity deleted." : {},
+    "Add" : {},
+    "Add 5 min" : {},
+    "Add a few milestones you’d be glad to reach." : {},
+    "Add a goal" : {},
+    "Add a goal and you can see what a few small sessions a week would add up to." : {},
+    "Add a memory" : {},
+    "Add a note or photo" : {},
+    "Add a photo" : {},
+    "Add an approximate time" : {},
+    "Add an estimate when you want to think about how you use your phone. It never counts toward activity minutes." : {},
+    "Add milestone" : {},
+    "Add phone time" : {},
+    "Add to plan" : {},
+    "Add your own" : {},
+    "Add your own activity" : {},
+    "Added" : {},
+    "Adjusted plan" : {},
+    "After %@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "After %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "Afterlife can’t open your records" : {},
+    "Afterlife compares things only after six days on each side, across three weeks. If you’re curious sooner, an experiment is a fairer test." : {},
+    "Afterlife orders ideas on this phone using your goals, your choices and your own “worth your time” answers. Older answers count less: half as much after 28 days." : {},
+    "Afterlife’s own reminders stay out of quiet hours. iOS may deliver them a little late." : {},
+    "Afternoon" : {},
+    "All days are in" : {},
+    "Already on this phone: %@. You won’t get doubles." : {},
+    "Another idea" : {},
+    "Answer by hand" : {},
+    "Answers and edits" : {},
+    "Answers before %@ no longer affect suggestions." : {},
+    "Any energy" : {},
+    "Any finished activity logged to “%@”." : {},
+    "Any week, month or year" : {},
+    "Anything already logged keeps its name and minutes." : {},
+    "Anywhere" : {},
+    "Appearance" : {},
+    "Archive" : {},
+    "Archive goal" : {},
+    "Archived" : {},
+    "Archived." : {},
+    "Archiving keeps all of its history." : {},
+    "Area" : {},
+    "Around" : {},
+    "Arrives when the timer you started ends, at any hour." : {},
+    "Assemble a collection" : {},
+    "At a set time" : {},
+    "At least" : {},
+    "At most each day" : {},
+    "Away" : {},
+    "B" : {},
+    "B compared with A" : {},
+    "B compared with A, median" : {},
+    "Back" : {},
+    "Backup" : {},
+    "Backup restored." : {},
+    "Backup saved." : {},
+    "Before and after. Without random days, other changes could explain a difference." : {},
+    "Before school or work" : {},
+    "Before you started" : {},
+    "Both sides feel looser." : {},
+    "Browsing" : {},
+    "Build" : {},
+    "Build the ugliest version that works" : {},
+    "By hand" : {},
+    "By week" : {},
+    "Call a friend you miss" : {},
+    "Cancel" : {},
+    "Certain days only" : {},
+    "Challenge" : {},
+    "Challenge deleted." : {},
+    "Challenges" : {},
+    "Change the question or measure" : {},
+    "Changing the question starts a new version. What you’ve recorded stays with the old one." : {},
+    "Check in when you’re ready" : {},
+    "Choose a photo" : {},
+    "Choose another photo" : {},
+    "Choose another place, or free up some space and try again." : {},
+    "Choose apps" : {},
+    "Choose from activities" : {},
+    "Choose one topic to know well" : {},
+    "Choose something to look ahead at" : {},
+    "Choose the highlight" : {},
+    "Choose three movements you know" : {},
+    "Choose up to three." : {},
+    "Choose what to include" : {},
+    "Chosen milestone" : {},
+    "Chosen photo" : {},
+    "Clear your workspace" : {},
+    "Close" : {},
+    "Come back five times" : {},
+    "Compare" : {},
+    "Complete five build sessions" : {},
+    "Complete five study sessions" : {},
+    "Complete three photo walks" : {},
+    "Confirmed minutes by day" : {},
+    "Connect Screen Time" : {},
+    "Connecting" : {},
+    "Continue" : {},
+    "Counted so far" : {},
+    "Counts" : {},
+    "Counts toward" : {},
+    "Create" : {},
+    "Creating" : {},
+    "Current plan" : {},
+    "Custom" : {},
+    "Custom time" : {},
+    "Custom, %@" : {},
+    "Dance to three songs" : {},
+    "Dark" : {},
+    "Date" : {},
+    "Day" : {},
+    "Days" : {},
+    "Days to include" : {},
+    "Days you did it" : {},
+    "Days you haven’t reached count as not recorded." : {},
+    "Decide later" : {},
+    "Decided on the spot" : {},
+    "Declined" : {},
+    "Delete" : {},
+    "Delete activity" : {},
+    "Delete entry" : {},
+    "Delete experiment" : {},
+    "Delete goal" : {},
+    "Delete goal and history" : {},
+    "Delete goal, keep history" : {},
+    "Delete reflection" : {},
+    "Delete this challenge?" : {},
+    "Delete this entry?" : {},
+    "Delete this experiment?" : {},
+    "Delete this memory?" : {},
+    "Delete this note?" : {},
+    "Delete this reflection?" : {},
+    "Delete “%@”?" : {},
+    "Deleted activity" : {},
+    "Describe what you want to build" : {},
+    "Design your own" : {},
+    "Details and options" : {},
+    "Did it feel easier?" : {},
+    "Did you follow the routine?" : {},
+    "Did you start within 15 minutes of the time you picked?" : {},
+    "Did you start your plan within 15 minutes of the time you picked?" : {},
+    "Disconnect Screen Time" : {},
+    "Disconnected. Your app choices were cleared." : {},
+    "Dismiss" : {},
+    "Do a comfortable number of each" : {},
+    "Do an easy strength circuit" : {},
+    "Do nothing on purpose" : {},
+    "Do shorter practice blocks feel more worthwhile?" : {},
+    "Does a phone-free first 15 minutes after school help me start my plan?" : {},
+    "Does a two-minute setup help me start?" : {},
+    "Does starting with a written first step help?" : {},
+    "Does … help me …?" : {},
+    "Done" : {},
+    "Don’t log" : {},
+    "Drawn by iOS from Screen Time. Afterlife can’t read, save or learn from these numbers." : {},
+    "Each day counts once. %@. The days, moods and tasks may differ, so this doesn’t show that one caused the other." : {},
+    "Each session" : {},
+    "Each week" : {},
+    "Each weekday is split between A and B, so neither gets all the easy days." : {},
+    "Earlier answers" : {},
+    "Edit" : {},
+    "Edit activity" : {},
+    "Edit challenge" : {},
+    "Edit entry" : {},
+    "Edit from here" : {},
+    "Edit goal" : {},
+    "Edit memory" : {},
+    "Edit note" : {},
+    "Edit or change the date" : {},
+    "Edit path" : {},
+    "Edit plan" : {},
+    "Edited %@" : {},
+    "Edits this entry" : {},
+    "End early" : {},
+    "End now" : {},
+    "End this experiment?" : {},
+    "Ends" : {},
+    "Energy" : {},
+    "Energy it needs" : {},
+    "Entertainment" : {},
+    "Entries" : {},
+    "Entry deleted." : {},
+    "Entry updated." : {},
+    "Erase" : {},
+    "Erase everything" : {},
+    "Erase everything?" : {},
+    "Evening" : {},
+    "Every question has an attempt." : {},
+    "Everything recorded is kept. Days you haven’t reached yet will move to later dates." : {},
+    "Everything stays on this phone. There’s no account and no server." : {},
+    "Exit sample" : {},
+    "Exit the sample to restore a backup." : {},
+    "Experiment check-ins" : {},
+    "Experiment deleted." : {},
+    "Experiment paused. Everything recorded is kept." : {},
+    "Experiment resumed." : {},
+    "Experiment started. The order is set and won’t change." : {},
+    "Experiments" : {},
+    "Explain it to someone" : {},
+    "Explain one idea in three sentences" : {},
+    "Explore a sample week" : {},
+    "Export a backup" : {},
+    "Felt worth my time" : {},
+    "Filled in from your session. Change it if it’s wrong." : {},
+    "Find a route or routine you enjoy" : {},
+    "Find an activity" : {},
+    "Finish" : {},
+    "Finish my side project" : {},
+    "Finish one full practice set" : {},
+    "Finish one piece" : {},
+    "Finished" : {},
+    "First finished experiment" : {},
+    "First frame I’d print" : {},
+    "First name (optional)" : {},
+    "First reflection" : {},
+    "First saved memory" : {},
+    "Firsts" : {},
+    "Fits your %@ and your goal, “%@”." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Fits your %1$@ and your goal, “%2$@”."
+          }
+        }
+      }
+    },
+    "Fits your %@." : {},
+    "Fits your %@. Rest counts too." : {},
+    "Fix one annoying little thing" : {},
+    "Follow-through" : {},
+    "For later" : {},
+    "For the end of the project" : {},
+    "For the week ahead" : {},
+    "Forget" : {},
+    "Forget learned preferences" : {},
+    "Forget learned preferences?" : {},
+    "Format" : {},
+    "Free up some space and try again." : {},
+    "Friends" : {},
+    "From" : {},
+    "From your memories" : {},
+    "From “%@”" : {},
+    "Future" : {},
+    "Games" : {},
+    "Get better at my sport" : {},
+    "Get comfortable with biology" : {},
+    "Get one part working" : {},
+    "Get started" : {},
+    "Go back to see the others." : {},
+    "Goal" : {},
+    "Goal archived. Its history stays." : {},
+    "Goal restored." : {},
+    "Goals" : {},
+    "Got a little time today?" : {},
+    "Has a photo" : {},
+    "Here’s one to try" : {},
+    "Hidden" : {},
+    "Hidden." : {},
+    "Hidden. You can bring it back in Activities." : {},
+    "Hide" : {},
+    "Hide table" : {},
+    "Hide this idea" : {},
+    "Hide timer" : {},
+    "High" : {},
+    "Home" : {},
+    "Hours" : {},
+    "How days are chosen" : {},
+    "How did it go?" : {},
+    "How it went" : {},
+    "How long is it, usually?" : {},
+    "How much energy do you have then?" : {},
+    "How suggestions have worked out" : {},
+    "I decide" : {},
+    "I have" : {},
+    "I have…" : {},
+    "Image" : {},
+    "In progress" : {},
+    "In progress." : {},
+    "Include my own words" : {},
+    "Include photos" : {},
+    "Insights" : {},
+    "Invite someone" : {},
+    "It belongs to your goal, “%@”, which you set to %@ priority." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "It belongs to your goal, “%1$@”, which you set to %2$@ priority."
+          }
+        }
+      }
+    },
+    "It contains %@ twice, so it may have been edited." : {},
+    "It does one thing, once." : {},
+    "It exists from beginning to end, however rough." : {},
+    "It isn’t an Afterlife backup." : {},
+    "It isn’t linked to one of your goals." : {},
+    "It no longer annoys you." : {},
+    "It takes one tap." : {},
+    "It usually takes %@. You have %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "It usually takes %1$@. You have %2$@."
+          }
+        }
+      }
+    },
+    "It varies" : {},
+    "It was made with a newer version of Afterlife." : {},
+    "It was made with a newer version. Update Afterlife, then try again." : {},
+    "Its dates don’t make sense." : {},
+    "Its minutes leave your totals, charts and skill path. Linked memories stay." : {},
+    "Its text is missing, too long or contains hidden characters." : {},
+    "Its words and Afterlife’s copy of the photo are removed. The original in Photos stays." : {},
+    "Its words are removed from this phone. This can’t be undone." : {},
+    "It’s done when…" : {},
+    "It’s done when… (optional)" : {},
+    "It’s finished. How did it go?" : {},
+    "It’s kept out of sight until then, but it isn’t locked. You can still edit it, and so could anyone using your unlocked phone." : {},
+    "It’s kept out of sight until this day, but it isn’t locked or encrypted separately." : {},
+    "It’s larger than 80 MB. Try a smaller copy." : {},
+    "It’s larger than Afterlife can read." : {},
+    "It’s removed from this phone, along with any photo in it. This can’t be undone." : {},
+    "It’s too large. Try again without photos." : {},
+    "Join" : {},
+    "Joining adds it to your Memories tab. The person who invited you won’t know, and nothing you log is sent to them." : {},
+    "Keep A" : {},
+    "Keep B" : {},
+    "Keep a routine" : {},
+    "Keep both easy and safe. This isn’t for medicine, food, sleep or anything risky." : {},
+    "Keep going" : {},
+    "Keep going 5 min" : {},
+    "Keep in touch" : {},
+    "Keep it" : {},
+    "Keep one" : {},
+    "Keep routine %@" : {},
+    "Keep something from today" : {},
+    "Kind of app" : {},
+    "Last week is ready" : {},
+    "Last week’s recap is ready" : {},
+    "Learn some Spanish" : {},
+    "Learn to make things" : {},
+    "Learned preferences cleared." : {},
+    "Learning" : {},
+    "Leave empty for a one-time plan." : {},
+    "Leave empty if it works anywhere." : {},
+    "Let go" : {},
+    "Let go." : {},
+    "Lie down with your eyes closed" : {},
+    "Light" : {},
+    "Listen to one side of an album" : {},
+    "Log an activity" : {},
+    "Logged %@." : {},
+    "Logged activities" : {},
+    "Logged so far: %@" : {},
+    "Longer than 15 minutes" : {},
+    "Look ahead" : {},
+    "Look at the first ten photos before you decide it wasn’t worth it." : {},
+    "Look back" : {},
+    "Look for glass, water or metal" : {},
+    "Low" : {},
+    "Made" : {},
+    "Make a little more room for what matters." : {},
+    "Make a snack to share" : {},
+    "Make a warm drink and finish it" : {},
+    "Make something five times" : {},
+    "Make this my chosen milestone" : {},
+    "Make this my plan" : {},
+    "Make time for someone three times" : {},
+    "Make video" : {},
+    "Making your video" : {},
+    "Mark %@ as done" : {},
+    "Mark as not reached" : {},
+    "Mark as reached" : {},
+    "Mark the part you were unsure about" : {},
+    "Match phone" : {},
+    "Measure" : {},
+    "Median of %@" : {},
+    "Medium" : {},
+    "Memories" : {},
+    "Memories only" : {},
+    "Memory" : {},
+    "Memory deleted." : {},
+    "Messages" : {},
+    "Milestone" : {},
+    "Minutes" : {},
+    "Minutes spent" : {},
+    "Missing: %@. A missing day is left out, never counted as a no." : {},
+    "Months" : {},
+    "More choices" : {},
+    "More, if you like" : {},
+    "Morning" : {},
+    "Move" : {},
+    "Move closer than feels natural" : {},
+    "Move down" : {},
+    "Move most days" : {},
+    "Move ten times" : {},
+    "Move three times" : {},
+    "Move to today" : {},
+    "Move to tomorrow" : {},
+    "Move up" : {},
+    "Moved to %@." : {},
+    "Moved to today." : {},
+    "Name one thing to make time for" : {},
+    "Name this plan" : {},
+    "New activity" : {},
+    "New challenge" : {},
+    "New experiment" : {},
+    "New goal" : {},
+    "New memory" : {},
+    "New version" : {},
+    "Next" : {},
+    "Night" : {},
+    "No" : {},
+    "No confirmed minutes in this range." : {},
+    "No difference between A and B" : {},
+    "No fixed schedule" : {},
+    "No steps yet" : {},
+    "No thanks" : {},
+    "No time is saved. To keep what you’ve done, choose Finish instead." : {},
+    "None" : {},
+    "Normal" : {},
+    "Not enough to compare yet" : {},
+    "Not now" : {},
+    "Not recorded" : {},
+    "Not sure" : {},
+    "Not yet" : {},
+    "Note" : {},
+    "Note (optional)" : {},
+    "Note deleted." : {},
+    "Note to my future self" : {},
+    "Noted on %@. Other phone time isn’t included." : {},
+    "Notes to my future self" : {},
+    "Nothing" : {},
+    "Nothing else changed." : {},
+    "Nothing fits those choices" : {},
+    "Nothing has been deleted. This can happen right after a restart or when storage is full. Unlock your phone, free up some space, then try again." : {},
+    "Nothing noted" : {},
+    "Nothing planned, and that’s fine. Add something if it helps." : {},
+    "Nothing recorded here" : {},
+    "Nothing recorded in this range yet." : {},
+    "Nothing to do today" : {},
+    "Nothing was changed" : {},
+    "Nothing was erased" : {},
+    "Nothing written down" : {},
+    "Nothing yet" : {},
+    "Notice what restores you" : {},
+    "Notifications are off for Afterlife. Your choices here are kept and start working if you turn them on." : {},
+    "OK" : {},
+    "On this phone" : {},
+    "Once you log or save something from these days, there’s something to look back on." : {},
+    "One 10-minute block" : {},
+    "One 30-minute block" : {},
+    "One experiment runs at a time, so each result stays clear." : {},
+    "One small change" : {},
+    "One small thing" : {},
+    "One thing you came back to" : {},
+    "One thing you made time for" : {},
+    "Only what you need is in reach." : {},
+    "Open" : {},
+    "Open Afterlife to start." : {},
+    "Open Settings" : {},
+    "Open an invitation" : {},
+    "Open it" : {},
+    "Open on" : {},
+    "Opened" : {},
+    "Opens %@" : {},
+    "Opens %@, in %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Opens %1$@, in %2$@."
+          }
+        }
+      }
+    },
+    "Options" : {},
+    "Options for %@" : {},
+    "Or in your own words" : {},
+    "Or start from an example" : {},
+    "Organize practice clips" : {},
+    "Organize your practice clips" : {},
+    "Original restored." : {},
+    "Other" : {},
+    "Outcome" : {},
+    "Page %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Page %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Partly" : {},
+    "Past 7 days" : {},
+    "Patterns" : {},
+    "Pause" : {},
+    "Paused" : {},
+    "Paused. Pick it up whenever you like." : {},
+    "Permission is off. You can still add a reflection." : {},
+    "Personalize suggestions" : {},
+    "Personalized suggestions are off. Only your current choices count." : {},
+    "Phone time" : {},
+    "Phone time notes" : {},
+    "Phone time, self-reported" : {},
+    "Photo added" : {},
+    "Photograph a reflection" : {},
+    "Photos" : {},
+    "Pick a theme" : {},
+    "Pick one idea from this week" : {},
+    "Pick one thing, or choose rest." : {},
+    "Pick the apps or categories you want to see here." : {},
+    "Pick three photos for your collection" : {},
+    "Pick today’s start time" : {},
+    "Place" : {},
+    "Plan" : {},
+    "Plan for later" : {},
+    "Plan for today" : {},
+    "Plan for tomorrow" : {},
+    "Plan name" : {},
+    "Plan saved." : {},
+    "Plan the first step" : {},
+    "Planned after 5 pm" : {},
+    "Planned ahead" : {},
+    "Planned before 5 pm" : {},
+    "Planned for %@" : {},
+    "Planned for %@." : {},
+    "Play" : {},
+    "Play one round of something together" : {},
+    "Practice one movement skill" : {},
+    "Practice two songs" : {},
+    "Preview of the card" : {},
+    "Preview of the image" : {},
+    "Preview of the video" : {},
+    "Priority" : {},
+    "Progress comes from your records. If you edit or delete one, this updates to match." : {},
+    "Projected hours by week" : {},
+    "Put back in plan" : {},
+    "Put your phone in another room for the first 15 minutes" : {},
+    "Question" : {},
+    "Question each day: %@" : {},
+    "Quiet from" : {},
+    "Quiet until" : {},
+    "Random, in balanced pairs" : {},
+    "Range" : {},
+    "Reach something you’re proud of" : {},
+    "Read four pages without stopping" : {},
+    "Read how someone else solved it" : {},
+    "Read something just for fun" : {},
+    "Reading" : {},
+    "Recorded for today" : {},
+    "Reflection deleted." : {},
+    "Reflection saved." : {},
+    "Remind me" : {},
+    "Reminders" : {},
+    "Reminders are off for Afterlife" : {},
+    "Reminders never include your notes or activity names." : {},
+    "Remove" : {},
+    "Remove photo" : {},
+    "Removed from your plan." : {},
+    "Reorder" : {},
+    "Repeat on" : {},
+    "Repeat this test" : {},
+    "Repeats" : {},
+    "Replace" : {},
+    "Replace everything on this phone?" : {},
+    "Replace with this backup" : {},
+    "Replay" : {},
+    "Reset" : {},
+    "Rest" : {},
+    "Rest on purpose" : {},
+    "Rest on purpose three times" : {},
+    "Rest was the plan. Logged." : {},
+    "Rest without guilt" : {},
+    "Rest, then repeat once" : {},
+    "Restore" : {},
+    "Restore from a backup" : {},
+    "Restore goal" : {},
+    "Restore the original" : {},
+    "Restoring replaces everything currently in Afterlife. If anything goes wrong, your current records stay." : {},
+    "Results stay hidden until the end, so they can’t sway your answers." : {},
+    "Resume" : {},
+    "Return to it" : {},
+    "Reveal" : {},
+    "Reveal %@" : {},
+    "Review five vocabulary words" : {},
+    "Review my notes" : {},
+    "Rooftop light" : {},
+    "Routine" : {},
+    "Routine %@" : {},
+    "Routine A" : {},
+    "Routine B" : {},
+    "Same time as" : {},
+    "Sample data" : {},
+    "Save" : {},
+    "Save a copy of the raw file" : {},
+    "Save a moment together" : {},
+    "Save as a memory" : {},
+    "Save five photos you like" : {},
+    "Save for later" : {},
+    "Save minutes" : {},
+    "Save three results you like" : {},
+    "Saved memories" : {},
+    "Saved plan deleted." : {},
+    "Saved plans" : {},
+    "Say how it went" : {},
+    "Screen Time" : {},
+    "Screen Time isn’t available here" : {},
+    "See entries" : {},
+    "See experiments" : {},
+    "See people more often" : {},
+    "See the result" : {},
+    "See your Screen Time here" : {},
+    "Self-reported" : {},
+    "Send a photo that made you think of them" : {},
+    "Send someone a specific thank-you" : {},
+    "Sessions" : {},
+    "Set out tomorrow’s study materials" : {},
+    "Set time and see today’s routine" : {},
+    "Settings" : {},
+    "Seven evening walks" : {},
+    "Share" : {},
+    "Share how it’s going" : {},
+    "Share image" : {},
+    "Share invitation file" : {},
+    "Share progress" : {},
+    "Share video" : {},
+    "Show" : {},
+    "Show again" : {},
+    "Show all %lld" : {},
+    "Show as a list" : {},
+    "Show as a table" : {},
+    "Show as pages" : {},
+    "Show ideas for anywhere" : {},
+    "Show it to someone" : {},
+    "Show less" : {},
+    "Show my next plan in the widget" : {},
+    "Show the math" : {},
+    "Show your work to one person" : {},
+    "Shown in the last 90 days" : {},
+    "Similar activities at this time of day were worth it %lld of %lld times since %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Similar activities at this time of day were worth it %1$lld of %#@total@ since %3$@."
+          },
+          "substitutions" : {
+            "total" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg time"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg times"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Similar activities at this time of day: %lld worth it, %lld not." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Similar activities at this time of day: %1$lld worth it, %2$lld not."
+          }
+        }
+      }
+    },
+    "Simpler, but observational: anything else that changes halfway can look like an effect." : {},
+    "Sit outside for a few minutes" : {},
+    "Sketch the object nearest to you" : {},
+    "Skill path" : {},
+    "Skip" : {},
+    "Skipped" : {},
+    "Skipped." : {},
+    "Slow evenings" : {},
+    "Smallest difference that matters" : {},
+    "Social" : {},
+    "Some numbers or dates in it are impossible." : {},
+    "Someone else had some." : {},
+    "Someone new to it could follow your three sentences." : {},
+    "Something else" : {},
+    "Something went wrong while copying it. Your text is still here, so you can try again." : {},
+    "Somewhere quiet" : {},
+    "Spend two hours on it" : {},
+    "Spend two minutes getting your materials ready first" : {},
+    "Start" : {},
+    "Start %@" : {},
+    "Start a small tradition" : {},
+    "Start now" : {},
+    "Start the task" : {},
+    "Start the way you usually do" : {},
+    "Start time" : {},
+    "Start with a question" : {},
+    "Start without writing anything down" : {},
+    "Start “%@”" : {},
+    "Started or planned" : {},
+    "Started within 15 minutes" : {},
+    "Starting" : {},
+    "Starting this task from the experiment fills in the answer for you." : {},
+    "Starts" : {},
+    "Steps" : {},
+    "Steps, one per line (optional)" : {},
+    "Still want these?" : {},
+    "Stop" : {},
+    "Stop comparing" : {},
+    "Stop following this one" : {},
+    "Stop repeating" : {},
+    "Stop without logging" : {},
+    "Stop without logging?" : {},
+    "Storage didn’t respond. Restart your phone and try again." : {},
+    "Stretch your neck and shoulders" : {},
+    "Study" : {},
+    "Suggest a plan with a day and time" : {},
+    "Suggestions start fresh. Your activities, memories and charts stay exactly as they are." : {},
+    "Take a long walk somewhere green" : {},
+    "Take a short photo walk" : {},
+    "Take a slow shower or bath" : {},
+    "Take better photos" : {},
+    "Take one piece from start to rough finish" : {},
+    "Take the first step" : {},
+    "Take the stairs up and down once" : {},
+    "Talked the whole way home with Ana" : {},
+    "Task" : {},
+    "Ten minutes later it was gone." : {},
+    "Test it" : {},
+    "Text size, motion and contrast follow your phone’s Accessibility settings." : {},
+    "That change wasn’t saved" : {},
+    "That experiment was deleted." : {},
+    "That isn’t the same as nothing happening. You can still add something." : {},
+    "That note was deleted." : {},
+    "That photo couldn’t be loaded. You can still save." : {},
+    "That session ended while you were away. How much time should we log?" : {},
+    "That session was deleted." : {},
+    "That’s at least the difference you said would matter to you." : {},
+    "That’s smaller than the difference you said would matter to you." : {},
+    "The backup wasn’t made" : {},
+    "The backup wasn’t saved" : {},
+    "The cup is empty." : {},
+    "The file is damaged or incomplete." : {},
+    "The file is larger than an invitation should be." : {},
+    "The file isn’t a photo Afterlife can read." : {},
+    "The file isn’t a valid Afterlife invitation." : {},
+    "The file isn’t encrypted. It contains your notes, goals and answers, so keep it somewhere private. Screen Time choices are never included." : {},
+    "The file opens in Afterlife. It holds the title, activity and dates, and nothing about you." : {},
+    "The file wasn’t saved" : {},
+    "The image wasn’t saved" : {},
+    "The invitation has a real day in it." : {},
+    "The last song faded out." : {},
+    "The page has one finished outline." : {},
+    "The paragraph has an ending." : {},
+    "The photo couldn’t be downloaded. Check your connection to iCloud Photos, or choose another." : {},
+    "The photo wasn’t added" : {},
+    "The preview is exactly what you’ll share. Your words and photos stay out unless you add them." : {},
+    "The puddle outside the library" : {},
+    "The restore didn’t finish, so your current records were kept as they were." : {},
+    "The round finished." : {},
+    "The routine wasn’t fully followed on %@. Those days still count, which can make the two look more alike." : {},
+    "The sample is fictional and stays separate from anything you add." : {},
+    "The session behind this answer was deleted." : {},
+    "The step is small enough to start right away." : {},
+    "The test runs, passing or failing." : {},
+    "The third song ended." : {},
+    "The two routines" : {},
+    "The video didn’t finish. Nothing was shared." : {},
+    "The way you do it now" : {},
+    "The widget stays generic unless you turn this on. It never shows notes, photos or experiments." : {},
+    "There isn’t enough free space for a video. An image still works." : {},
+    "There’s nothing recorded for that week." : {},
+    "They’ve seen it." : {},
+    "This challenge has already ended." : {},
+    "This challenge was deleted" : {},
+    "This deletes every goal, activity, memory, photo and setting in Afterlife on this phone. It can’t be undone. Type ERASE to confirm." : {},
+    "This experiment was deleted" : {},
+    "This file can’t be restored" : {},
+    "This invitation can’t be opened" : {},
+    "This is a small personal test. It can point you somewhere, but chance alone could produce a difference like this." : {},
+    "This memory was deleted" : {},
+    "This note was deleted" : {},
+    "This one stays yours. Nothing expires." : {},
+    "This photo is missing" : {},
+    "This removes %@ and %lld answers. Activities you logged stay." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This removes %1$@ and %#@answers@. Activities you logged stay."
+          },
+          "substitutions" : {
+            "answers" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg answer"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg answers"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "This removes %lld planned items, %lld milestones and %lld saved plans. You can keep or delete its %lld logged activities. Its %lld memories stay either way." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This removes %#@plans@, %#@milestones@ and %#@scenarios@. You can keep or delete its %#@sessions@. Its %#@memories@ either way."
+          },
+          "substitutions" : {
+            "plans" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg planned item"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg planned items"
+                    }
+                  }
+                }
+              }
+            },
+            "milestones" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg milestone"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg milestones"
+                    }
+                  }
+                }
+              }
+            },
+            "scenarios" : {
+              "argNum" : 3,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg saved plan"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg saved plans"
+                    }
+                  }
+                }
+              }
+            },
+            "sessions" : {
+              "argNum" : 4,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg logged activity"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg logged activities"
+                    }
+                  }
+                }
+              }
+            },
+            "memories" : {
+              "argNum" : 5,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg memory stays"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg memories stay"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "This won’t repeat anymore." : {},
+    "Three different activities in a week" : {},
+    "Three photos are set aside together." : {},
+    "Time" : {},
+    "Time for A" : {},
+    "Time for B" : {},
+    "Time left" : {},
+    "Time spent" : {},
+    "Timeline" : {},
+    "Times you marked each one worth it. Answers fade: one from 28 days ago counts half as much as one from today." : {},
+    "Time’s up" : {},
+    "Title" : {},
+    "To" : {},
+    "Today" : {},
+    "Today is still in progress." : {},
+    "Today’s plan" : {},
+    "Tomorrow" : {},
+    "Too hard" : {},
+    "Too little information to compare" : {},
+    "Took the long route on purpose." : {},
+    "Try a shorter activity, add your own, or choose to rest. All three count." : {},
+    "Try again" : {},
+    "Try two ways of doing something, on days picked at random, and see which one suits you." : {},
+    "Two routines" : {},
+    "Type ERASE" : {},
+    "Under 1 min" : {},
+    "Undo" : {},
+    "Unplanned" : {},
+    "Unsure" : {},
+    "Upcoming" : {},
+    "Use a starting path" : {},
+    "Use this" : {},
+    "Use your own words. You can change this later." : {},
+    "Uses your own “worth your time” answers, on this phone only." : {},
+    "Usual time" : {},
+    "Usually takes" : {},
+    "Version %lld. The earlier version is kept under Finished." : {},
+    "Video" : {},
+    "Waited for the ripples to stop. The whole building was in it." : {},
+    "Walk and talk with someone" : {},
+    "Walk around the block" : {},
+    "Walk for ten minutes after dinner" : {},
+    "Was it worth your time?" : {},
+    "Watch" : {},
+    "Week" : {},
+    "Week starts on" : {},
+    "Weekend" : {},
+    "Weeks" : {},
+    "Welcome back. What fits today?" : {},
+    "What" : {},
+    "What counts" : {},
+    "What do you want to remember?" : {},
+    "What do you want to tell yourself?" : {},
+    "What it has learned" : {},
+    "What stood out?" : {},
+    "What to do" : {},
+    "What to keep in mind" : {},
+    "What was it for?" : {},
+    "What would you like more time for?" : {},
+    "What would you like to do?" : {},
+    "What would you like to make room for next week?" : {},
+    "What you’ll record" : {},
+    "When" : {},
+    "When a note to yourself opens" : {},
+    "When a session’s time is up" : {},
+    "When a weekly recap is ready" : {},
+    "When do you plan to start today?" : {},
+    "When do you usually have a little time?" : {},
+    "When you answer “Worth your time?” with yes or no, it shows up here." : {},
+    "Where it went" : {},
+    "Where it works" : {},
+    "Why this?" : {},
+    "Without a yes or no" : {},
+    "Work through one problem slowly" : {},
+    "Worth it %lld of %lld times" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Worth it %1$lld of %#@total@"
+          },
+          "substitutions" : {
+            "total" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg time"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg times"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Worth it: %@" : {},
+    "Worth your time, %@" : {},
+    "Worth your time, all areas" : {},
+    "Worth your time?" : {},
+    "Write down everything you remember" : {},
+    "Write more" : {},
+    "Write one honest paragraph" : {},
+    "Write one small test" : {},
+    "Write the next step for your project" : {},
+    "Write three plain sentences" : {},
+    "Write your first step, then start" : {},
+    "Written %@" : {},
+    "Wrong time" : {},
+    "Years" : {},
+    "Yes" : {},
+    "Yes or no question" : {},
+    "Yesterday" : {},
+    "You already have a session open. Finish it first." : {},
+    "You asked to see it today." : {},
+    "You came back to “%@”" : {},
+    "You came back to “%@” %lld times and marked it worth your time %lld times." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You came back to “%1$@” %2$lld times and marked it worth your time %3$lld times."
+          }
+        }
+      }
+    },
+    "You came back to “%@” %lld times." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You came back to “%1$@” %2$lld times."
+          }
+        }
+      }
+    },
+    "You came back with at least three frames." : {},
+    "You can allow them in the Settings app under Notifications. Everything else works without them." : {},
+    "You can see how the two routines compared." : {},
+    "You chose %@ energy. This needs %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You chose %1$@ energy. This needs %2$@."
+          }
+        }
+      }
+    },
+    "You could start tomorrow without looking for anything." : {},
+    "You decide when" : {},
+    "You didn’t choose an energy level, so energy didn’t affect the order." : {},
+    "You didn’t rush." : {},
+    "You filled the page, then checked it against your notes." : {},
+    "You finished two comfortable rounds." : {},
+    "You got up when you felt ready." : {},
+    "You haven’t rated this one yet, so your ratings didn’t move it." : {},
+    "You kept one photo you like." : {},
+    "You marked %@ as unplanned. “%@” takes about %@, so it would fit %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You marked %1$@ as unplanned. “%2$@” takes about %3$@, so it would fit %4$@."
+          }
+        }
+      }
+    },
+    "You marked this as reached" : {},
+    "You marked this worth your time %lld of %lld times since %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You marked this worth your time %1$lld of %#@total@ since %3$@."
+          },
+          "substitutions" : {
+            "total" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg time"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg times"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "You planned something for now" : {},
+    "You rated %lld of %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You rated %1$lld of %2$@."
+          }
+        }
+      }
+    },
+    "You rated it %lld times since %@: %lld worth it, %lld not." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You rated it %1$lld times since %2$@: %3$lld worth it, %4$lld not."
+          }
+        }
+      }
+    },
+    "You reached an answer or found the step you’re stuck on." : {},
+    "You reached the end of page four." : {},
+    "You recorded %@ for “%@”" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You recorded %1$@ for “%2$@”"
+          }
+        }
+      }
+    },
+    "You recorded %@ of a personal experiment." : {},
+    "You repeated it until one attempt felt smooth." : {},
+    "You said each one from memory once." : {},
+    "You saw it last time too, so it moved down slightly." : {},
+    "You sent it, with one line about why." : {},
+    "You sent it." : {},
+    "You spent most of it outdoors." : {},
+    "You stopped at a good place." : {},
+    "You stopped when you wanted to." : {},
+    "You talked, or left a voice message." : {},
+    "You walked back together." : {},
+    "You were outside for as long as felt good." : {},
+    "You weren’t sure" : {},
+    "You wrote down one thing to try." : {},
+    "Your clips are named or deleted." : {},
+    "Your data" : {},
+    "Your experiment has a check-in today" : {},
+    "Your logged activities stay." : {},
+    "Your longest moment was %@ of “%@”." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your longest moment was %1$@ of “%2$@”."
+          }
+        }
+      }
+    },
+    "Your moments were spread across %@." : {},
+    "Your next day is %@." : {},
+    "Your own estimate, kept separate from activity minutes." : {},
+    "Your phone is almost full. Free up some space and try again." : {},
+    "Your phone is low on memory. Close another app and try again, or share an image." : {},
+    "Your phone may be low on storage. Free up some space, then try again. Everything saved earlier is still here." : {},
+    "Your phone’s clock changed during this session, so check the time below." : {},
+    "Your phone’s own iCloud or computer backups may still hold an older copy. Manage those in the Settings app." : {},
+    "Your plan is now %@, %@ a week." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your plan is now %1$@, %2$@ a week."
+          }
+        }
+      }
+    },
+    "Your usual first 15 minutes" : {},
+    "Your weekly recap is ready" : {},
+    "Yours" : {},
+    "You’ll see what’s inside before anything changes." : {},
+    "You’re back at the start." : {},
+    "You’re back where you started." : {},
+    "You’re in." : {},
+    "You’ve been invited" : {},
+    "app code coding program software website game script" : {},
+    "clip video film music practice" : {},
+    "draw sketch paint art illustrat" : {},
+    "iOS will ask for permission. You can say no and keep adding estimates by hand." : {},
+    "left" : {},
+    "minutes" : {},
+    "photo picture camera image" : {},
+    "possible by %@ if this plan happened" : {},
+    "writ story journal poem blog novel" : {},
+    "× %@ follow-through = %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "× %1$@ follow-through = %2$@"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

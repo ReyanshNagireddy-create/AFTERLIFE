@@ -1,0 +1,10 @@
+// The report extension has no App Group on purpose: usage data cannot leave its sandbox.
+#include "Base.xcconfig"
+PRODUCT_BUNDLE_IDENTIFIER = $(AFTERLIFE_BUNDLE_PREFIX).afterlife.connected.report
+PRODUCT_NAME = AfterlifeActivityReport
+INFOPLIST_KEY_CFBundleDisplayName = Afterlife
+INFOPLIST_FILE = Config/ActivityReport-Info.plist
+CODE_SIGN_ENTITLEMENTS = Config/ActivityReport.entitlements
+APPLICATION_EXTENSION_API_ONLY = YES
+SKIP_INSTALL = YES
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks @executable_path/../../Frameworks

@@ -1,0 +1,5 @@
+// AfterlifeLocal: no restricted entitlements, no App Group, no extensions.
+#include "App.xcconfig"
+PRODUCT_BUNDLE_IDENTIFIER = $(AFTERLIFE_BUNDLE_PREFIX).afterlife
+PRODUCT_NAME = AfterlifeLocal
+AFTERLIFE_URL_SCHEME = afterlife

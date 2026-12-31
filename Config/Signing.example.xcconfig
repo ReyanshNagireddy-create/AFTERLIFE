@@ -1,0 +1,5 @@
+// Copy to Signing.local.xcconfig (ignored by git) and fill in your own values.
+// DEVELOPMENT_TEAM is the ten-character Team ID shown in Xcode > Settings > Accounts.
+// AFTERLIFE_BUNDLE_PREFIX must be unique to you, for example com.yourname
+DEVELOPMENT_TEAM = XXXXXXXXXX
+AFTERLIFE_BUNDLE_PREFIX = com.example
