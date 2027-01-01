@@ -1,6 +1,6 @@
 # Build status
 
-Updated 1 January 2027. Branch `redesign/v2`, from `v1.0-baseline`. On GitHub since 1 January 2027, in a private repository.
+Updated 1 January 2027. Branch `redesign/v2`, from `v1.0-baseline`. On GitHub since 1 January 2027, in a public repository.
 
 **Milestone:** version 2 is built. Both apps build and pass their tests in the simulator. AfterlifeLocal is installed on the iPhone 12 Pro Max. The first build crashed there at launch. That's fixed and the new build is installed, but it hasn't been seen running on the phone yet.
 
