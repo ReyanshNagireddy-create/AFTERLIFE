@@ -1,4 +1,4 @@
-// Draws the app icon and launch image from vectors. Run from the project root:
+// Draws the app icon and launch mark from vectors. Run from the project root:
 //   swift tools/render_assets.swift
 import CoreGraphics
 import Foundation
@@ -22,39 +22,80 @@ func save(_ image: CGImage, _ path: String) {
     let d = CGImageDestinationCreateWithURL(URL(filePath: path) as CFURL, UTType.png.identifier as CFString, 1, nil)!
     CGImageDestinationAddImage(d, image, nil); precondition(CGImageDestinationFinalize(d))
 }
-func rise(_ y0: CGFloat, _ y1: CGFloat, _ bend: CGFloat, closed: Bool) -> CGPath {
-    let p = CGMutablePath()
-    p.move(to: CGPoint(x: -40, y: y0))
-    p.addCurve(to: CGPoint(x: 1064, y: y1), control1: CGPoint(x: 340, y: y0 + bend), control2: CGPoint(x: 600, y: y1 + bend * 1.25))
-    if closed { p.addLine(to: CGPoint(x: 1064, y: 1064)); p.addLine(to: CGPoint(x: -40, y: 1064)); p.closeSubpath() }
+func gradient(_ stops: [(UInt32, CGFloat, CGFloat)]) -> CGGradient {
+    CGGradient(colorsSpace: space, colors: stops.map { color($0.0, $0.1) } as CFArray, locations: stops.map(\.2))!
+}
+
+/// The mark: four round stars and the line between them, the way finished moments join up in the app.
+let stars: [(x: CGFloat, y: CGFloat, r: CGFloat)] = [(268, 452, 30), (424, 286, 42), (604, 384, 34), (752, 196, 66)]
+
+func constellation(_ c: CGContext, _ light: CGColor, glow: CGColor?, scale: CGFloat = 1, flipped shoreline: CGFloat? = nil) {
+    func spot(_ index: Int) -> CGPoint { CGPoint(x: stars[index].x, y: shoreline.map { $0 + ($0 - stars[index].y) * 0.56 } ?? stars[index].y) }
+    c.saveGState()
+    if let glow { c.setShadow(offset: .zero, blur: 64, color: glow) }
+    c.setStrokeColor(light.copy(alpha: light.alpha * 0.62)!); c.setLineWidth(9 * scale); c.setLineCap(.round); c.setLineJoin(.round)
+    c.move(to: spot(0)); for index in 1..<stars.count { c.addLine(to: spot(index)) }
+    c.strokePath()
+    c.setFillColor(light)
+    for (index, star) in stars.enumerated() {
+        let r = star.r * scale, high = shoreline == nil ? r : r * 0.62
+        c.fillEllipse(in: CGRect(x: spot(index).x - r, y: spot(index).y - high, width: r * 2, height: high * 2))
+    }
+    c.restoreGState()
+}
+
+let shore: CGFloat = 690
+/// Peaks as points above the shore, so the reflection is the same shape turned over.
+let far: [(CGFloat, CGFloat)] = [(0, 190), (70, 262), (118, 236), (196, 352), (236, 312), (290, 246), (356, 176), (430, 118), (512, 92), (590, 112), (660, 168), (716, 214), (770, 300), (806, 268), (872, 392), (916, 338), (968, 300), (1024, 330)]
+let near: [(CGFloat, CGFloat)] = [(0, 96), (90, 128), (170, 84), (270, 48), (400, 22), (512, 12), (640, 26), (742, 62), (836, 118), (900, 96), (1024, 150)]
+func ridge(_ points: [(CGFloat, CGFloat)], up: Bool, squash: CGFloat = 1) -> CGPath {
+    let p = CGMutablePath(), sign: CGFloat = up ? -1 : squash
+    p.move(to: CGPoint(x: 0, y: shore))
+    for point in points { p.addLine(to: CGPoint(x: point.0, y: shore + sign * point.1)) }
+    p.addLine(to: CGPoint(x: 1024, y: shore)); p.closeSubpath()
     return p
 }
-func icon(sky: UInt32, glow: UInt32, sun: UInt32, back: UInt32, front: UInt32, backGround: UInt32, frontGround: UInt32) -> CGImage {
+
+struct Look { var top, middle, glow, haze, far, near, water, light: UInt32 }
+
+func icon(_ look: Look) -> CGImage {
     draw(1024, 1024, opaque: true) { c in
-        c.setFillColor(color(sky)); c.fill(CGRect(x: 0, y: 0, width: 1024, height: 1024))
-        let g = CGGradient(colorsSpace: space, colors: [color(glow), color(glow, 0)] as CFArray, locations: [0, 1])!
-        c.drawRadialGradient(g, startCenter: CGPoint(x: 560, y: 440), startRadius: 150, endCenter: CGPoint(x: 560, y: 440), endRadius: 560, options: [])
-        c.setFillColor(color(sun)); c.fillEllipse(in: CGRect(x: 350, y: 230, width: 420, height: 420))
-        for (y0, y1, bend, line, ground) in [(640.0, 430.0, 130.0, back, backGround), (835.0, 620.0, 120.0, front, frontGround)] {
-            c.addPath(rise(y0, y1, bend, closed: true)); c.setFillColor(color(ground)); c.fillPath()
-            c.addPath(rise(y0, y1, bend, closed: false)); c.setStrokeColor(color(line)); c.setLineWidth(34); c.setLineCap(.round); c.strokePath()
+        let center = CGPoint(x: 560, y: 380)
+        c.drawLinearGradient(gradient([(look.top, 1, 0), (look.middle, 1, 0.55), (look.glow, 1, 1)]), start: .zero, end: CGPoint(x: 0, y: shore), options: [.drawsAfterEndLocation])
+        c.drawRadialGradient(gradient([(look.haze, 0.75, 0), (look.haze, 0.22, 0.45), (look.haze, 0, 1)]), startCenter: center, startRadius: 0, endCenter: center, endRadius: 430, options: [])
+        c.addPath(ridge(far, up: true)); c.setFillColor(color(look.far)); c.fillPath()
+        c.addPath(ridge(near, up: true)); c.setFillColor(color(look.near)); c.fillPath()
+
+        c.saveGState()
+        c.clip(to: CGRect(x: 0, y: shore, width: 1024, height: 1024 - shore))
+        c.drawLinearGradient(gradient([(look.glow, 1, 0), (look.middle, 1, 0.4), (look.water, 1, 1)]), start: CGPoint(x: 0, y: shore), end: CGPoint(x: 0, y: 1024), options: [])
+        c.addPath(ridge(far, up: false, squash: 0.62)); c.setFillColor(color(look.far, 0.8)); c.fillPath()
+        c.addPath(ridge(near, up: false, squash: 0.62)); c.setFillColor(color(look.near, 0.9)); c.fillPath()
+        // The same stars in the water, dimmer and cut by a few level ripples.
+        c.setAlpha(0.42); c.beginTransparencyLayer(auxiliaryInfo: nil)
+        constellation(c, color(look.light), glow: nil, flipped: shore)
+        c.endTransparencyLayer(); c.setAlpha(1)
+        c.setFillColor(color(look.water, 0.55))
+        for (index, y) in [742, 792, 850, 916, 984].enumerated() { c.fill(CGRect(x: 0, y: CGFloat(y), width: 1024, height: 7 + CGFloat(index) * 3)) }
+        c.restoreGState()
+
+        constellation(c, color(look.light), glow: color(look.haze, 0.95))
+        for (x, y, r) in [(150.0, 210.0, 7.0), (318, 112, 5), (560, 128, 6), (912, 318, 6), (900, 92, 5)] {
+            c.setFillColor(color(look.light, 0.7)); c.fillEllipse(in: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2))
         }
     }
 }
-let set = "Afterlife/Resources/Assets.xcassets"
-save(icon(sky: 0xF7F6F2, glow: 0xFBD3B5, sun: 0xF79D65, back: 0x7864AD, front: 0x116558, backGround: 0xEDE8EF, frontGround: 0xE2EBE5), "\(set)/AppIcon.appiconset/icon.png")
-save(icon(sky: 0x0D141B, glow: 0x4A3437, sun: 0xF7A873, back: 0x9B88CF, front: 0x7ED9BE, backGround: 0x1A2032, frontGround: 0x12252A), "\(set)/AppIcon.appiconset/icon-dark.png")
-save(icon(sky: 0x000000, glow: 0x3A3A3A, sun: 0xE8E8E8, back: 0x8E8E8E, front: 0xFFFFFF, backGround: 0x161616, frontGround: 0x242424), "\(set)/AppIcon.appiconset/icon-tinted.png")
 
-// A quiet version of the first screen's sun and line, so launch flows into the app.
+let set = "Afterlife/Resources/Assets.xcassets"
+save(icon(Look(top: 0x141C46, middle: 0x4B3F8C, glow: 0xE39A93, haze: 0xC9B6FF, far: 0x3A2F66, near: 0x141A38, water: 0x10162F, light: 0xFFF6E8)), "\(set)/AppIcon.appiconset/icon.png")
+save(icon(Look(top: 0x070B14, middle: 0x16223F, glow: 0x2F6F78, haze: 0x83E8D6, far: 0x152039, near: 0x080D19, water: 0x070B14, light: 0xF2F5FF)), "\(set)/AppIcon.appiconset/icon-dark.png")
+save(icon(Look(top: 0x000000, middle: 0x1C1C1C, glow: 0x6A6A6A, haze: 0xB0B0B0, far: 0x2E2E2E, near: 0x101010, water: 0x080808, light: 0xFFFFFF)), "\(set)/AppIcon.appiconset/icon-tinted.png")
+
+// The same mark on the night the app opens from, so launch never flashes white.
 for scale in [1, 2, 3] {
-    save(draw(160 * scale, 100 * scale, opaque: false) { c in
-        c.scaleBy(x: CGFloat(scale), y: CGFloat(scale))
-        c.setFillColor(color(0xF79D65)); c.fillEllipse(in: CGRect(x: 52, y: 12, width: 56, height: 56))
-        let p = CGMutablePath(); p.move(to: CGPoint(x: 4, y: 74)); p.addCurve(to: CGPoint(x: 156, y: 52), control1: CGPoint(x: 56, y: 96), control2: CGPoint(x: 100, y: 84))
-        c.saveGState()
-        let below = p.mutableCopy()!; below.addLine(to: CGPoint(x: 156, y: 100)); below.addLine(to: CGPoint(x: 4, y: 100)); below.closeSubpath()
-        c.addPath(below); c.setBlendMode(.clear); c.fillPath(); c.restoreGState()
-        c.addPath(p); c.setStrokeColor(color(0x3E9C88)); c.setLineWidth(4); c.setLineCap(.round); c.strokePath()
-    }, "\(set)/LaunchHorizon.imageset/launch@\(scale)x.png")
+    save(draw(120 * scale, 120 * scale, opaque: false) { c in
+        c.scaleBy(x: CGFloat(scale) * 120 / 1024, y: CGFloat(scale) * 120 / 1024)
+        c.translateBy(x: 0, y: 188)
+        constellation(c, color(0xF2F5FF), glow: color(0xAA98FF, 0.9), scale: 1.15)
+    }, "\(set)/LaunchStar.imageset/launch@\(scale)x.png")
 }

@@ -17,7 +17,8 @@ struct BackupFile: Codable, Sendable {
     var attachments: [Attachment] = []
 
     static let formatName = "afterlife.backup"
-    static let currentVersion = 1
+    /// 2 adds screen-use plans, the timeline and school work. Version 1 files still open.
+    static let currentVersion = 2
 }
 
 enum BackupError: Error, Equatable {
@@ -89,7 +90,9 @@ enum BackupCodec {
             w.sessions.map(\.recordKey), w.sessions.map(\.completionID.uuidString), w.reflections.map(\.recordKey),
             w.suggestions.map(\.recordKey), w.experiments.map(\.recordKey), w.assignments.map(\.recordKey),
             w.observations.map(\.recordKey), w.memories.map(\.recordKey), w.assets.map(\.recordKey), w.capsules.map(\.recordKey),
-            w.weekNotes.map(\.recordKey), w.milestones.map(\.recordKey), w.scenarios.map(\.recordKey), w.challenges.map(\.recordKey)]
+            w.weekNotes.map(\.recordKey), w.milestones.map(\.recordKey), w.scenarios.map(\.recordKey), w.challenges.map(\.recordKey),
+            w.aliases.map(\.recordKey), w.intents.map(\.recordKey), w.events.map(\.recordKey), w.tasks.map(\.recordKey),
+            w.workBlocks.map(\.recordKey), w.routines.map(\.recordKey)]
         guard keys.allSatisfy({ $0.count <= maxRecordsPerKind }) else { throw BackupError.tooManyRecords }
         let repeated = keys.reduce(0) { $0 + $1.count - Set($1).count }
         guard repeated == 0 else { throw BackupError.duplicates(repeated) }
@@ -117,9 +120,34 @@ enum BackupCodec {
             && (0..<1440).contains(w.profile.reminders.quietStart) && (0..<1440).contains(w.profile.reminders.quietEnd)
             && (0..<1440).contains(w.profile.reminders.dailyPlanningMinute) && (0...10).contains(w.profile.reminders.dailyCap)
         guard numbersAreSane else { throw BackupError.invalidValues }
+        func sane(_ due: DueMoment?) -> Bool { due.map { ok($0.day) && (0..<1440).contains($0.minute ?? 0) } ?? true }
+        let settings = w.profile.attention
+        let plansAreSane = w.intents.allSatisfy { p -> Bool in
+            guard (1...10_800).contains(p.originalSeconds), p.extensions.count <= 200, ok(p.day), p.cue.probability.isFinite, (0...1).contains(p.cue.probability) else { return false }
+            guard p.extensions.allSatisfy({ (1...3_600).contains($0.seconds) && $0.gap.isFinite && $0.gap >= 0 }) else { return false }
+            return p.elapsedSeconds.map { $0.isFinite && $0 >= 0 } ?? true
+        }
+        let eventsAreSane = w.events.allSatisfy { ok($0.day) && ($0.value ?? 0).isFinite && ($0.uncertainty ?? 0).isFinite }
+        let tasksAreSane = w.tasks.allSatisfy { task -> Bool in
+            sane(task.due) && task.dueHistory.allSatisfy { sane($0.due) } && (0...1440).contains(task.effortMinutes ?? 0) && task.changes.count <= 1_000
+        }
+        let blocksAreSane = w.workBlocks.allSatisfy { !$0.segments.isEmpty && $0.segments.count <= 1_000 }
+        let routinesAreSane = w.routines.allSatisfy { r -> Bool in
+            (0..<1440).contains(r.startMinute) && r.endMinute > r.startMinute && r.endMinute <= r.startMinute + 1440 && ok(r.firstDay)
+        }
+        let minutesAreSane = [settings.afterSchoolStart, settings.bedtimeStart ?? 0, settings.bedtimeEnd ?? 0].allSatisfy((0..<1440).contains) && (0...1440).contains(settings.afterSchoolEnd)
+        let listsAreSane = !settings.purposes.isEmpty && settings.purposes.count <= 50 && settings.durations.count <= 24 && settings.durations.allSatisfy(AttentionSettings.durationRange.contains)
+        let attentionIsSane = plansAreSane && eventsAreSane && tasksAreSane && blocksAreSane && routinesAreSane && minutesAreSane && listsAreSane && (30...365).contains(settings.retentionDays)
+        guard attentionIsSane else { throw BackupError.invalidValues }
 
-        let texts = w.sessions.map(\.note) + w.memories.flatMap { [$0.title, $0.note] } + w.capsules.flatMap { [$0.title, $0.note] }
-            + w.goals.map(\.title) + w.reflections.map(\.note) + w.weekNotes.flatMap { [$0.highlightText, $0.intention] }
+        var texts = w.sessions.map(\.note)
+        texts += w.memories.flatMap { [$0.title, $0.note] }
+        texts += w.capsules.flatMap { [$0.title, $0.note] }
+        texts += w.goals.map(\.title)
+        texts += w.reflections.map(\.note)
+        texts += w.weekNotes.flatMap { [$0.highlightText, $0.intention] }
+        texts += w.tasks.flatMap { [$0.title, $0.course] }
+        texts += w.intents.map(\.purposeNote)
         guard texts.allSatisfy({ $0.count <= maxText }) else { throw BackupError.invalidValues }
 
         let names = Set(w.assets.flatMap { [$0.fileName, $0.thumbnailName] })

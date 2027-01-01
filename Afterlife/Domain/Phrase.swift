@@ -36,7 +36,7 @@ enum Phrase {
     }
 
     static func points(_ value: Double) -> String {
-        let number = value.formatted(.number.precision(.fractionLength(1)).sign(strategy: .always(includingZero: false)))
+        let number = value.formatted(.number.precision(.fractionLength(1)).sign(strategy: .always(includingZero: false))).replacing("-", with: "−")
         return String(localized: "\(number) percentage points")
     }
 

@@ -2,6 +2,7 @@
   "sourceLanguage" : "en",
   "strings" : {
     "" : {},
+    "%@" : {},
     "%@ You can still add a reflection." : {},
     "%@ across %@" : {
       "localizations" : {
@@ -13,8 +14,17 @@
         }
       }
     },
+    "%@ after the deadline" : {},
+    "%@ after the due date" : {},
+    "%@ after the plan" : {},
+    "%@ before the deadline" : {},
+    "%@ before the due date" : {},
+    "%@ before the plan" : {},
     "%@ couldn’t be read. Nothing was removed from storage. Export a backup before changing anything." : {},
     "%@ energy" : {},
+    "%@ fell between 2 and 10 minutes: drawn as dashes, but not compared." : {},
+    "%@ from last week" : {},
+    "%@ had no similar day to pair with." : {},
     "%@ hr" : {},
     "%@ in this range" : {},
     "%@ in total. The most was %@ on %@. Nothing was recorded on %@." : {
@@ -27,6 +37,8 @@
         }
       }
     },
+    "%@ left out, because no start was recorded." : {},
+    "%@ left out, because nobody confirmed that all the phone time was recorded." : {},
     "%@ of “%@”" : {
       "localizations" : {
         "en" : {
@@ -48,6 +60,8 @@
       }
     },
     "%@ percentage points" : {},
+    "%@ times" : {},
+    "%@ today." : {},
     "%@ was ahead by %@ minutes at the median" : {
       "localizations" : {
         "en" : {
@@ -68,6 +82,7 @@
         }
       }
     },
+    "%@ working" : {},
     "%@ you chose to spend" : {},
     "%@ × %@ that match" : {
       "localizations" : {
@@ -99,6 +114,16 @@
         }
       }
     },
+    "%@, %@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@ %3$@"
+          }
+        }
+      }
+    },
     "%@, %@ a week" : {
       "localizations" : {
         "en" : {
@@ -109,6 +134,30 @@
         }
       }
     },
+    "%@, %@ to %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@ to %3$@"
+          }
+        }
+      }
+    },
+    "%@, %lld of them today." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$lld of them today."
+          }
+        }
+      }
+    },
+    "%@, most of them at night." : {},
+    "%@, most of them in the afternoon." : {},
+    "%@, most of them in the evening." : {},
+    "%@, most of them in the morning." : {},
     "%@, routine %@" : {
       "localizations" : {
         "en" : {
@@ -119,23 +168,126 @@
         }
       }
     },
-    "%@. %@" : {
+    "%@, routine %@. %@." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "%1$@. %2$@"
+            "value" : "%1$@, routine %2$@. %3$@."
           }
         }
       }
     },
-    "%@. The horizon has one line for each." : {},
+    "%@, routine %@. Answered." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, routine %2$@. Answered."
+          }
+        }
+      }
+    },
+    "%@." : {},
+    "%@. Nothing recorded." : {},
+    "%@. One answer a day." : {},
+    "%@. You’ll see the routine that day." : {},
+    "%@: %@, %@. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@, %3$@. %4$@"
+          }
+        }
+      }
+    },
     "%@: %@. %@: %@." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@: %2$@. %3$@: %4$@."
+          }
+        }
+      }
+    },
+    "%@×" : {},
+    "%lld %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld %2$@"
+          }
+        }
+      }
+    },
+    "%lld are already here and will be skipped." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld is already here and will be skipped."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld are already here and will be skipped."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld assignments not turned in" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld assignment not turned in"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld assignments not turned in"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld assignments ready to add" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld assignment ready to add"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld assignments ready to add"
+                }
+              }
+            }
           }
         }
       }
@@ -156,6 +308,29 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld days with nothing recorded" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day with nothing recorded"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days with nothing recorded"
                 }
               }
             }
@@ -233,12 +408,46 @@
         }
       }
     },
+    "%lld more have no known end, so they aren’t counted." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more has no known end, so it isn’t counted."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more have no known end, so they aren’t counted."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld not rated" : {},
     "%lld of %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$lld of %2$@"
+          }
+        }
+      }
+    },
+    "%lld of %@ began in the %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$@ began in the %3$@."
           }
         }
       }
@@ -279,6 +488,70 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld assignments due this week are turned in" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %#@total@ due this week turned in"
+          },
+          "substitutions" : {
+            "total" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg assignment"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg assignments"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of %lld plans finished without extra time" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %#@total@ finished without extra time"
+          },
+          "substitutions" : {
+            "total" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg plan"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg plans"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -379,6 +652,61 @@
         }
       }
     },
+    "%lld pairs of similar days compared" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld pair of similar days compared"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld pairs of similar days compared"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld pairs so far. A comparison needs %lld, spread over %lld different weeks. Each pair is a day with more phone time before a planned start, and a similar day with almost none." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@pairs@ so far. A comparison needs %2$lld, spread over %3$lld different weeks. Each pair is a day with more phone time before a planned start, and a similar day with almost none."
+          },
+          "substitutions" : {
+            "pairs" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg pair"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg pairs"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld photos" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -402,7 +730,75 @@
         }
       }
     },
-    "%lld points" : {},
+    "%lld plans so far" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld plan so far"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld plans so far"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld plans with no known end" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld plan with no known end"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld plans with no known end"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld points" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld point"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld points"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld records" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -449,6 +845,29 @@
         }
       }
     },
+    "%lld signals with no partner" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld signal with no partner"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld signals with no partner"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld times" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -472,6 +891,8 @@
         }
       }
     },
+    "%lld turned in" : {},
+    "%lld turned in at an unknown time" : {},
     "%lld weeks" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -496,9 +917,15 @@
       }
     },
     "%lld wk" : {},
+    "+5 min" : {},
+    "0" : {},
     "0 min" : {},
+    "12 AM" : {},
+    "12 PM" : {},
     "15 minutes or less" : {},
     "28 days" : {},
+    "6 AM" : {},
+    "6 PM" : {},
     "7 days" : {},
     "= %@, or %@" : {
       "localizations" : {
@@ -512,11 +939,16 @@
     },
     "? means nothing was written down, which isn’t the same as zero." : {},
     "A" : {},
+    "A banner with no sound" : {},
     "A comparison needs at least five recorded days for each routine and 70% of planned days." : {},
     "A daily nudge to pick something" : {},
+    "A favorite starts with one tap, from Today or from a shortcut, and asks nothing." : {},
     "A few things worth keeping" : {},
+    "A few words, if you like" : {},
     "A first, then B" : {},
+    "A is above the line and B is below. Tap a day to see it." : {},
     "A milestone you chose" : {},
+    "A milestone you reached" : {},
     "A moment to remember" : {},
     "A note from you" : {},
     "A note from you is ready" : {},
@@ -525,34 +957,109 @@
     "A photo, a sentence, or both. It stays on this phone." : {},
     "A plan you can change anytime" : {},
     "A projection is arithmetic, not a prediction. It’s never added to what you’ve logged." : {},
-    "A quiet horizon so far this week" : {},
-    "A quiet horizon so far this week, %@" : {},
     "A rough idea is enough." : {},
+    "A short bell when time is up" : {},
     "A short look back, whenever you like." : {},
-    "A silent video, about %lld seconds long." : {},
+    "A short question" : {},
+    "A shortcut can’t ask iOS for permission, so allow it here first. Without it, plans still run but nothing rings." : {},
+    "A silent banner that asks one question" : {},
+    "A silent banner that names your reason" : {},
+    "A silent banner when time is up" : {},
+    "A silent banner with something you chose to do next" : {},
+    "A silent video, about %lld seconds long." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "A silent video, about %lld second long."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "A silent video, about %lld seconds long."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "A small first action" : {},
     "A yes or no question" : {},
+    "About" : {},
+    "About %@, most around %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "About %1$@, most around %2$@"
+          }
+        }
+      }
+    },
     "About how long" : {},
+    "About one plan in ten, and at most once a day, uses another kind you’ve approved." : {},
+    "About the same in total." : {},
     "Activities" : {},
     "Activities you rated" : {},
+    "Activities, notes and memories" : {},
     "Activity" : {},
     "Activity deleted." : {},
     "Add" : {},
+    "Add 5 Minutes" : {},
     "Add 5 min" : {},
+    "Add 5 minutes" : {},
+    "Add a block" : {},
     "Add a few milestones you’d be glad to reach." : {},
     "Add a goal" : {},
     "Add a goal and you can see what a few small sessions a week would add up to." : {},
     "Add a memory" : {},
-    "Add a note or photo" : {},
+    "Add a name" : {},
     "Add a photo" : {},
+    "Add a reason" : {},
     "Add an approximate time" : {},
+    "Add an assignment" : {},
     "Add an estimate when you want to think about how you use your phone. It never counts toward activity minutes." : {},
     "Add milestone" : {},
+    "Add one to a memory and it shows up here in its own shape." : {},
     "Add phone time" : {},
+    "Add the action “Open App” under it and choose the app." : {},
+    "Add the action “Start Intent” from Afterlife. Leave both questions empty, so it asks each time." : {},
+    "Add the app’s name under Plans and reminders, App names." : {},
     "Add to plan" : {},
     "Add your own" : {},
     "Add your own activity" : {},
+    "Add “Choose from Menu” with the reasons you want." : {},
     "Added" : {},
+    "Added %lld assignments." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Added %lld assignment."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Added %lld assignments."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Added 5 minutes" : {},
     "Adjusted plan" : {},
     "After %@: %@" : {
       "localizations" : {
@@ -564,22 +1071,57 @@
         }
       }
     },
+    "After school" : {},
+    "After the menu ends, add “Open App”." : {},
+    "Afterlife" : {},
     "Afterlife can’t open your records" : {},
+    "Afterlife can’t open your records right now. Unlock your phone and try again." : {},
+    "Afterlife can’t read, save, export or learn from it." : {},
     "Afterlife compares things only after six days on each side, across three weeks. If you’re curious sooner, an experiment is a fairer test." : {},
+    "Afterlife hasn’t seen a turn-in. You may have handed it in another way." : {},
+    "Afterlife isn’t allowed to read calendars. You can change that in the Settings app, or type assignments in by hand." : {},
+    "Afterlife never learns which app you open. A name is only a label you type." : {},
     "Afterlife orders ideas on this phone using your goals, your choices and your own “worth your time” answers. Older answers count less: half as much after 28 days." : {},
+    "Afterlife records" : {},
+    "Afterlife week" : {},
     "Afterlife’s own reminders stay out of quiet hours. iOS may deliver them a little late." : {},
     "Afternoon" : {},
+    "Algebra" : {},
+    "Algorithm Mirror" : {},
     "All days are in" : {},
+    "Allow reminders" : {},
     "Already on this phone: %@. You won’t get doubles." : {},
+    "Always" : {},
+    "An app" : {},
+    "An event passing doesn’t mean the work was done. You still mark that yourself." : {},
+    "Another deadline came first" : {},
     "Another idea" : {},
     "Answer by hand" : {},
+    "Answered Done" : {},
+    "Answered the reminder" : {},
     "Answers and edits" : {},
     "Answers before %@ no longer affect suggestions." : {},
+    "Any" : {},
+    "Any app" : {},
+    "Any class" : {},
     "Any energy" : {},
     "Any finished activity logged to “%@”." : {},
-    "Any week, month or year" : {},
+    "Any reason" : {},
+    "Any reminder" : {},
+    "Any routine" : {},
+    "Any time" : {},
     "Anything already logged keeps its name and minutes." : {},
+    "Anything left out is blank in the file. Screen Time numbers are never here, because iOS doesn’t give them to Afterlife." : {},
+    "Anything to keep?" : {},
     "Anywhere" : {},
+    "App" : {},
+    "App closed signal" : {},
+    "App name" : {},
+    "App name deleted." : {},
+    "App names" : {},
+    "App names you typed" : {},
+    "App opened signal" : {},
+    "App signals" : {},
     "Appearance" : {},
     "Archive" : {},
     "Archive goal" : {},
@@ -588,89 +1130,207 @@
     "Archiving keeps all of its history." : {},
     "Area" : {},
     "Around" : {},
+    "Around the start" : {},
     "Arrives when the timer you started ends, at any hour." : {},
     "Assemble a collection" : {},
+    "Assignment" : {},
+    "Assignment deleted." : {},
+    "Assignment template" : {},
+    "Assignment titles" : {},
+    "Assignments and turn-ins" : {},
+    "Assignments whose deadline falls in this range." : {},
+    "Assignments whose deadline moved, or whose history is incomplete, so more than one answer could be right." : {},
+    "Assignments, work times and turn-ins are removed from this phone." : {},
     "At a set time" : {},
     "At least" : {},
     "At most each day" : {},
+    "Automation" : {},
+    "Average of the last 4 weeks" : {},
     "Away" : {},
     "B" : {},
     "B compared with A" : {},
     "B compared with A, median" : {},
     "Back" : {},
+    "Back within 15 minutes" : {},
+    "Back within 2 minutes" : {},
+    "Back within 5 minutes" : {},
     "Backup" : {},
     "Backup restored." : {},
     "Backup saved." : {},
+    "Based on" : {},
     "Before and after. Without random days, other changes could explain a difference." : {},
     "Before school or work" : {},
+    "Before you open an app" : {},
     "Before you started" : {},
+    "Between Start and Pause on your assignments. Phone plans never count here." : {},
+    "Between Start and Pause only." : {},
+    "Biology" : {},
+    "Both permissions are needed: your classes, and your own assignments. Connect again and leave both ticked." : {},
     "Both sides feel looser." : {},
+    "Bring in more" : {},
     "Browsing" : {},
     "Build" : {},
     "Build the ugliest version that works" : {},
+    "Butterfly Effect" : {},
+    "By app" : {},
     "By hand" : {},
+    "By reason" : {},
+    "By time of day" : {},
     "By week" : {},
+    "Calendar" : {},
+    "Calendars" : {},
     "Call a friend you miss" : {},
     "Cancel" : {},
+    "Canceling either question stops the shortcut. No plan starts and no reminder is set. You can move the original app off your Home Screen so the new icon is the one you reach for." : {},
+    "Cell lab write-up" : {},
     "Certain days only" : {},
     "Challenge" : {},
     "Challenge deleted." : {},
     "Challenges" : {},
+    "Change" : {},
     "Change the question or measure" : {},
     "Changing the question starts a new version. What you’ve recorded stays with the old one." : {},
+    "Chart of %lld days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Chart of %lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Chart of %lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Check before adding" : {},
     "Check in when you’re ready" : {},
-    "Choose a photo" : {},
+    "Choices" : {},
+    "Choose a whole number from 1 to 180." : {},
     "Choose another photo" : {},
     "Choose another place, or free up some space and try again." : {},
     "Choose apps" : {},
+    "Choose calendars" : {},
+    "Choose dates" : {},
+    "Choose from a calendar" : {},
     "Choose from activities" : {},
     "Choose one topic to know well" : {},
+    "Choose records" : {},
     "Choose something to look ahead at" : {},
     "Choose the highlight" : {},
     "Choose three movements you know" : {},
     "Choose up to three." : {},
     "Choose what to include" : {},
+    "Choose your own menu instead" : {},
     "Chosen milestone" : {},
     "Chosen photo" : {},
+    "Class" : {},
+    "Class (optional)" : {},
+    "Classroom" : {},
+    "Classroom connected" : {},
+    "Classroom didn’t respond properly (code %lld). Try again later." : {},
+    "Classroom sent something Afterlife couldn’t read. Try again later." : {},
+    "Clear" : {},
+    "Clear filters" : {},
+    "Clear the search" : {},
     "Clear your workspace" : {},
     "Close" : {},
+    "Close, not exact. Some may be missing." : {},
     "Come back five times" : {},
     "Compare" : {},
+    "Compare similar days" : {},
+    "Compare two reminders fairly" : {},
+    "Compare with" : {},
+    "Compare with the %@ before" : {},
+    "Complete" : {},
     "Complete five build sessions" : {},
     "Complete five study sessions" : {},
     "Complete three photo walks" : {},
     "Confirmed minutes by day" : {},
+    "Connect Google Classroom" : {},
     "Connect Screen Time" : {},
     "Connecting" : {},
+    "Consider deadlines" : {},
+    "Constellation" : {},
     "Continue" : {},
+    "Could be off by" : {},
+    "Couldn’t be read last time" : {},
+    "Counted from what you or Classroom recorded." : {},
     "Counted so far" : {},
     "Counts" : {},
+    "Counts as school" : {},
     "Counts toward" : {},
     "Create" : {},
     "Creating" : {},
+    "Creativity" : {},
     "Current plan" : {},
     "Custom" : {},
+    "Custom minutes" : {},
     "Custom time" : {},
     "Custom, %@" : {},
+    "Custom…" : {},
     "Dance to three songs" : {},
     "Dark" : {},
+    "Dashed line: your plan" : {},
     "Date" : {},
+    "Dates look like 2026-03-06 and times like 17:00." : {},
     "Day" : {},
+    "Day %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Day %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Day confirmed as complete" : {},
+    "Day options" : {},
     "Days" : {},
     "Days to include" : {},
+    "Days with at least one plan, app signal, work block or turn-in." : {},
+    "Days with something recorded" : {},
+    "Days you confirmed as complete" : {},
     "Days you did it" : {},
     "Days you haven’t reached count as not recorded." : {},
+    "Days you said nothing was missing from. Only these can show that a quiet stretch was really quiet." : {},
+    "Deadline" : {},
+    "Deadline passed, no answer" : {},
+    "Deadline seen" : {},
+    "Deadlines" : {},
+    "Decide how long first." : {},
     "Decide later" : {},
     "Decided on the spot" : {},
     "Declined" : {},
     "Delete" : {},
     "Delete activity" : {},
+    "Delete assignment" : {},
     "Delete entry" : {},
+    "Delete every rating?" : {},
     "Delete experiment" : {},
     "Delete goal" : {},
     "Delete goal and history" : {},
     "Delete goal, keep history" : {},
+    "Delete plans and their history" : {},
+    "Delete ratings" : {},
     "Delete reflection" : {},
+    "Delete schoolwork" : {},
+    "Delete schoolwork from this phone" : {},
+    "Delete schoolwork?" : {},
+    "Delete signals" : {},
+    "Delete these records?" : {},
+    "Delete this assignment?" : {},
     "Delete this challenge?" : {},
     "Delete this entry?" : {},
     "Delete this experiment?" : {},
@@ -679,13 +1339,32 @@
     "Delete this reflection?" : {},
     "Delete “%@”?" : {},
     "Deleted activity" : {},
+    "Deleted name" : {},
+    "Deleted." : {},
     "Describe what you want to build" : {},
     "Design your own" : {},
     "Details and options" : {},
+    "Developer" : {},
     "Did it feel easier?" : {},
+    "Did what you came for" : {},
     "Did you follow the routine?" : {},
+    "Did you get what you came for?" : {},
+    "Did you start earlier somewhere else?" : {},
+    "Did you start within 10 minutes of the time you planned?" : {},
     "Did you start within 15 minutes of the time you picked?" : {},
     "Did you start your plan within 15 minutes of the time you picked?" : {},
+    "Difference %@. Alike: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Difference %1$@. Alike: %2$@"
+          }
+        }
+      }
+    },
+    "Disconnect" : {},
+    "Disconnect Classroom" : {},
     "Disconnect Screen Time" : {},
     "Disconnected. Your app choices were cleared." : {},
     "Dismiss" : {},
@@ -693,20 +1372,37 @@
     "Do an easy strength circuit" : {},
     "Do nothing on purpose" : {},
     "Do shorter practice blocks feel more worthwhile?" : {},
+    "Does a five-minute reply plan before homework help me start on time?" : {},
     "Does a phone-free first 15 minutes after school help me start my plan?" : {},
     "Does a two-minute setup help me start?" : {},
     "Does starting with a written first step help?" : {},
     "Does … help me …?" : {},
     "Done" : {},
+    "Done." : {},
     "Don’t log" : {},
+    "Dots are your answers. The band is where the true share probably is." : {},
+    "Double speed" : {},
+    "Drag to reorder. Pinned reasons come first. The same list appears in Shortcuts." : {},
     "Drawn by iOS from Screen Time. Afterlife can’t read, save or learn from these numbers." : {},
+    "Drawn by iOS in its own window under Insights." : {},
+    "Due" : {},
+    "Due soon" : {},
+    "Due this week" : {},
+    "Each activity you finish becomes one star here. Rest counts as much as anything else." : {},
     "Each day counts once. %@. The days, moods and tasks may differ, so this doesn’t show that one caused the other." : {},
+    "Each one pauses trying different reminders until you turn it back on." : {},
     "Each session" : {},
+    "Each thing you finish becomes a star. Rest counts the same as anything else." : {},
     "Each week" : {},
     "Each weekday is split between A and B, so neither gets all the easy days." : {},
     "Earlier answers" : {},
+    "Earlier answers stay in your ledger, but stop affecting which reminder you get." : {},
+    "Earlier time…" : {},
+    "Earliest record of any day" : {},
+    "Ecosystem poster" : {},
     "Edit" : {},
     "Edit activity" : {},
+    "Edit and start" : {},
     "Edit challenge" : {},
     "Edit entry" : {},
     "Edit from here" : {},
@@ -717,13 +1413,23 @@
     "Edit path" : {},
     "Edit plan" : {},
     "Edited %@" : {},
+    "Edited after turning in" : {},
     "Edits this entry" : {},
+    "Effort should be a number of minutes." : {},
+    "End" : {},
     "End early" : {},
     "End now" : {},
     "End this experiment?" : {},
+    "End without an answer" : {},
+    "End without feedback" : {},
+    "Ended" : {},
+    "Ended the plan" : {},
     "Ends" : {},
+    "Ends the next day." : {},
     "Energy" : {},
     "Energy it needs" : {},
+    "English" : {},
+    "Entered by you" : {},
     "Entertainment" : {},
     "Entries" : {},
     "Entry deleted." : {},
@@ -731,13 +1437,29 @@
     "Erase" : {},
     "Erase everything" : {},
     "Erase everything?" : {},
+    "Essay first draft" : {},
+    "Essay outline" : {},
+    "Estimated" : {},
+    "Estimated stretches" : {},
     "Evening" : {},
+    "Every +5 min, before or after the deadline." : {},
+    "Every day" : {},
+    "Every plan this week has a known end." : {},
     "Every question has an attempt." : {},
+    "Every time you said what you were here for and for how long." : {},
+    "Every week, not only this one" : {},
+    "Everything here stays on this phone." : {},
     "Everything recorded is kept. Days you haven’t reached yet will move to later dates." : {},
     "Everything stays on this phone. There’s no account and no server." : {},
+    "Exact" : {},
+    "Exact to the second, from your own taps." : {},
+    "Exactly at the deadline" : {},
+    "Examples" : {},
     "Exit sample" : {},
     "Exit the sample to restore a backup." : {},
+    "Expected work" : {},
     "Experiment check-ins" : {},
+    "Experiment chose the reminder" : {},
     "Experiment deleted." : {},
     "Experiment paused. Everything recorded is kept." : {},
     "Experiment resumed." : {},
@@ -746,21 +1468,39 @@
     "Explain it to someone" : {},
     "Explain one idea in three sentences" : {},
     "Explore a sample week" : {},
+    "Export" : {},
     "Export a backup" : {},
+    "Family came first" : {},
+    "Favorite" : {},
+    "Favorite plan" : {},
     "Felt worth my time" : {},
+    "File" : {},
     "Filled in from your session. Change it if it’s wrong." : {},
+    "Filter" : {},
+    "Filter, on" : {},
     "Find a route or routine you enjoy" : {},
     "Find an activity" : {},
+    "Find out if it matters for you" : {},
+    "Find something" : {},
+    "Find something for now" : {},
+    "Find stars" : {},
     "Finish" : {},
+    "Finish Plan" : {},
     "Finish my side project" : {},
     "Finish one full practice set" : {},
     "Finish one piece" : {},
+    "Finish your current experiment first." : {},
     "Finished" : {},
+    "Finished early" : {},
+    "Finished without extra time" : {},
     "First finished experiment" : {},
     "First frame I’d print" : {},
     "First name (optional)" : {},
+    "First recorded start" : {},
     "First reflection" : {},
     "First saved memory" : {},
+    "First start to turn-in" : {},
+    "First turned in" : {},
     "Firsts" : {},
     "Fits your %@ and your goal, “%@”." : {
       "localizations" : {
@@ -782,52 +1522,133 @@
     "Forget" : {},
     "Forget learned preferences" : {},
     "Forget learned preferences?" : {},
+    "Forget this pattern" : {},
     "Format" : {},
+    "Four times" : {},
     "Free up some space and try again." : {},
     "Friends" : {},
     "From" : {},
+    "From %lld answers you gave. Silence, early finishes and time spent teach it nothing." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "From %lld answer you gave. Silence, early finishes and time spent teach it nothing."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "From %lld answers you gave. Silence, early finishes and time spent teach it nothing."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "From Start to your answer, plus stretches between app signals. Overlaps count once. This isn’t proof of time inside an app." : {},
+    "From a calendar" : {},
     "From your memories" : {},
     "From “%@”" : {},
+    "Furthest past plan" : {},
     "Future" : {},
     "Games" : {},
     "Get better at my sport" : {},
     "Get comfortable with biology" : {},
     "Get one part working" : {},
     "Get started" : {},
+    "Get the blank template" : {},
+    "Give an assignment a planned start, then tap Start work when you begin. That’s all it needs." : {},
     "Go back to see the others." : {},
     "Goal" : {},
     "Goal archived. Its history stays." : {},
     "Goal restored." : {},
     "Goals" : {},
+    "Good afternoon, %@." : {},
+    "Good afternoon." : {},
+    "Good evening, %@." : {},
+    "Good evening." : {},
+    "Good morning, %@." : {},
+    "Good morning." : {},
+    "Google Classroom" : {},
     "Got a little time today?" : {},
+    "Half speed" : {},
+    "Half the time" : {},
+    "Happened" : {},
+    "Has a deadline" : {},
     "Has a photo" : {},
+    "Has a time" : {},
+    "Hear the bell" : {},
+    "Hello, %@." : {},
+    "Hello." : {},
+    "Helpful" : {},
+    "Helpful %lld of %lld times. The true share is probably between %@ and %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Helpful %1$lld of %2$lld times. The true share is probably between %3$@ and %4$@."
+          }
+        }
+      }
+    },
+    "Helpful?" : {},
     "Here’s one to try" : {},
     "Hidden" : {},
     "Hidden." : {},
     "Hidden. You can bring it back in Activities." : {},
     "Hide" : {},
     "Hide table" : {},
+    "Hide the numbers" : {},
     "Hide this idea" : {},
     "Hide timer" : {},
     "High" : {},
+    "History" : {},
     "Home" : {},
     "Hours" : {},
     "How days are chosen" : {},
     "How did it go?" : {},
+    "How exact" : {},
+    "How it decides" : {},
     "How it went" : {},
     "How long is it, usually?" : {},
+    "How long?" : {},
+    "How long? Nothing will ring until you open Afterlife and allow reminders." : {},
+    "How long? Notifications are off for Afterlife, so nothing will ring." : {},
+    "How many minutes, from 1 to 180?" : {},
     "How much energy do you have then?" : {},
+    "How much time do you have?" : {},
+    "How often each was helpful" : {},
+    "How plans ended" : {},
     "How suggestions have worked out" : {},
+    "How sure" : {},
     "I decide" : {},
     "I have" : {},
-    "I have…" : {},
+    "I put it off" : {},
+    "I started somewhere else" : {},
+    "I took a break" : {},
+    "If a plan is running" : {},
     "Image" : {},
+    "Import a spreadsheet" : {},
+    "Imported file" : {},
+    "In Shortcuts, make an automation with the App trigger. Choose the app, and “Is Opened”." : {},
+    "In Shortcuts, tap + to make a new shortcut." : {},
     "In progress" : {},
     "In progress." : {},
+    "In your bedtime window" : {},
+    "In your own words" : {},
+    "In your own words (optional)" : {},
+    "Include all" : {},
     "Include my own words" : {},
     "Include photos" : {},
     "Insights" : {},
     "Invite someone" : {},
+    "Is a bell more helpful to me than a silent reminder?" : {},
     "It belongs to your goal, “%@”, which you set to %@ priority." : {
       "localizations" : {
         "en" : {
@@ -843,6 +1664,7 @@
     "It exists from beginning to end, however rough." : {},
     "It isn’t an Afterlife backup." : {},
     "It isn’t linked to one of your goals." : {},
+    "It learns only when you say whether a reminder was helpful." : {},
     "It no longer annoys you." : {},
     "It takes one tap." : {},
     "It usually takes %@. You have %@." : {
@@ -858,26 +1680,39 @@
     "It varies" : {},
     "It was made with a newer version of Afterlife." : {},
     "It was made with a newer version. Update Afterlife, then try again." : {},
+    "It would change if you answered differently on a few more days, or corrected an answer below. It describes your answers. It doesn’t show that the reminder changed what you did." : {},
     "Its dates don’t make sense." : {},
     "Its minutes leave your totals, charts and skill path. Linked memories stay." : {},
+    "Its records went with it." : {},
+    "Its signals go too. Plans stay, without a name." : {},
     "Its text is missing, too long or contains hidden characters." : {},
     "Its words and Afterlife’s copy of the photo are removed. The original in Photos stays." : {},
     "Its words are removed from this phone. This can’t be undone." : {},
+    "Its work times go too. Nothing changes in Classroom." : {},
+    "It’ll be quiet hours by then, so the reminder has no sound." : {},
+    "It’ll be quiet hours, so the reminder has no sound." : {},
     "It’s done when…" : {},
     "It’s done when… (optional)" : {},
     "It’s finished. How did it go?" : {},
+    "It’s good to see you again. Nothing to catch up on." : {},
     "It’s kept out of sight until then, but it isn’t locked. You can still edit it, and so could anyone using your unlocked phone." : {},
     "It’s kept out of sight until this day, but it isn’t locked or encrypted separately." : {},
     "It’s larger than 80 MB. Try a smaller copy." : {},
     "It’s larger than Afterlife can read." : {},
+    "It’s quiet hours, so there’s no sound." : {},
     "It’s removed from this phone, along with any photo in it. This can’t be undone." : {},
     "It’s too large. Try again without photos." : {},
+    "I’d rather not say" : {},
+    "I’m not sure" : {},
+    "I’ve set this up" : {},
     "Join" : {},
     "Joining adds it to your Memories tab. The person who invited you won’t know, and nothing you log is sent to them." : {},
     "Keep A" : {},
     "Keep B" : {},
+    "Keep a favorite" : {},
     "Keep a routine" : {},
     "Keep both easy and safe. This isn’t for medicine, food, sleep or anything risky." : {},
+    "Keep for" : {},
     "Keep going" : {},
     "Keep going 5 min" : {},
     "Keep in touch" : {},
@@ -885,32 +1720,59 @@
     "Keep one" : {},
     "Keep routine %@" : {},
     "Keep something from today" : {},
+    "Kept silent for quiet hours" : {},
+    "Key: thin outline is planned, solid is recorded, amber is past the plan, hatching is estimated, purple is school, a fading end is unknown, a diamond is turned in" : {},
+    "Kind" : {},
     "Kind of app" : {},
+    "Kinds you approve" : {},
+    "Last light on the ridge" : {},
+    "Last updated" : {},
+    "Last week" : {},
     "Last week is ready" : {},
     "Last week’s recap is ready" : {},
+    "Last: %@" : {},
+    "Latest record of any day" : {},
+    "Latest stars" : {},
+    "Learn my preferences" : {},
     "Learn some Spanish" : {},
     "Learn to make things" : {},
     "Learned preferences cleared." : {},
     "Learning" : {},
+    "Learning reset" : {},
+    "Learning reset." : {},
+    "Learning setting changed" : {},
     "Leave empty for a one-time plan." : {},
     "Leave empty if it works anywhere." : {},
+    "Leave out all" : {},
+    "Left out" : {},
+    "Left out: %@." : {},
+    "Length" : {},
+    "Lengths" : {},
     "Let go" : {},
     "Let go." : {},
+    "Lets your answers choose which reminder you get." : {},
     "Lie down with your eyes closed" : {},
     "Light" : {},
+    "Line up by" : {},
     "Listen to one side of an album" : {},
     "Log an activity" : {},
+    "Logged" : {},
     "Logged %@." : {},
     "Logged activities" : {},
     "Logged so far: %@" : {},
+    "Longer" : {},
     "Longer than 15 minutes" : {},
-    "Look ahead" : {},
+    "Longest" : {},
+    "Look along the path" : {},
     "Look at the first ten photos before you decide it wasn’t worth it." : {},
     "Look back" : {},
     "Look for glass, water or metal" : {},
     "Low" : {},
     "Made" : {},
+    "Made on this phone from records Afterlife kept itself. Values marked ≈ use signals and are close, not exact. Nothing here shows that one thing caused another." : {},
+    "Make a Home Screen icon that asks what you’re there for, starts your plan, then opens the app. You build it once in Apple’s Shortcuts app, in about two minutes. Afterlife can’t add it for you." : {},
     "Make a little more room for what matters." : {},
+    "Make a second automation for “Is Closed” with the action “Note App Closed”." : {},
     "Make a snack to share" : {},
     "Make a warm drink and finish it" : {},
     "Make something five times" : {},
@@ -919,11 +1781,19 @@
     "Make time for someone three times" : {},
     "Make video" : {},
     "Making your video" : {},
+    "Map and timeline" : {},
     "Mark %@ as done" : {},
     "Mark as not reached" : {},
     "Mark as reached" : {},
     "Mark the part you were unsure about" : {},
+    "Mark turned in now" : {},
+    "Marked as turned in." : {},
+    "Marked too often" : {},
+    "Marked “Too often”" : {},
+    "Marking it here only writes it down. You still turn it in where your school asks you to." : {},
+    "Marks the running plan as done." : {},
     "Match phone" : {},
+    "May be missing some" : {},
     "Measure" : {},
     "Median of %@" : {},
     "Medium" : {},
@@ -933,10 +1803,14 @@
     "Memory deleted." : {},
     "Messages" : {},
     "Milestone" : {},
+    "Milestones" : {},
     "Minutes" : {},
+    "Minutes added" : {},
     "Minutes spent" : {},
+    "Missed at this follow-through" : {},
     "Missing: %@. A missing day is left out, never counted as a no." : {},
     "Months" : {},
+    "Moon over the far shore" : {},
     "More choices" : {},
     "More, if you like" : {},
     "Morning" : {},
@@ -951,69 +1825,160 @@
     "Move up" : {},
     "Moved to %@." : {},
     "Moved to today." : {},
+    "Moves the running plan’s deadline by five minutes." : {},
+    "Name" : {},
+    "Name it, then use Share, Add to Home Screen." : {},
     "Name one thing to make time for" : {},
     "Name this plan" : {},
+    "Needs attention" : {},
+    "Never" : {},
+    "New" : {},
     "New activity" : {},
+    "New assignment" : {},
     "New challenge" : {},
     "New experiment" : {},
     "New goal" : {},
+    "New length" : {},
     "New memory" : {},
     "New version" : {},
     "Next" : {},
+    "Next 60 days" : {},
+    "Next activity" : {},
+    "Next event" : {},
+    "Next week" : {},
+    "Next: %@" : {},
     "Night" : {},
+    "Nine in ten were shorter than" : {},
     "No" : {},
+    "No answer" : {},
     "No confirmed minutes in this range." : {},
+    "No connection. What you see is from the last successful update." : {},
     "No difference between A and B" : {},
+    "No due date" : {},
     "No fixed schedule" : {},
+    "No limit" : {},
+    "No matches" : {},
+    "No other day" : {},
+    "No pair went the other way." : {},
+    "No photos yet" : {},
+    "No plan is running." : {},
+    "No records this week" : {},
+    "No reminder" : {},
+    "No sound in quiet hours" : {},
+    "No stars match. Clear the filter to see them all." : {},
+    "No start" : {},
     "No steps yet" : {},
     "No thanks" : {},
+    "No time given" : {},
     "No time is saved. To keep what you’ve done, choose Finish instead." : {},
     "None" : {},
+    "None recorded" : {},
     "Normal" : {},
+    "Normal speed" : {},
+    "Not allowed by your school" : {},
+    "Not answered yet" : {},
+    "Not due yet" : {},
+    "Not enough" : {},
+    "Not enough answers to say anything yet" : {},
+    "Not enough similar days to compare yet" : {},
     "Not enough to compare yet" : {},
+    "Not enough to work out" : {},
+    "Not helpful" : {},
+    "Not in this version" : {},
     "Not now" : {},
+    "Not reached yet" : {},
     "Not recorded" : {},
+    "Not said" : {},
     "Not sure" : {},
+    "Not turned in, with less than two days left." : {},
     "Not yet" : {},
     "Note" : {},
     "Note (optional)" : {},
+    "Note App Closed" : {},
+    "Note App Opened" : {},
     "Note deleted." : {},
+    "Note that ${app} was closed" : {},
+    "Note that ${app} was opened" : {},
     "Note to my future self" : {},
     "Noted on %@. Other phone time isn’t included." : {},
+    "Notes only whether something is due today, soon or later. Never which assignment." : {},
     "Notes to my future self" : {},
     "Nothing" : {},
+    "Nothing changes in Classroom." : {},
     "Nothing else changed." : {},
     "Nothing fits those choices" : {},
     "Nothing has been deleted. This can happen right after a restart or when storage is full. Unlock your phone, free up some space, then try again." : {},
+    "Nothing is added, and that’s fine" : {},
+    "Nothing is read from a calendar until you tick it." : {},
+    "Nothing learned yet" : {},
+    "Nothing new to add" : {},
     "Nothing noted" : {},
     "Nothing planned, and that’s fine. Add something if it helps." : {},
+    "Nothing recorded" : {},
+    "Nothing recorded at this moment" : {},
     "Nothing recorded here" : {},
     "Nothing recorded in this range yet." : {},
+    "Nothing recorded this week" : {},
+    "Nothing recorded this week yet." : {},
     "Nothing to do today" : {},
+    "Nothing to look back on yet" : {},
     "Nothing was changed" : {},
     "Nothing was erased" : {},
+    "Nothing was seen, but that isn’t proof. Confirm the day in Weekly Replay to count it as none." : {},
     "Nothing written down" : {},
     "Nothing yet" : {},
     "Notice what restores you" : {},
+    "Notification Center and your answers" : {},
+    "Notifications are off for Afterlife, so the time only shows here." : {},
+    "Notifications are off for Afterlife, so the time only shows in the app. You can turn them on in Settings." : {},
+    "Notifications are off for Afterlife. Until you turn them on, the time shows in the app only." : {},
     "Notifications are off for Afterlife. Your choices here are kept and start working if you turn them on." : {},
+    "Now until %@." : {},
+    "Numbers" : {},
     "OK" : {},
+    "Off" : {},
+    "Offline" : {},
+    "Older plans, signals and schoolwork are deleted, and every number is worked out again without them. There’s no single “screen time total” here, because these sources measure different things." : {},
+    "On" : {},
+    "On %lld of %lld pairs, the day with more phone time started just as early or earlier." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "On %1$lld of %2$lld pairs, the day with more phone time started just as early or earlier."
+          }
+        }
+      }
+    },
+    "On its way. Lock your phone to see how it looks there." : {},
+    "On paper, or on another device. Afterlife only knows about Start work." : {},
+    "On the day it was due" : {},
+    "On the phone before" : {},
     "On this phone" : {},
+    "Once shared, the copy is out of Afterlife’s hands." : {},
+    "Once you finish an activity or keep a memory, its week shows up here." : {},
     "Once you log or save something from these days, there’s something to look back on." : {},
     "One 10-minute block" : {},
     "One 30-minute block" : {},
+    "One evening at a time" : {},
     "One experiment runs at a time, so each result stays clear." : {},
     "One small change" : {},
     "One small thing" : {},
+    "One soft bell with a banner" : {},
     "One thing you came back to" : {},
     "One thing you made time for" : {},
     "Only what you need is in reach." : {},
     "Open" : {},
     "Open Afterlife to start." : {},
     "Open Settings" : {},
+    "Open an app with a plan" : {},
     "Open an invitation" : {},
     "Open it" : {},
     "Open on" : {},
+    "Open schoolwork" : {},
+    "Open the memory" : {},
     "Opened" : {},
+    "Opening an app?" : {},
     "Opens %@" : {},
     "Opens %@, in %@." : {
       "localizations" : {
@@ -1025,6 +1990,10 @@
         }
       }
     },
+    "Opens the day" : {},
+    "Opens your constellation" : {},
+    "Optional. Kept as your own words, never as a score." : {},
+    "Optional: rough open and close times" : {},
     "Options" : {},
     "Options for %@" : {},
     "Or in your own words" : {},
@@ -1032,8 +2001,11 @@
     "Organize practice clips" : {},
     "Organize your practice clips" : {},
     "Original restored." : {},
+    "Osmosis questions" : {},
     "Other" : {},
+    "Other days" : {},
     "Outcome" : {},
+    "Outcome unknown" : {},
     "Page %lld of %lld" : {
       "localizations" : {
         "en" : {
@@ -1046,16 +2018,34 @@
     },
     "Partly" : {},
     "Past 7 days" : {},
+    "Past the changed length" : {},
+    "Past the deadline" : {},
+    "Past the deadline, no turn-in seen" : {},
+    "Past the first length" : {},
+    "Past the plan" : {},
+    "Pattern forgotten" : {},
+    "Pattern forgotten." : {},
     "Patterns" : {},
     "Pause" : {},
     "Paused" : {},
+    "Paused, because you said “Too often”. Turn it back on whenever you like." : {},
     "Paused. Pick it up whenever you like." : {},
     "Permission is off. You can still add a reflection." : {},
+    "Personal growth" : {},
     "Personalize suggestions" : {},
     "Personalized suggestions are off. Only your current choices count." : {},
+    "Phone" : {},
+    "Phone above, work below" : {},
+    "Phone minutes before a planned start on the left, minutes from plan to start on the right. Use Show the numbers for each day." : {},
     "Phone time" : {},
+    "Phone time between plan and start" : {},
+    "Phone time during planned work" : {},
+    "Phone time in the 30 minutes before" : {},
     "Phone time notes" : {},
+    "Phone time that wasn’t marked as school and overlapped a planned work window." : {},
+    "Phone time you marked as school" : {},
     "Phone time, self-reported" : {},
+    "Phone’s own sound" : {},
     "Photo added" : {},
     "Photograph a reflection" : {},
     "Photos" : {},
@@ -1065,49 +2055,124 @@
     "Pick the apps or categories you want to see here." : {},
     "Pick three photos for your collection" : {},
     "Pick today’s start time" : {},
+    "Pin to the top" : {},
     "Place" : {},
     "Plan" : {},
+    "Plan and reality" : {},
     "Plan for later" : {},
     "Plan for today" : {},
     "Plan for tomorrow" : {},
     "Plan name" : {},
+    "Plan replaced" : {},
     "Plan saved." : {},
+    "Plan started" : {},
     "Plan the first step" : {},
+    "Plan when to start" : {},
+    "Plan when to start something" : {},
+    "Planned" : {},
     "Planned after 5 pm" : {},
     "Planned ahead" : {},
     "Planned before 5 pm" : {},
     "Planned for %@" : {},
     "Planned for %@." : {},
+    "Planned start" : {},
+    "Planned work" : {},
+    "Plans" : {},
+    "Plans and app signals" : {},
+    "Plans and reminders" : {},
+    "Plans and signals not marked as school." : {},
+    "Plans for “%@” and apps you marked as school. Kept out of every comparison with homework." : {},
+    "Plans started" : {},
+    "Plans that ended before the first deadline. Unused minutes aren’t called time saved." : {},
+    "Plans that lasted more than a minute past the final length, after any added time." : {},
+    "Plans that lasted more than a minute past the length you first chose." : {},
+    "Plans where Afterlife picked another reminder you had approved. At most one a day." : {},
+    "Plans with a known end and no added minutes." : {},
+    "Plans with no known end" : {},
+    "Plans you answered with Done, out of plans you answered at all." : {},
+    "Plans you started" : {},
+    "Plans, signals and schoolwork show up here as they happen." : {},
     "Play" : {},
     "Play one round of something together" : {},
+    "Post or create" : {},
+    "Practice" : {},
     "Practice one movement skill" : {},
+    "Practice ran late" : {},
     "Practice two songs" : {},
+    "Preview" : {},
     "Preview of the card" : {},
     "Preview of the image" : {},
     "Preview of the video" : {},
+    "Previous event" : {},
+    "Previous idea" : {},
+    "Previous week" : {},
     "Priority" : {},
+    "Problem set 10" : {},
+    "Problem set 9" : {},
     "Progress comes from your records. If you edit or delete one, this updates to match." : {},
+    "Projected" : {},
     "Projected hours by week" : {},
     "Put back in plan" : {},
     "Put your phone in another room for the first 15 minutes" : {},
     "Question" : {},
+    "Question %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Question %1$lld of %2$lld"
+          }
+        }
+      }
+    },
     "Question each day: %@" : {},
     "Quiet from" : {},
     "Quiet until" : {},
     "Random, in balanced pairs" : {},
     "Range" : {},
+    "Rated helpful" : {},
     "Reach something you’re proud of" : {},
+    "Reached" : {},
+    "Read chapters 4 and 5" : {},
     "Read four pages without stopping" : {},
     "Read how someone else solved it" : {},
     "Read something just for fun" : {},
     "Reading" : {},
+    "Reads the titles, deadlines and turn-in times of your own assignments. It can’t see grades, classmates, attachments or messages, and it can’t change or submit anything." : {},
+    "Reason" : {},
+    "Reasons" : {},
+    "Reasons for plans" : {},
+    "Reasons you gave" : {},
+    "Recaps" : {},
+    "Recent answers count more: one from 28 days ago counts half as much as one from today. Answers from the same time of day and a similar length count most. Your own setting wins every tie." : {},
+    "Recorded" : {},
     "Recorded for today" : {},
+    "Records" : {},
+    "Records behind it" : {},
+    "Records left out before sharing: %lld. The numbers above still count them." : {},
+    "Records to check" : {},
     "Reflection deleted." : {},
     "Reflection saved." : {},
+    "Relationships" : {},
     "Remind me" : {},
+    "Reminder" : {},
+    "Reminder answered" : {},
+    "Reminder for this plan" : {},
+    "Reminder rated" : {},
+    "Reminder ratings" : {},
+    "Reminder requested" : {},
+    "Reminder requests" : {},
+    "Reminder requests and answers" : {},
+    "Reminder seen in Notification Center" : {},
     "Reminders" : {},
+    "Reminders Afterlife asked iOS for that got no response. This doesn’t say whether they were seen." : {},
+    "Reminders Afterlife asked iOS to show. iOS decides whether and when." : {},
     "Reminders are off for Afterlife" : {},
     "Reminders never include your notes or activity names." : {},
+    "Reminders requested" : {},
+    "Reminders used" : {},
+    "Reminders whose sound was left out because they fell in your quiet hours." : {},
+    "Reminders with no answer" : {},
     "Remove" : {},
     "Remove photo" : {},
     "Removed from your plan." : {},
@@ -1117,9 +2182,14 @@
     "Repeats" : {},
     "Replace" : {},
     "Replace everything on this phone?" : {},
+    "Replace it" : {},
     "Replace with this backup" : {},
+    "Replaced by a new plan" : {},
+    "Replacing closes the first plan and its reminder." : {},
     "Replay" : {},
+    "Reply to someone" : {},
     "Reset" : {},
+    "Reset learning" : {},
     "Rest" : {},
     "Rest on purpose" : {},
     "Rest on purpose three times" : {},
@@ -1131,66 +2201,113 @@
     "Restore goal" : {},
     "Restore the original" : {},
     "Restoring replaces everything currently in Afterlife. If anything goes wrong, your current records stay." : {},
+    "Result" : {},
     "Results stay hidden until the end, so they can’t sway your answers." : {},
     "Resume" : {},
     "Return to it" : {},
+    "Returned by teacher" : {},
     "Reveal" : {},
     "Reveal %@" : {},
     "Review five vocabulary words" : {},
     "Review my notes" : {},
-    "Rooftop light" : {},
+    "Right on time" : {},
     "Routine" : {},
     "Routine %@" : {},
     "Routine A" : {},
     "Routine B" : {},
+    "Routine block" : {},
+    "Routine deleted." : {},
+    "Row %lld" : {},
+    "Rows to fix" : {},
+    "Said work began elsewhere" : {},
+    "Same as last week" : {},
+    "Same clock time" : {},
     "Same time as" : {},
     "Sample data" : {},
     "Save" : {},
     "Save a copy of the raw file" : {},
     "Save a moment together" : {},
     "Save as a memory" : {},
+    "Save battery" : {},
     "Save five photos you like" : {},
     "Save for later" : {},
     "Save minutes" : {},
+    "Save that time" : {},
     "Save three results you like" : {},
+    "Saved" : {},
+    "Saved decisions" : {},
     "Saved memories" : {},
     "Saved plan deleted." : {},
     "Saved plans" : {},
     "Say how it went" : {},
+    "Say what you’re here for and for how long. Afterlife reminds you when the time is up." : {},
+    "School" : {},
+    "School days" : {},
+    "School or work" : {},
+    "Schoolwork" : {},
     "Screen Time" : {},
     "Screen Time isn’t available here" : {},
+    "Search activities and memories" : {},
+    "Search records" : {},
     "See entries" : {},
     "See experiments" : {},
     "See people more often" : {},
+    "See the goal" : {},
     "See the result" : {},
+    "See what was recorded around it" : {},
     "See your Screen Time here" : {},
+    "Seen in Notification Center or answered" : {},
     "Self-reported" : {},
     "Send a photo that made you think of them" : {},
+    "Send a test in 5 seconds" : {},
     "Send someone a specific thank-you" : {},
     "Sessions" : {},
+    "Set a time" : {},
+    "Set a time before you open an app, and your week draws itself here." : {},
+    "Set it to run without asking, and add the action “Note App Opened” with the same name." : {},
     "Set out tomorrow’s study materials" : {},
     "Set time and see today’s routine" : {},
+    "Sets up a randomized experiment" : {},
     "Settings" : {},
     "Seven evening walks" : {},
     "Share" : {},
+    "Share as a PDF" : {},
+    "Share as a spreadsheet" : {},
     "Share how it’s going" : {},
     "Share image" : {},
     "Share invitation file" : {},
     "Share progress" : {},
     "Share video" : {},
+    "Shift" : {},
+    "Short bell" : {},
+    "Shortcut" : {},
+    "Shortcuts automations" : {},
+    "Shorter than planned" : {},
     "Show" : {},
     "Show again" : {},
     "Show all %lld" : {},
+    "Show as a chart" : {},
     "Show as a list" : {},
+    "Show as a sky" : {},
     "Show as a table" : {},
     "Show as pages" : {},
     "Show ideas for anywhere" : {},
     "Show it to someone" : {},
     "Show less" : {},
+    "Show me the opposite" : {},
     "Show my next plan in the widget" : {},
+    "Show the landscape" : {},
     "Show the math" : {},
+    "Show the numbers" : {},
+    "Show the reason on the lock screen" : {},
     "Show your work to one person" : {},
     "Shown in the last 90 days" : {},
+    "Shows what it’s based on" : {},
+    "Sign-in expired" : {},
+    "Signals" : {},
+    "Signals show rough times only." : {},
+    "Silent banner" : {},
+    "Silent mode, Focus and your volume always win. Afterlife never overrides them." : {},
     "Similar activities at this time of day were worth it %lld of %lld times since %@." : {
       "localizations" : {
         "en" : {
@@ -1236,38 +2353,68 @@
     "Simpler, but observational: anything else that changes halfway can look like an effect." : {},
     "Sit outside for a few minutes" : {},
     "Sketch the object nearest to you" : {},
+    "Skies" : {},
     "Skill path" : {},
     "Skip" : {},
+    "Skip this question" : {},
     "Skipped" : {},
     "Skipped." : {},
     "Slow evenings" : {},
     "Smallest difference that matters" : {},
     "Social" : {},
+    "Some app signals, no plans yet" : {},
+    "Some classes couldn’t be read last time, so their work may be out of date." : {},
     "Some numbers or dates in it are impossible." : {},
+    "Some of it still counts" : {},
     "Someone else had some." : {},
     "Someone new to it could follow your three sentences." : {},
     "Something else" : {},
+    "Something to try" : {},
     "Something went wrong while copying it. Your text is still here, so you can try again." : {},
+    "Something you’d like to do next" : {},
     "Somewhere quiet" : {},
+    "Source" : {},
+    "Source notes" : {},
+    "Speed" : {},
     "Spend two hours on it" : {},
     "Spend two minutes getting your materials ready first" : {},
+    "Stage" : {},
+    "Stars" : {},
     "Start" : {},
     "Start %@" : {},
+    "Start Favorite Plan" : {},
+    "Start Intent" : {},
+    "Start a five-minute “Reply to someone” plan before homework" : {},
+    "Start a plan" : {},
+    "Start a plan before you open an app and it will show up here." : {},
+    "Start a plan for ${purpose} lasting ${length}" : {},
     "Start a small tradition" : {},
+    "Start from the Home Screen" : {},
+    "Start learning again?" : {},
     "Start now" : {},
     "Start the task" : {},
     "Start the way you usually do" : {},
     "Start time" : {},
+    "Start time planned" : {},
     "Start with a question" : {},
     "Start without writing anything down" : {},
+    "Start work" : {},
     "Start “%@”" : {},
+    "Started" : {},
+    "Started after plan" : {},
     "Started or planned" : {},
+    "Started within 10 minutes" : {},
     "Started within 15 minutes" : {},
     "Starting" : {},
     "Starting this task from the experiment fills in the answer for you." : {},
     "Starts" : {},
+    "Starts right away" : {},
+    "Starts the reason and length you starred in Afterlife, with no questions." : {},
+    "Starts were usually later on days with more phone time first" : {},
+    "Stay in the night" : {},
     "Steps" : {},
     "Steps, one per line (optional)" : {},
+    "Still open" : {},
     "Still want these?" : {},
     "Stop" : {},
     "Stop comparing" : {},
@@ -1277,9 +2424,13 @@
     "Stop without logging?" : {},
     "Storage didn’t respond. Restart your phone and try again." : {},
     "Stretch your neck and shoulders" : {},
+    "Stretches between an app’s opened and closed signals. Each edge is about 5 seconds off, and time in the app isn’t verified." : {},
     "Study" : {},
+    "Submission created" : {},
     "Suggest a plan with a day and time" : {},
     "Suggestions start fresh. Your activities, memories and charts stay exactly as they are." : {},
+    "Swipe up or down for each day" : {},
+    "Take a break" : {},
     "Take a long walk somewhere green" : {},
     "Take a short photo walk" : {},
     "Take a slow shower or bath" : {},
@@ -1287,65 +2438,127 @@
     "Take one piece from start to rough finish" : {},
     "Take the first step" : {},
     "Take the stairs up and down once" : {},
+    "Taken back" : {},
     "Talked the whole way home with Ana" : {},
+    "Tap a mark to see what it was." : {},
+    "Tap the new icon. Pick a reason, pick a length, and the app opens with your plan running." : {},
     "Task" : {},
     "Ten minutes later it was gone." : {},
     "Test it" : {},
+    "Test this next week" : {},
     "Text size, motion and contrast follow your phone’s Accessibility settings." : {},
+    "That a shortcut ran when you opened or left an app you named." : {},
     "That change wasn’t saved" : {},
+    "That could mean a quiet day, or a day that wasn’t written down. Mark it complete if you know nothing is missing." : {},
     "That experiment was deleted." : {},
     "That isn’t the same as nothing happening. You can still add something." : {},
     "That note was deleted." : {},
     "That photo couldn’t be loaded. You can still save." : {},
-    "That session ended while you were away. How much time should we log?" : {},
+    "That session ended while you were away. You can change the time on the last step." : {},
     "That session was deleted." : {},
+    "That’s a different school account. Delete the school records here first, so two people’s work never mixes." : {},
     "That’s at least the difference you said would matter to you." : {},
+    "That’s more than %lld rows. Split the file and try again." : {},
     "That’s smaller than the difference you said would matter to you." : {},
+    "The 90th percentile. It’s always the length of a real plan." : {},
+    "The assignment changed" : {},
     "The backup wasn’t made" : {},
     "The backup wasn’t saved" : {},
     "The cup is empty." : {},
+    "The day only" : {},
+    "The deadline passed and nobody said what happened, or the answer came more than 30 minutes later. No time is counted for them." : {},
+    "The earliest clock time among this week’s plans and signals." : {},
     "The file is damaged or incomplete." : {},
+    "The file is empty." : {},
     "The file is larger than an invitation should be." : {},
     "The file isn’t a photo Afterlife can read." : {},
     "The file isn’t a valid Afterlife invitation." : {},
     "The file isn’t encrypted. It contains your notes, goals and answers, so keep it somewhere private. Screen Time choices are never included." : {},
     "The file opens in Afterlife. It holds the title, activity and dates, and nothing about you." : {},
     "The file wasn’t saved" : {},
+    "The first row needs a column called “title”." : {},
+    "The first rows of the file" : {},
     "The image wasn’t saved" : {},
     "The invitation has a real day in it." : {},
+    "The lake before anyone was up" : {},
+    "The largest amount any plan went past its first length." : {},
+    "The last 28 days of this range. Tap a mark to see what it was." : {},
     "The last song faded out." : {},
+    "The latest clock time among this week’s plans, answers and signals. It says nothing about sleep." : {},
+    "The lengths you first chose, added up." : {},
+    "The longest plan with both ends recorded." : {},
+    "The middle daily phone total on days when an assignment was due." : {},
+    "The middle daily phone total on days with a school block." : {},
+    "The middle daily phone total on days with a shift." : {},
+    "The middle daily phone total on days with practice." : {},
+    "The middle daily total for Monday to Friday, on days with something recorded." : {},
+    "The middle daily total for Saturday and Sunday, on days with something recorded." : {},
+    "The middle gap between turning in and the deadline, where both have a time. Negative is late." : {},
+    "The middle length, from Start to your answer." : {},
+    "The middle of (first recorded start) minus (planned start). Negative is early. Work done elsewhere may be missing." : {},
+    "The middle of (time from start to finish) minus (first length). Negative means shorter." : {},
+    "The middle of the whole span from first starting to turning in. Includes breaks, sleep and everything between." : {},
+    "The only proof Afterlife has that a reminder arrived. Cleared ones may be missing." : {},
     "The page has one finished outline." : {},
     "The paragraph has an ending." : {},
     "The photo couldn’t be downloaded. Check your connection to iCloud Photos, or choose another." : {},
     "The photo wasn’t added" : {},
     "The preview is exactly what you’ll share. Your words and photos stay out unless you add them." : {},
-    "The puddle outside the library" : {},
+    "The reason, planned minutes, extra time, and when you answered." : {},
     "The restore didn’t finish, so your current records were kept as they were." : {},
     "The round finished." : {},
     "The routine wasn’t fully followed on %@. Those days still count, which can make the two look more alike." : {},
+    "The same total with every added five minutes." : {},
+    "The same, within 15 minutes." : {},
+    "The same, within 5 minutes." : {},
     "The sample is fictional and stays separate from anything you add." : {},
     "The session behind this answer was deleted." : {},
+    "The sign-in has expired. Connect again to keep it up to date." : {},
+    "The sound your phone uses for notifications" : {},
     "The step is small enough to start right away." : {},
     "The test runs, passing or failing." : {},
     "The third song ended." : {},
+    "The time added by those extensions. Gaps before a late one aren’t included." : {},
+    "The time shows in Afterlife only" : {},
+    "The time shows in Afterlife only." : {},
+    "The title is missing or too long." : {},
+    "The turn-in that stands now came after the deadline that applied then." : {},
+    "The turn-in that stands now, compared with the deadline that applied then. Deadlines without a time are compared by day." : {},
+    "The two kinds of days look much alike" : {},
     "The two routines" : {},
     "The video didn’t finish. Nothing was shared." : {},
     "The way you do it now" : {},
+    "The week isn’t over, so earlier weeks are cut at the same day and time." : {},
     "The widget stays generic unless you turn this on. It never shows notes, photos or experiments." : {},
     "There isn’t enough free space for a video. An image still works." : {},
     "There’s nothing recorded for that week." : {},
+    "These happened near each other in time. That doesn’t show that one led to the other." : {},
+    "They leave your replay and report too. This can’t be undone." : {},
     "They’ve seen it." : {},
+    "This assignment was deleted" : {},
+    "This can’t be undone. Your plans stay." : {},
     "This challenge has already ended." : {},
     "This challenge was deleted" : {},
+    "This copy of Afterlife has no Google client ID yet, so it can’t connect. Everything else here works without it." : {},
+    "This copy of Afterlife has no Google client ID yet. Adding assignments by hand and from a file still works." : {},
+    "This day" : {},
+    "This day is complete" : {},
     "This deletes every goal, activity, memory, photo and setting in Afterlife on this phone. It can’t be undone. Type ERASE to confirm." : {},
     "This experiment was deleted" : {},
     "This file can’t be restored" : {},
     "This invitation can’t be opened" : {},
     "This is a small personal test. It can point you somewhere, but chance alone could produce a difference like this." : {},
+    "This is only a test." : {},
+    "This is the reminder you chose." : {},
+    "This isn’t a text spreadsheet, or it’s too large." : {},
     "This memory was deleted" : {},
+    "This month" : {},
     "This note was deleted" : {},
     "This one stays yours. Nothing expires." : {},
     "This photo is missing" : {},
+    "This plan has no reminder yet." : {},
+    "This range has %@ less." : {},
+    "This range has %@ more." : {},
     "This removes %@ and %lld answers. Activities you logged stay." : {
       "localizations" : {
         "en" : {
@@ -1490,80 +2703,200 @@
         }
       }
     },
+    "This week" : {},
+    "This week’s stars" : {},
+    "This week’s stars. %@" : {},
+    "This week’s stars. None yet." : {},
     "This won’t repeat anymore." : {},
+    "This year" : {},
     "Three different activities in a week" : {},
+    "Three finished ones are enough for a first summary." : {},
     "Three photos are set aside together." : {},
     "Time" : {},
+    "Time between %@ and %@. You can change the window in settings." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Time between %1$@ and %2$@. You can change the window in settings."
+          }
+        }
+      }
+    },
+    "Time between start and finish" : {},
     "Time for A" : {},
     "Time for B" : {},
+    "Time inside the bedtime window you entered. Without one, nothing is worked out." : {},
     "Time left" : {},
+    "Time on your phone" : {},
+    "Time planned after changes" : {},
+    "Time planned at the start" : {},
     "Time spent" : {},
+    "Time working" : {},
     "Timeline" : {},
+    "Timeline of the day" : {},
+    "Times a new stretch began within 2 minutes of the last one ending. Not the same as picking up your phone, which Afterlife can’t see." : {},
+    "Times from signals are close, not exact, and are always marked ≈. Shortcuts can miss one, send it twice, or count Control Center as leaving. Afterlife only writes down the signal. It never reopens or closes an app, and it can’t see anything you do inside one." : {},
+    "Times you added five minutes" : {},
     "Times you marked each one worth it. Answers fade: one from 28 days ago counts half as much as one from today." : {},
     "Time’s up" : {},
+    "Timing" : {},
     "Title" : {},
+    "Titles, classes, deadlines, when you worked, and when you turned things in." : {},
     "To" : {},
+    "To change the choices later, edit the shortcut. If you use the first recipe, the choices come from Afterlife, so you change them under Plans and reminders, Reasons." : {},
+    "To the minute" : {},
+    "To the second" : {},
     "Today" : {},
     "Today is still in progress." : {},
     "Today’s plan" : {},
     "Tomorrow" : {},
     "Too hard" : {},
     "Too little information to compare" : {},
+    "Too often" : {},
+    "Took back “%@”" : {},
     "Took the long route on purpose." : {},
+    "Tried something different" : {},
+    "Try a reason, a class or a kind of event." : {},
     "Try a shorter activity, add your own, or choose to rest. All three count." : {},
     "Try again" : {},
+    "Try different reminders" : {},
     "Try two ways of doing something, on days picked at random, and see which one suits you." : {},
+    "Try your usual routine on some days and a five-minute reply plan before homework on others, picked at random. The result is whether you began within 10 minutes of your plan." : {},
+    "Trying one you approved, to compare." : {},
+    "Turn off" : {},
+    "Turned in" : {},
+    "Turned in late" : {},
+    "Turned in most recently" : {},
+    "Turned in on time" : {},
+    "Turned in “%@”" : {},
+    "Turned in, then unsubmitted, with nothing turned in since." : {},
+    "Turning this off here stops new signals from being saved. Delete the automations in Shortcuts to stop them running." : {},
     "Two routines" : {},
     "Type ERASE" : {},
+    "Type one in, or bring in a list. Afterlife only writes down when you start and turn things in. It never submits or changes schoolwork." : {},
+    "Typical day with something due" : {},
+    "Typical difference from plan" : {},
+    "Typical length" : {},
+    "Typical practice day" : {},
+    "Typical school day" : {},
+    "Typical shift day" : {},
+    "Typical start, compared with plan" : {},
+    "Typical start: %@ after plan with 10 minutes or more on the phone in the half hour before, and %@ with 2 minutes or less. From %lld pairs of similar days over %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Typical start: %1$@ after plan with 10 minutes or more on the phone in the half hour before, and %2$@ with 2 minutes or less. From %3$lld pairs of similar days over %4$@."
+          }
+        }
+      }
+    },
+    "Typical time before the deadline" : {},
+    "Typical time over or under, by reason" : {},
+    "Typical weekday" : {},
+    "Typical weekend day" : {},
     "Under 1 min" : {},
+    "Under each one, add “Start Intent” with that reason and a length filled in." : {},
     "Undo" : {},
+    "Unknown" : {},
+    "Unknown end" : {},
+    "Unknown time" : {},
+    "Unmark as complete" : {},
+    "Unpin" : {},
     "Unplanned" : {},
     "Unsure" : {},
+    "Untitled assignment" : {},
     "Upcoming" : {},
+    "Update now" : {},
+    "Upper wings: 10 minutes or more on the phone first. Lower wings: 2 minutes or less. Each line is one day, so tap one to see it." : {},
+    "Use Previous event and Next event, or the list below." : {},
     "Use a starting path" : {},
+    "Use in an automation that runs when an app is closed or you switch away. Afterlife saves only the name you gave it and the time." : {},
+    "Use in an automation that runs when an app is opened. Afterlife saves only the name you gave it and the time." : {},
+    "Use the original lengths" : {},
     "Use this" : {},
     "Use your own words. You can change this later." : {},
+    "Used only to compare similar days. It never sets reminders." : {},
     "Uses your own “worth your time” answers, on this phone only." : {},
     "Usual time" : {},
     "Usually takes" : {},
     "Version %lld. The earlier version is kept under Finished." : {},
     "Video" : {},
-    "Waited for the ripples to stop. The whole building was in it." : {},
+    "Video app" : {},
+    "View examples" : {},
+    "Vocabulary review" : {},
+    "Waited for the wind to stop. The whole ridge was in the water." : {},
     "Walk and talk with someone" : {},
     "Walk around the block" : {},
     "Walk for ten minutes after dinner" : {},
     "Was it worth your time?" : {},
+    "Was that reminder helpful?" : {},
+    "Was today’s reminder helpful?" : {},
     "Watch" : {},
+    "Watch for fun" : {},
     "Week" : {},
     "Week starts on" : {},
     "Weekend" : {},
+    "Weekly Replay" : {},
+    "Weekly routine" : {},
     "Weeks" : {},
-    "Welcome back. What fits today?" : {},
     "What" : {},
+    "What AFTERLIFE learned" : {},
+    "What Afterlife has learned about your reminders" : {},
+    "What are you here for?" : {},
     "What counts" : {},
     "What do you want to remember?" : {},
     "What do you want to tell yourself?" : {},
+    "What got in the way?" : {},
+    "What happened around the start" : {},
     "What it has learned" : {},
+    "What my phone knows" : {},
     "What stood out?" : {},
+    "What this can’t tell you" : {},
     "What to do" : {},
+    "What to include" : {},
     "What to keep in mind" : {},
+    "What was going on before a late start" : {},
     "What was it for?" : {},
+    "What would you change next week?" : {},
     "What would you like more time for?" : {},
     "What would you like to do?" : {},
     "What would you like to make room for next week?" : {},
+    "What you came for" : {},
     "What you’ll record" : {},
+    "What’s covered" : {},
     "When" : {},
     "When a note to yourself opens" : {},
     "When a session’s time is up" : {},
     "When a weekly recap is ready" : {},
     "When do you plan to start today?" : {},
     "When do you usually have a little time?" : {},
+    "When it happened" : {},
+    "When time is up" : {},
     "When you answer “Worth your time?” with yes or no, it shows up here." : {},
+    "When you were on your phone" : {},
     "Where it went" : {},
     "Where it works" : {},
+    "Whether you called a reminder helpful." : {},
+    "Which app? Optional." : {},
+    "Whoever builds the app adds one in Config/School.local.xcconfig. SETUP.md has the steps. A school may also need to approve it." : {},
     "Why this?" : {},
+    "Why. A hard assignment, a late practice or a bad day could lead to both more phone time and a later start." : {},
+    "Without a time, only days are compared. Afterlife won’t guess midnight." : {},
     "Without a yes or no" : {},
+    "Without the reason, the reminder says only that your minutes are up. Quiet hours are set under Reminders." : {},
+    "Work" : {},
+    "Work finished" : {},
+    "Work paused" : {},
+    "Work resumed" : {},
+    "Work saved." : {},
+    "Work started" : {},
     "Work through one problem slowly" : {},
+    "Work you recorded" : {},
+    "Worked %@" : {},
+    "Worked out" : {},
+    "Working now" : {},
     "Worth it %lld of %lld times" : {
       "localizations" : {
         "en" : {
@@ -1608,12 +2941,18 @@
     "Write three plain sentences" : {},
     "Write your first step, then start" : {},
     "Written %@" : {},
+    "Written down" : {},
     "Wrong time" : {},
     "Years" : {},
     "Yes" : {},
+    "Yes answers out of all Yes and No answers. Reminders you didn’t rate aren’t counted either way." : {},
     "Yes or no question" : {},
     "Yesterday" : {},
+    "You" : {},
+    "You already have a plan running" : {},
+    "You already have a plan running: %@." : {},
     "You already have a session open. Finish it first." : {},
+    "You already have an experiment running. Finish it first." : {},
     "You asked to see it today." : {},
     "You came back to “%@”" : {},
     "You came back to “%@” %lld times and marked it worth your time %lld times." : {
@@ -1637,7 +2976,9 @@
       }
     },
     "You came back with at least three frames." : {},
+    "You came to: %@" : {},
     "You can allow them in the Settings app under Notifications. Everything else works without them." : {},
+    "You can change every part of it before it begins." : {},
     "You can see how the two routines compared." : {},
     "You chose %@ energy. This needs %@." : {
       "localizations" : {
@@ -1657,6 +2998,7 @@
     "You finished two comfortable rounds." : {},
     "You got up when you felt ready." : {},
     "You haven’t rated this one yet, so your ratings didn’t move it." : {},
+    "You haven’t starred a plan yet. You can in Afterlife, on the start screen." : {},
     "You kept one photo you like." : {},
     "You marked %@ as unplanned. “%@” takes about %@, so it would fit %@." : {
       "localizations" : {
@@ -1716,8 +3058,70 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
+            "state" : "translated",
+            "value" : "You rated it %#@times@ since %2$@: %3$lld worth it, %4$lld not."
+          },
+          "substitutions" : {
+            "times" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg time"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg times"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "You rated “%@” helpful on %lld of %lld afternoons." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
             "state" : "new",
-            "value" : "You rated it %1$lld times since %2$@: %3$lld worth it, %4$lld not."
+            "value" : "You rated “%1$@” helpful on %2$lld of %3$lld afternoons."
+          }
+        }
+      }
+    },
+    "You rated “%@” helpful on %lld of %lld evenings." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You rated “%1$@” helpful on %2$lld of %3$lld evenings."
+          }
+        }
+      }
+    },
+    "You rated “%@” helpful on %lld of %lld mornings." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You rated “%1$@” helpful on %2$lld of %3$lld mornings."
+          }
+        }
+      }
+    },
+    "You rated “%@” helpful on %lld of %lld nights." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You rated “%1$@” helpful on %2$lld of %3$lld nights."
           }
         }
       }
@@ -1737,9 +3141,12 @@
     "You recorded %@ of a personal experiment." : {},
     "You repeated it until one attempt felt smooth." : {},
     "You said each one from memory once." : {},
+    "You said it was worth your time." : {},
+    "You said it wasn’t worth your time." : {},
     "You saw it last time too, so it moved down slightly." : {},
     "You sent it, with one line about why." : {},
     "You sent it." : {},
+    "You sign in on Google’s own page. Afterlife never sees your password, and the sign-in is kept in this phone’s Keychain." : {},
     "You spent most of it outdoors." : {},
     "You stopped at a good place." : {},
     "You stopped when you wanted to." : {},
@@ -1747,10 +3154,18 @@
     "You walked back together." : {},
     "You were outside for as long as felt good." : {},
     "You weren’t sure" : {},
+    "You weren’t sure it was worth your time." : {},
     "You wrote down one thing to try." : {},
+    "Your %@ are up. All done?" : {},
+    "Your 5 minutes are up. All done?" : {},
+    "Your answers" : {},
     "Your clips are named or deleted." : {},
+    "Your confirmation" : {},
     "Your data" : {},
     "Your experiment has a check-in today" : {},
+    "Your experiment picked this one for today." : {},
+    "Your extra %@ are up. All done?" : {},
+    "Your first star is waiting" : {},
     "Your logged activities stay." : {},
     "Your longest moment was %@ of “%@”." : {
       "localizations" : {
@@ -1763,12 +3178,15 @@
       }
     },
     "Your moments were spread across %@." : {},
+    "Your next activity" : {},
     "Your next day is %@." : {},
+    "Your own answers. Silence is never counted as an answer." : {},
+    "Your own entries are as exact as you make them. Classroom gives exact turn-in times." : {},
     "Your own estimate, kept separate from activity minutes." : {},
     "Your phone is almost full. Free up some space and try again." : {},
     "Your phone is low on memory. Close another app and try again, or share an image." : {},
     "Your phone may be low on storage. Free up some space, then try again. Everything saved earlier is still here." : {},
-    "Your phone’s clock changed during this session, so check the time below." : {},
+    "Your phone’s clock changed during this session, so check the time before you save." : {},
     "Your phone’s own iCloud or computer backups may still hold an older copy. Manage those in the Settings app." : {},
     "Your plan is now %@, %@ a week." : {
       "localizations" : {
@@ -1780,22 +3198,71 @@
         }
       }
     },
+    "Your plans" : {},
+    "Your ratings" : {},
+    "Your ratings put this one ahead." : {},
+    "Your routine" : {},
+    "Your school or Google didn’t allow this. A school administrator may need to approve Afterlife." : {},
+    "Your sky is empty for now. One small thing puts the first star in it." : {},
+    "Your time is up" : {},
     "Your usual first 15 minutes" : {},
+    "Your usual routine before homework" : {},
     "Your weekly recap is ready" : {},
+    "Your weekly routine" : {},
     "Yours" : {},
     "You’ll see what’s inside before anything changes." : {},
     "You’re back at the start." : {},
     "You’re back where you started." : {},
     "You’re in." : {},
     "You’ve been invited" : {},
+    "You’ve reached the daily limit you set, so it shows in Afterlife only." : {},
+    "Zoom in" : {},
+    "Zoom out" : {},
+    "about %@ on the phone" : {},
+    "answered plans" : {},
     "app code coding program software website game script" : {},
+    "assignments" : {},
+    "assignments with both" : {},
     "clip video film music practice" : {},
+    "days" : {},
     "draw sketch paint art illustrat" : {},
+    "due %@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "due %1$@, %2$@"
+          }
+        }
+      }
+    },
+    "due %@, no time given" : {},
+    "gaps between stretches" : {},
+    "iOS will ask for calendar access. Afterlife reads titles and dates from the calendars you tick, and saves only the events you pick." : {},
     "iOS will ask for permission. You can say no and keep adding estimates by hand." : {},
+    "iOS will ask if Afterlife can send you this reminder." : {},
     "left" : {},
+    "minute" : {},
     "minutes" : {},
+    "no school" : {},
     "photo picture camera image" : {},
+    "planned %@" : {},
+    "planned work" : {},
+    "planned work windows" : {},
+    "plans" : {},
+    "plans with a known end" : {},
+    "possible after %@ if this plan happened" : {},
     "possible by %@ if this plan happened" : {},
+    "practice day" : {},
+    "ratings" : {},
+    "records" : {},
+    "reminders requested" : {},
+    "routine" : {},
+    "school day" : {},
+    "stretches" : {},
+    "turn-ins with a time" : {},
+    "work stretches" : {},
+    "working" : {},
     "writ story journal poem blog novel" : {},
     "× %@ follow-through = %@" : {
       "localizations" : {
@@ -1806,7 +3273,46 @@
           }
         }
       }
-    }
+    },
+    "“%@” began %@ after its plan" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "“%1$@” began %2$@ after its plan"
+          }
+        }
+      }
+    },
+    "“%@” isn’t a time zone name." : {},
+    "“%@” was due" : {},
+    "“%@” was returned" : {},
+    "“Custom” is always there too, for any whole number of minutes from 1 to 180." : {},
+    "“Video app” works as well as a real name. Afterlife can’t check, and doesn’t try." : {},
+    "“What you came for” also needs “Show the reason on the lock screen”." : {},
+    "≈ %@ on the phone, started %@ from plan" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "≈ %1$@ on the phone, started %2$@ from plan"
+          }
+        }
+      }
+    },
+    "≈ %@ phone, %@ start" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "≈ %1$@ phone, %2$@ start"
+          }
+        }
+      }
+    },
+    "≈ Estimated" : {},
+    "≈ Minutes in each hour, from plans and signals. An empty square means nothing was recorded." : {},
+    "≈ Uses signals, which are close but not exact" : {}
   },
   "version" : "1.0"
 }

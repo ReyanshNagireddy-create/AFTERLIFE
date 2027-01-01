@@ -10,6 +10,7 @@ How records are stored, moved and removed. For the plain-language version, see [
 | Photos | `Library/Application Support/Afterlife/Media/` | Complete | Yes |
 | Screen Time choices (Connected) | `Library/Application Support/ScreenTimeScope.json` | Complete | No |
 | Widget snapshot (Connected) | App Group folder, `today-widget.json` | After first unlock | Not excluded |
+| Classroom sign-in | iPhone Keychain, this phone only | After first unlock | No |
 | Sharing files | Temporary folder, `AfterlifeExports/` | Complete | No |
 | Sample photos | Temporary folder, `AfterlifeSample-…/` | iOS default | No |
 
@@ -35,6 +36,12 @@ Every record has a permanent identifier and created and modified dates. Days are
 | Week note | A memory chosen as the highlight |
 | Milestone, saved plan | Goal |
 | Challenge | – |
+| App name | – |
+| Plan before opening an app | App name. Keeps the first and the revised deadline, each extension, how it ended and which reminder it used |
+| Timeline event | Plan or assignment. Has a time, a kind, a source and how exact it is |
+| Assignment | Its place in Classroom or a calendar, if it came from there. Keeps earlier deadlines and turn-ins |
+| Work block | Assignment. One stretch per start and pause |
+| Weekly routine | – |
 
 ## Deleting
 
@@ -45,6 +52,9 @@ Every record has a permanent identifier and created and modified dates. Days are
 | Experiment | Its schedule and answers | Sessions done during it |
 | Memory or capsule | Its photo files | Anything else that mentioned it, without the link |
 | Repeating plan | Future unfinished copies | Past ones |
+| Plans and their history | Their timeline events and what was learned from their ratings | Schoolwork and app signals |
+| Assignment | Its work blocks and timeline events | Your plans |
+| Anything, by age | Plans, signals and schoolwork older than the time you chose (30, 90 or 365 days) | Activities, memories and experiments, which are never deleted by age |
 
 Most deletions can be undone from the message that appears. Memories, capsules and goals ask first, because they can't.
 
@@ -62,6 +72,7 @@ Timers are worked out from timestamps. Nothing is written every second.
 | --- | --- |
 | 1 | First schema |
 | 2 | Added week notes and challenges. Existing records aren't rewritten. |
+| 3 | Added app names, plans, timeline events, assignments, work blocks and weekly routines. Existing records aren't rewritten. |
 
 A failed migration stops with a message. It never deletes the old file.
 
@@ -73,6 +84,16 @@ JSON: format name, version, date, every record, and optional photos with a check
 - You see what's inside before anything changes.
 - Restoring replaces everything in one transaction. If any part fails, records and photos go back to how they were.
 - Left out: Screen Time choices, permissions, the widget setting. A running timer is saved as paused.
+
+## Assignment spreadsheet (`.csv`)
+
+Columns: `title`, `course`, `due_date`, `due_time`, `time_zone`, `effort_minutes`, `planned_date`, `planned_time`, `turned_in_date`, `turned_in_time`. Only `title` is needed. Dates look like 2027-01-15 and times like 16:30. A date without a time is kept as a date.
+
+Up to 2 MB and 2,000 rows. Rows with problems are listed with their line number, rows you already have are skipped, and nothing is added until you've seen the preview. **Schoolwork → Get the blank template** makes one to fill in.
+
+## Weekly export (`.csv`, `.pdf`)
+
+One row per record, with its time, time zone, source and how exact it is. App names and assignment titles are blank unless you include them. Reasons are included unless you leave them out, and any record can be removed first. Text that a spreadsheet would run as a formula is made harmless.
 
 ## Invitation file (`.afterlifechallenge`)
 

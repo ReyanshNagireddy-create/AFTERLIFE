@@ -5,3 +5,4 @@ xcuserdata/
 *.xcuserstate
 *.xcresult
 Config/Signing.local.xcconfig
+Config/School.local.xcconfig

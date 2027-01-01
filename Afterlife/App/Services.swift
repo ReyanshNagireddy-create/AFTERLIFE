@@ -9,6 +9,8 @@ struct Services: Sendable {
     var notifications: any NotificationClient
     var widget: any WidgetClient
     var seed: @Sendable () -> UInt64
+    var school: any SchoolProvider = NoSchool()
+    var calendar: any CalendarReading = NoCalendar()
 
     var storeURL: URL { directory.appending(path: "Afterlife.store") }
     var mediaURL: URL { directory.appending(path: "Media") }
@@ -17,7 +19,8 @@ struct Services: Sendable {
         let base = URL.applicationSupportDirectory.appending(path: "Afterlife")
         var services = Services(
             clock: .system, directory: base, openStore: { try RecordStore.open(at: $0) },
-            notifications: SystemNotifications(), widget: BuildCapabilities.widget(), seed: { UInt64.random(in: 1...UInt64.max) })
+            notifications: SystemNotifications(), widget: BuildCapabilities.widget(), seed: { UInt64.random(in: 1...UInt64.max) },
+            school: ClassroomClient(clientID: ClassroomClient.configuredClientID), calendar: SystemCalendar())
         #if DEBUG
         TestHooks.apply(to: &services)
         #endif

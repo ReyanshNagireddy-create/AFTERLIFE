@@ -88,30 +88,40 @@ struct TodayWidgetView: View {
     }
 }
 
-/// A low sun and three lines. Decorative, and the same every day. It stays in the top third so it never
-/// runs behind words, and steps aside when larger text needs the room.
+/// The lake at twilight, drawn from plain shapes because widgets can't run the live one. The words sit on
+/// the dark water, and the picture steps aside when larger text needs the room.
 struct WidgetSky: View {
     @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
-        if textSize > .xLarge { Color("WidgetSky") } else { sky }
+        if textSize > .xLarge { Color("WidgetSky") } else { Canvas { context, size in draw(context, size) } }
     }
 
-    private var sky: some View {
-        GeometryReader { space in
-            let size = space.size
-            ZStack {
-                Color("WidgetSky")
-                Circle().fill(Color(red: 0.97, green: 0.62, blue: 0.4)).frame(width: size.height * 0.27).position(x: size.width * 0.78, y: size.height * 0.2)
-                ForEach(0..<3, id: \.self) { line in
-                    Path { path in
-                        let base = size.height * (0.21 + 0.055 * Double(line))
-                        path.move(to: CGPoint(x: 0, y: base))
-                        path.addCurve(to: CGPoint(x: size.width, y: base - 4), control1: CGPoint(x: size.width * 0.3, y: base - 11 + Double(line) * 4), control2: CGPoint(x: size.width * 0.65, y: base + 11 - Double(line) * 4))
-                    }
-                    .stroke([Color(red: 0.91, green: 0.56, blue: 0.36), Color(red: 0.47, green: 0.39, blue: 0.68), Color(red: 0.18, green: 0.55, blue: 0.48)][line], lineWidth: 2)
-                }
-            }
+    private static let far: [(Double, Double)] = [(0, 0.60), (0.10, 0.42), (0.16, 0.48), (0.25, 0.28), (0.36, 0.72), (0.50, 0.90), (0.64, 0.74), (0.74, 0.44), (0.79, 0.52), (0.88, 0.20), (0.94, 0.38), (1, 0.32)]
+    private static let near: [(Double, Double)] = [(0, 0.78), (0.10, 0.70), (0.26, 0.90), (0.50, 0.98), (0.72, 0.88), (0.84, 0.72), (0.92, 0.78), (1, 0.66)]
+    private static let stars: [(Double, Double, Double)] = [(0.16, 0.30, 2), (0.34, 0.16, 2.8), (0.52, 0.26, 2.2), (0.72, 0.10, 4)]
+
+    private func draw(_ context: GraphicsContext, _ size: CGSize) {
+        let shore = size.height * 0.50
+        func color(_ red: Double, _ green: Double, _ blue: Double) -> Color { Color(red: red / 255, green: green / 255, blue: blue / 255) }
+        let sky = Gradient(stops: [.init(color: color(20, 28, 70), location: 0), .init(color: color(75, 63, 140), location: 0.6), .init(color: color(214, 146, 150), location: 1)])
+        context.fill(Path(CGRect(x: 0, y: 0, width: size.width, height: shore)), with: .linearGradient(sky, startPoint: .zero, endPoint: CGPoint(x: 0, y: shore)))
+        for (points, tone) in [(Self.far, color(58, 47, 102)), (Self.near, color(20, 26, 56))] {
+            var ridge = Path()
+            ridge.move(to: CGPoint(x: 0, y: shore))
+            for point in points { ridge.addLine(to: CGPoint(x: size.width * point.0, y: shore * point.1)) }
+            ridge.addLine(to: CGPoint(x: size.width, y: shore))
+            ridge.closeSubpath()
+            context.fill(ridge, with: .color(tone))
         }
+        let water = Gradient(stops: [.init(color: color(52, 43, 96), location: 0), .init(color: color(16, 22, 47), location: 0.45), .init(color: color(7, 11, 20), location: 1)])
+        context.fill(Path(CGRect(x: 0, y: shore, width: size.width, height: size.height - shore)), with: .linearGradient(water, startPoint: CGPoint(x: 0, y: shore), endPoint: CGPoint(x: 0, y: size.height)))
+        var line = Path()
+        for (index, star) in Self.stars.enumerated() {
+            let spot = CGPoint(x: size.width * star.0, y: shore * star.1)
+            if index == 0 { line.move(to: spot) } else { line.addLine(to: spot) }
+        }
+        context.stroke(line, with: .color(.white.opacity(0.4)), lineWidth: 1)
+        for star in Self.stars { context.fill(Path(ellipseIn: CGRect(x: size.width * star.0 - star.2, y: shore * star.1 - star.2, width: star.2 * 2, height: star.2 * 2)), with: .color(.white)) }
     }
 }

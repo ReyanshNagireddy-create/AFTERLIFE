@@ -29,8 +29,13 @@ import XCTest
         wait("outcome.done", 40)
         shot("reflection")
         tap("outcome.done")
+        shot("reflection-worth")
         tap("worth.yes")
+        shot("reflection-note")
         tap("saveReview")
+        // The record is saved before the star starts moving, and a tap would skip it.
+        if element("arrival").waitForExistence(timeout: 2) { shot("reflection-star") }
+        waitGone("arrival")
         let count = wait("weekCount")
         XCTAssertTrue(count.label.contains("1 moment"), count.label)
         XCTAssertFalse(count.label.contains("1 moments"), count.label)
@@ -55,7 +60,10 @@ import XCTest
         XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'while you were away'")).firstMatch.exists)
         shot("reflection-away")
         tap("outcome.partly")
+        // Every question can be passed over.
+        tap("skipWorth")
         tap("saveReview")
+        waitGone("arrival")
         XCTAssertTrue(wait("weekCount").label.contains("1 moment"))
     }
 
@@ -84,7 +92,7 @@ import XCTest
         app.swipeDown()
         XCTAssertNotEqual(wait("projectedHours").label, hours)
 
-        open("Memories")
+        openTimeline()
         tap("openRecap")
         wait("recapHeadline")
         tap("recapPause")
@@ -106,13 +114,14 @@ import XCTest
         tap("exitSample")
         waitGone("sampleBar")
         XCTAssertEqual(wait("weekCount").label, empty)
-        open("Memories")
+        openTimeline()
         XCTAssertTrue(wait("addFirstMemory").exists)
     }
 
     /// The last page holds a text field.
     func testRecapLastPageScrollsAndTakesText() {
         launch(fixture: "sample", tab: "memories")
+        tap("place.timeline")
         tap("openRecap")
         tap("recapPause")
         while !element("intention").exists { tap("recapNext") }
@@ -128,7 +137,7 @@ import XCTest
         tap("settings")
         tap("settingsSample")
         wait("sampleBar")
-        open("Memories")
+        openTimeline()
         tap("openRecap")
         tap("recapPause")
         while !element("intention").exists { tap("recapNext") }
@@ -142,6 +151,7 @@ import XCTest
     /// Writes, edits, relaunches, exports, and deletes only after confirming.
     func testAMemoryFromStartToFinish() {
         launch(fixture: "empty", tab: "memories")
+        tap("place.timeline")
         tap("addFirstMemory")
         type("Light on the stairs", into: "memoryTitle")
         type("Four in the afternoon", into: "memoryNote")
@@ -155,6 +165,7 @@ import XCTest
 
         app.terminate()
         launch(reset: false, tab: "memories")
+        tap("place.timeline")
         XCTAssertTrue(wait("memory").label.contains("Light on the stairs again"))
 
         tap("settings")
@@ -180,6 +191,7 @@ import XCTest
         wait("addFirstMemory")
         app.terminate()
         launch(reset: false, tab: "memories")
+        tap("place.timeline")
         wait("addFirstMemory")
     }
 }

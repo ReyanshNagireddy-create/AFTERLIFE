@@ -240,6 +240,79 @@ extension StoredRow {
     static func matching(_ keys: [String]) -> Predicate<ChallengeRow> { #Predicate { keys.contains($0.key) } }
 }
 
+// Added in schema version 3.
+
+@Model final class AliasRow: StoredRow {
+    typealias Value = AppAlias
+    @Attribute(.unique) var key: String
+    var createdAt: Date
+    var modifiedAt: Date
+    var payload: Data
+    init(key: String, createdAt: Date, payload: Data) { self.key = key; self.createdAt = createdAt; modifiedAt = createdAt; self.payload = payload }
+    static func matching(_ keys: [String]) -> Predicate<AliasRow> { #Predicate { keys.contains($0.key) } }
+}
+
+@Model final class IntentPlanRow: StoredRow {
+    typealias Value = IntentPlan
+    @Attribute(.unique) var key: String
+    var createdAt: Date
+    var modifiedAt: Date
+    var dayNumber = 0
+    var status = ""
+    var payload: Data
+    init(key: String, createdAt: Date, payload: Data) { self.key = key; self.createdAt = createdAt; modifiedAt = createdAt; self.payload = payload }
+    func index(_ value: IntentPlan) { dayNumber = value.day.number; status = value.ending?.rawValue ?? "active" }
+    static func matching(_ keys: [String]) -> Predicate<IntentPlanRow> { #Predicate { keys.contains($0.key) } }
+}
+
+@Model final class EventRow: StoredRow {
+    typealias Value = TimelineEvent
+    @Attribute(.unique) var key: String
+    var createdAt: Date
+    var modifiedAt: Date
+    var dayNumber = 0
+    var kind = ""
+    var payload: Data
+    init(key: String, createdAt: Date, payload: Data) { self.key = key; self.createdAt = createdAt; modifiedAt = createdAt; self.payload = payload }
+    func index(_ value: TimelineEvent) { dayNumber = value.day.number; kind = value.kind.rawValue }
+    static func matching(_ keys: [String]) -> Predicate<EventRow> { #Predicate { keys.contains($0.key) } }
+}
+
+@Model final class SchoolTaskRow: StoredRow {
+    typealias Value = SchoolTask
+    @Attribute(.unique) var key: String
+    var createdAt: Date
+    var modifiedAt: Date
+    var dueDay = 0
+    var externalKey = ""
+    var payload: Data
+    init(key: String, createdAt: Date, payload: Data) { self.key = key; self.createdAt = createdAt; modifiedAt = createdAt; self.payload = payload }
+    func index(_ value: SchoolTask) { dueDay = value.due?.day.number ?? 0; externalKey = value.external.map { "\($0.courseID)/\($0.workID)" } ?? "" }
+    static func matching(_ keys: [String]) -> Predicate<SchoolTaskRow> { #Predicate { keys.contains($0.key) } }
+}
+
+@Model final class WorkBlockRow: StoredRow {
+    typealias Value = WorkBlock
+    @Attribute(.unique) var key: String
+    var createdAt: Date
+    var modifiedAt: Date
+    var ownerKey = ""
+    var payload: Data
+    init(key: String, createdAt: Date, payload: Data) { self.key = key; self.createdAt = createdAt; modifiedAt = createdAt; self.payload = payload }
+    func index(_ value: WorkBlock) { ownerKey = value.taskID.uuidString }
+    static func matching(_ keys: [String]) -> Predicate<WorkBlockRow> { #Predicate { keys.contains($0.key) } }
+}
+
+@Model final class RoutineRow: StoredRow {
+    typealias Value = RoutineBlock
+    @Attribute(.unique) var key: String
+    var createdAt: Date
+    var modifiedAt: Date
+    var payload: Data
+    init(key: String, createdAt: Date, payload: Data) { self.key = key; self.createdAt = createdAt; modifiedAt = createdAt; self.payload = payload }
+    static func matching(_ keys: [String]) -> Predicate<RoutineRow> { #Predicate { keys.contains($0.key) } }
+}
+
 // MARK: - Versions
 
 enum AfterlifeSchemaV1: VersionedSchema {
@@ -259,9 +332,18 @@ enum AfterlifeSchemaV2: VersionedSchema {
     }
 }
 
+/// Adds screen-use plans, the timeline, school work and routines.
+enum AfterlifeSchemaV3: VersionedSchema {
+    static let versionIdentifier = Schema.Version(3, 0, 0)
+    static var models: [any PersistentModel.Type] {
+        AfterlifeSchemaV2.models + [AliasRow.self, IntentPlanRow.self, EventRow.self, SchoolTaskRow.self, WorkBlockRow.self, RoutineRow.self]
+    }
+}
+
 enum AfterlifeMigrationPlan: SchemaMigrationPlan {
-    static var schemas: [any VersionedSchema.Type] { [AfterlifeSchemaV1.self, AfterlifeSchemaV2.self] }
+    static var schemas: [any VersionedSchema.Type] { [AfterlifeSchemaV1.self, AfterlifeSchemaV2.self, AfterlifeSchemaV3.self] }
     static var stages: [MigrationStage] {
-        [.lightweight(fromVersion: AfterlifeSchemaV1.self, toVersion: AfterlifeSchemaV2.self)]
+        [.lightweight(fromVersion: AfterlifeSchemaV1.self, toVersion: AfterlifeSchemaV2.self),
+         .lightweight(fromVersion: AfterlifeSchemaV2.self, toVersion: AfterlifeSchemaV3.self)]
     }
 }

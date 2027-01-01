@@ -128,7 +128,7 @@ struct LogActivitySheet: View {
                                           seconds: minutes * 60, outcome: outcome, rating: rating, note: note)
                         dismiss()
                     }
-                    .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty).accessibilityIdentifier("saveLog")
+                    .unavailable(title.trimmingCharacters(in: .whitespaces).isEmpty).accessibilityIdentifier("saveLog")
                 }
             }
         }

@@ -8,4 +8,9 @@ INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES
 INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait
 INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO
 INFOPLIST_FILE = Config/App-Info.plist
+INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = Afterlife reads events from the calendars you pick, so you can turn them into deadlines. It never changes your calendar.
+
+// Google Classroom is optional. Your own client ID goes in School.local.xcconfig, which git ignores.
+AFTERLIFE_GOOGLE_CLIENT_ID =
+#include? "School.local.xcconfig"
 LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks

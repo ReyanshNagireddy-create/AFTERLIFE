@@ -57,65 +57,23 @@ struct ExperimentsView: View {
             if isBusy { Text("One experiment runs at a time, so each result stays clear.").font(.subheadline).foregroundStyle(Palette.secondary) }
             ForEach(ExperimentTemplate.all) { template in
                 Button { model.sheet = .experimentSetup(template.id) } label: {
-                    AdaptiveRow(alignment: .top, spacing: 14) {
-                        Image(systemName: template.symbol).font(.title3).foregroundStyle(Palette.action).frame(minWidth: 30).accessibilityHidden(true)
-                        Text(template.question).font(.body.weight(.medium)).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
+                    VStack(alignment: .leading, spacing: 14) {
+                        Text(template.question).font(.title3.weight(.semibold)).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                        VStack(alignment: .leading, spacing: 8) {
+                            ForEach(TrialCondition.allCases) { condition in
+                                HStack(alignment: .top, spacing: 10) {
+                                    TrialMark(condition: condition, size: 20)
+                                    Text(condition == .a ? template.routineA : template.routineB).font(.subheadline).foregroundStyle(Palette.secondary).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                                }
+                            }
+                        }
                     }
-                    .surface(padding: 18)
+                    .frame(maxWidth: .infinity, alignment: .leading).surface(padding: 20)
                 }
                 .buttonStyle(.plain).disabled(isBusy).opacity(isBusy ? 0.55 : 1).accessibilityIdentifier("template.\(template.id)")
             }
             Button("Design your own") { model.sheet = .experimentSetup(nil) }.buttonStyle(QuietButtonStyle()).disabled(isBusy)
         }
-    }
-}
-
-/// The two routines on one timeline. A sits above the line, B below, and shape repeats the letter.
-struct TrialTimeline: View {
-    var assignments: [TrialAssignment]
-    var observations: [TrialObservation]
-    var today: LocalDay
-    var metric: TrialMetric
-    var showsValues: Bool
-
-    var body: some View {
-        let byID = Dictionary(observations.map { ($0.assignmentID, $0) }, uniquingKeysWith: { $1 })
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 6) {
-                ForEach(assignments) { slot in
-                    let value = byID[slot.id]?.value
-                    let isPast = slot.day <= today
-                    VStack(spacing: 6) {
-                        marker(slot, value: value, isPast: isPast).opacity(slot.condition == .a ? 1 : 0)
-                        Rectangle().fill(Palette.hairline).frame(width: 34, height: 1)
-                        marker(slot, value: value, isPast: isPast).opacity(slot.condition == .b ? 1 : 0)
-                        Text(slot.day.components.day, format: .number).font(.caption).foregroundStyle(slot.day == today ? Palette.ink : Palette.secondary).fontWeight(slot.day == today ? .bold : .regular)
-                    }
-                }
-            }
-        }
-        .defaultScrollAnchor(assignments.contains { $0.day < today - 6 } ? .trailing : .leading)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Timeline")
-        .accessibilityValue(Text("\(observations.filter { $0.value != nil }.count) of \(Phrase.days(assignments.count)) recorded"))
-    }
-
-    private func marker(_ slot: TrialAssignment, value: Double?, isPast: Bool) -> some View {
-        let recorded = value != nil
-        // Future days stay unlabeled so the order can't shape plans.
-        let known = slot.day <= today
-        return ZStack {
-            RoundedRectangle(cornerRadius: slot.condition == .a ? 16 : 7, style: .continuous)
-                .fill(recorded ? (slot.condition == .a ? Palette.violet : Palette.teal) : .clear)
-            RoundedRectangle(cornerRadius: slot.condition == .a ? 16 : 7, style: .continuous)
-                .strokeBorder(recorded ? .clear : Palette.secondary, style: .init(lineWidth: 1.5, dash: isPast ? [] : [3, 3]))
-            Group {
-                if showsValues, let value { metric.isBinary ? Text(Image(systemName: value >= 0.5 ? "checkmark" : "minus")) : Text(value, format: .number.precision(.fractionLength(0))) }
-                else if known { Text(recorded || slot.day == today ? slot.condition.letter : "?") }
-            }
-            .font(.footnote.weight(.bold)).foregroundStyle(recorded ? Color.white : Palette.secondary)
-        }
-        .frame(width: 34, height: 34)
     }
 }
 
@@ -129,7 +87,8 @@ private struct CurrentExperiment: View {
         let observed = Set(answers.filter { $0.value != nil }.map(\.assignmentID))
         let isComplete = ExperimentEngine.isComplete(slots, observed: observed, today: model.today)
         VStack(alignment: .leading, spacing: 22) {
-            Text(experiment.question).font(.title2.bold()).fixedSize(horizontal: false, vertical: true)
+            Text(experiment.question).font(.title.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
+            TrialStages(stage: .days, share: Double(slots.filter { $0.day < model.today || observed.contains($0.id) }.count) / Double(max(1, slots.count)), note: String(localized: "Day \(min(slots.count, max(1, slots.filter { $0.day <= model.today }.count))) of \(slots.count)"))
             TrialTimeline(assignments: slots, observations: answers, today: model.today, metric: experiment.metric, showsValues: false)
             if experiment.status == .paused {
                 EmptyNote(title: "Paused", message: "Everything recorded is kept. Days you haven’t reached yet will move to later dates.") {
@@ -166,8 +125,7 @@ struct TodayTrial: View {
                 Button("Set time and see today’s routine") { model.setPlannedMinute(model.minuteOfDay(time), for: slot) }.buttonStyle(PrimaryButtonStyle()).accessibilityIdentifier("setTrialTime")
             } else {
                 AdaptiveRow(alignment: .top, spacing: 14) {
-                    Text(slot.condition.letter).font(.title2.bold()).foregroundStyle(.white).frame(width: 46, height: 46)
-                        .background(slot.condition == .a ? Palette.violet : Palette.teal, in: .rect(cornerRadius: slot.condition == .a ? 23 : 10, style: .continuous)).accessibilityLabel("Routine \(slot.condition.letter)")
+                    TrialMark(condition: slot.condition, size: 46)
                     VStack(alignment: .leading, spacing: 4) {
                         Text(slot.condition == .a ? experiment.routineA : experiment.routineB).font(.title3.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
                         if let minute = slot.plannedMinute { Text("Planned for \(Phrase.time(minuteOfDay: minute))").foregroundStyle(Palette.secondary) }
@@ -255,7 +213,7 @@ struct ExperimentDetail: View {
                 VStack(alignment: .leading, spacing: 30) {
                     Text(experiment.question).font(.title.bold()).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
                     if experiment.design == .beforeAfter { Text("Before and after. Without random days, other changes could explain a difference.").foregroundStyle(Palette.secondary) }
-                    if isOver { ResultPanel(experiment: experiment, result: ExperimentEngine.analyze(experiment, assignments: slots, observations: answers)) }
+                    if isOver { TrialStages(stage: .result, share: 1, note: String(localized: "\(answers.filter { $0.value != nil }.count) of \(Phrase.days(slots.count))")); ResultPanel(experiment: experiment, result: ExperimentEngine.analyze(experiment, assignments: slots, observations: answers)) }
                     VStack(alignment: .leading, spacing: 12) {
                         SectionTitle(title: "Days")
                         TrialTimeline(assignments: slots, observations: answers, today: isOver ? (slots.last?.day ?? model.today) : model.today, metric: experiment.metric, showsValues: isOver)
@@ -285,8 +243,12 @@ struct ExperimentDetail: View {
     private func routines(_ experiment: Experiment) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionTitle(title: "The two routines")
-            Label(experiment.routineA, systemImage: "a.circle.fill")
-            Label(experiment.routineB, systemImage: "b.square.fill")
+            ForEach(TrialCondition.allCases) { condition in
+                HStack(alignment: .firstTextBaseline, spacing: 12) {
+                    TrialMark(condition: condition, size: 26).alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + 6 }
+                    Text(condition == .a ? experiment.routineA : experiment.routineB).fixedSize(horizontal: false, vertical: true)
+                }
+            }
             Text("Question each day: \(experiment.outcomeQuestion)").foregroundStyle(Palette.secondary)
             if experiment.version > 1 { Text("Version \(experiment.version). The earlier version is kept under Finished.").font(.footnote).foregroundStyle(Palette.secondary) }
         }
@@ -379,7 +341,7 @@ private struct ResultPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text(ExperimentResultText.headline(result)).font(.title2.bold()).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("resultHeadline")
+            Text(ExperimentResultText.headline(result)).font(.title2.weight(.semibold)).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("resultHeadline")
             arm(.a, result.a, experiment.routineA)
             arm(.b, result.b, experiment.routineB)
             if let difference = result.difference {
@@ -407,20 +369,14 @@ private struct ResultPanel: View {
     private func arm(_ condition: TrialCondition, _ arm: ExperimentEngine.Arm, _ routine: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             AdaptiveRow(alignment: .firstTextBaseline) {
-                Text("\(condition.letter). \(routine)").fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 12)
-                Text(experiment.metric.isBinary ? (arm.rate.map(Phrase.percent) ?? "–") : (arm.median.map { Phrase.duration(Int($0 * 60)) } ?? "–")).font(.time(.title2, weight: .bold)).accessibilityIdentifier("rate.\(condition.letter)")
-            }
-            if experiment.metric.isBinary {
-                HStack(spacing: 4) {
-                    ForEach(0..<max(arm.planned, 1), id: \.self) { index in
-                        let recorded = index < arm.recorded
-                        RoundedRectangle(cornerRadius: 3).fill(index < arm.successes ? (condition == .a ? Palette.violet : Palette.teal) : recorded ? Palette.control : .clear)
-                            .overlay { if !recorded { RoundedRectangle(cornerRadius: 3).strokeBorder(Palette.secondary, style: .init(lineWidth: 1, dash: [3, 2])) } }.frame(height: 12)
-                    }
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    TrialMark(condition: condition, size: 24).alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + 6 }
+                    Text(routine).fixedSize(horizontal: false, vertical: true)
                 }
-                .accessibilityHidden(true)
+                Spacer(minLength: 12)
+                Text(experiment.metric.isBinary ? (arm.rate.map(Phrase.percent) ?? "–") : (arm.median.map { Phrase.duration(Int($0 * 60)) } ?? "–")).font(.time(.title, weight: .light)).accessibilityIdentifier("rate.\(condition.letter)")
             }
+            ArmMarks(condition: condition, arm: arm, metric: experiment.metric, longest: (result.a.values + result.b.values).max() ?? 1)
             Text(experiment.metric.isBinary ? "\(arm.successes) of \(arm.recorded) recorded days" : "Median of \(Phrase.days(arm.recorded))").font(.subheadline).foregroundStyle(Palette.secondary)
         }
         .accessibilityElement(children: .combine)
@@ -455,7 +411,7 @@ private struct KeepRoutineSheet: View {
                         model.addPlan(snapshot, day: model.today, minuteOfDay: hasTime ? model.minuteOfDay(time) : nil, reminder: false, repeats: weekdays)
                         dismiss()
                     }
-                    .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty || weekdays.isEmpty)
+                    .unavailable(title.trimmingCharacters(in: .whitespaces).isEmpty || weekdays.isEmpty)
                 }
             }
         }
@@ -530,7 +486,7 @@ struct ExperimentSetup: View {
         .toolbar {
             ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
             ToolbarItem(placement: .confirmationAction) {
-                Button("Start") { model.startExperiment(value, replacing: previous); dismiss() }.disabled(!value.isValid).accessibilityIdentifier("startExperiment")
+                Button("Start") { model.startExperiment(value, replacing: previous); dismiss() }.unavailable(!value.isValid).accessibilityIdentifier("startExperiment")
             }
         }
     }

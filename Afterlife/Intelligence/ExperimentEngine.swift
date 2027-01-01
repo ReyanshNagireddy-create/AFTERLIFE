@@ -71,11 +71,11 @@ enum ExperimentEngine {
     // MARK: Outcome from a real session
 
     /// Whether a session began close enough to the time chosen beforehand.
-    static func startedInWindow(_ session: SessionRecord, assignment: TrialAssignment) -> Bool? {
+    static func startedInWindow(_ session: SessionRecord, assignment: TrialAssignment, within window: Int = startWindowMinutes) -> Bool? {
         guard let minute = assignment.plannedMinute, session.day == assignment.day else { return nil }
         let zone = TimeZone(identifier: session.timeZoneID) ?? .current
         let planned = assignment.day.date(minuteOfDay: minute, in: zone)
-        return abs(session.startedAt.timeIntervalSince(planned)) <= Double(startWindowMinutes * 60)
+        return abs(session.startedAt.timeIntervalSince(planned)) <= Double(window * 60)
     }
 
     // MARK: Results
@@ -175,6 +175,18 @@ struct ExperimentTemplate: Identifiable, Sendable {
               routineA: String(localized: "Your usual first 15 minutes"),
               routineB: String(localized: "Put your phone in another room for the first 15 minutes"),
               metric: .startedWithin15, outcomeQuestion: String(localized: "Did you start your plan within 15 minutes of the time you picked?"),
-              usefulDifference: 20, symbol: "house")
+              usefulDifference: 20, symbol: "house"),
+        .init(id: replyFirst, question: String(localized: "Does a five-minute reply plan before homework help me start on time?"),
+              routineA: String(localized: "Your usual routine before homework"),
+              routineB: String(localized: "Start a five-minute “Reply to someone” plan before homework"),
+              metric: .startedWithin10, outcomeQuestion: String(localized: "Did you start within 10 minutes of the time you planned?"),
+              usefulDifference: 20, symbol: "bubble.left"),
+        .init(id: cueTrial, question: String(localized: "Is a bell more helpful to me than a silent reminder?"),
+              routineA: String(localized: "A silent banner when time is up"),
+              routineB: String(localized: "A short bell when time is up"),
+              metric: .yesNo, outcomeQuestion: String(localized: "Was today’s reminder helpful?"),
+              usefulDifference: 20, symbol: "bell")
     ]
+
+    static let replyFirst = "replyFirst", cueTrial = "cue"
 }

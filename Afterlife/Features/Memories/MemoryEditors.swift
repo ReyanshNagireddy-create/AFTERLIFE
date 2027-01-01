@@ -86,7 +86,7 @@ struct MemoryEditor: View {
             .journalList().scrollDismissesKeyboard(.interactively).navigationTitle(id == nil ? "New memory" : "Edit memory").navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) { Button("Save") { save(existing) }.disabled(isSaving || title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty).accessibilityIdentifier("saveMemory") }
+                ToolbarItem(placement: .confirmationAction) { Button("Save") { save(existing) }.unavailable(isSaving || title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty).accessibilityIdentifier("saveMemory") }
             }
             .interactiveDismissDisabled(isSaving)
         }
@@ -201,7 +201,7 @@ private struct CapsuleEditor: View {
                             if saved { dismiss() }
                         }
                     }
-                    .disabled(isSaving || title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty).accessibilityIdentifier("saveCapsule")
+                    .unavailable(isSaving || title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty).accessibilityIdentifier("saveCapsule")
                 }
             }
         }

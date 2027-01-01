@@ -23,6 +23,11 @@ struct SettingsView: View {
                     NavigationLink("What it has learned") { LearningView() }
                 } footer: { Text("Uses your own “worth your time” answers, on this phone only.") }
                 Section {
+                    NavigationLink("Plans and reminders") { AttentionSettingsView() }.accessibilityIdentifier("attention")
+                    NavigationLink("What AFTERLIFE learned") { MirrorView() }.accessibilityIdentifier("mirror")
+                    NavigationLink("What my phone knows") { SourcesView() }.accessibilityIdentifier("sources")
+                } header: { Text("Time on your phone") }
+                Section {
                     NavigationLink("Reminders") { RemindersView() }.accessibilityIdentifier("reminders")
                     if model.services.widget.isAvailable {
                         Toggle("Show my next plan in the widget", isOn: bind(\.widgetShowsPlan)).accessibilityIdentifier("widgetShowsPlan")
@@ -37,6 +42,9 @@ struct SettingsView: View {
                     Picker("Usual time", selection: bind(\.defaultMinutes)) { ForEach([5, 10, 15, 30, 45], id: \.self) { Text(Phrase.duration($0 * 60)).tag($0) } }
                 } footer: { Text("Text size, motion and contrast follow your phone’s Accessibility settings.") }
                 Section { NavigationLink("Your data") { DataView() }.accessibilityIdentifier("yourData") } footer: { Text("Everything stays on this phone. There’s no account and no server.") }
+                #if DEBUG
+                Section("Developer") { NavigationLink("Skies") { SkyPreview() }.accessibilityIdentifier("skies") }
+                #endif
                 if model.isSample { Section { Button("Exit sample") { Task { await model.exitSample() } } } }
                 else { Section { Button("Explore a sample week") { Task { await model.enterSample() } }.accessibilityIdentifier("settingsSample") } }
             }
@@ -145,7 +153,7 @@ struct GoalEditor: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") { model.saveGoal(goal, addStarterPath: true); dismiss() }.disabled(goal.title.trimmingCharacters(in: .whitespaces).isEmpty).accessibilityIdentifier("saveGoal")
+                    Button("Save") { model.saveGoal(goal, addStarterPath: true); dismiss() }.unavailable(goal.title.trimmingCharacters(in: .whitespaces).isEmpty).accessibilityIdentifier("saveGoal")
                 }
             }
             .alert("Delete “\(goal.title)”?", isPresented: $confirmsDelete) {
@@ -250,7 +258,7 @@ private struct ActivityEditor: View {
                         model.saveActivity(activity)
                         dismiss()
                     }
-                    .disabled(activity.title.trimmingCharacters(in: .whitespaces).isEmpty).accessibilityIdentifier("saveActivity")
+                    .unavailable(activity.title.trimmingCharacters(in: .whitespaces).isEmpty).accessibilityIdentifier("saveActivity")
                 }
             }
         }
@@ -350,7 +358,7 @@ struct DataView: View {
                 LabeledContent("Memories", value: ws.memories.count, format: .number)
                 LabeledContent("Phone time notes", value: ws.reflections.count, format: .number)
                 LabeledContent("Experiments", value: ws.experiments.count, format: .number)
-                LabeledContent("Photos", value: ByteCountFormatStyle().format(Int64(ws.assets.reduce(0) { $0 + $1.byteCount })))
+                LabeledContent("Photos", value: ByteCountFormatStyle(spellsOutZero: false).format(Int64(ws.assets.reduce(0) { $0 + $1.byteCount })))
             }
             Section {
                 Toggle("Include photos", isOn: $includesPhotos)

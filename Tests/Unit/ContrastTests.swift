@@ -38,6 +38,7 @@ import UIKit
                 }
             }
             #expect(Self.ratio(Palette.onAction, Palette.action, traits) >= 4.5)
+            #expect(Self.ratio(Palette.onPrimary, Palette.primary, traits) >= 4.5)
         }
         print("CONTRAST lowest text pairing \(lowest.0) \(lowest.1)")
     }
@@ -46,6 +47,18 @@ import UIKit
         for (mode, traits) in Self.modes {
             for area in Area.allCases {
                 for back in [Palette.canvas, Palette.surface] { #expect(Self.ratio(Palette.area(area), back, traits) >= 3, "\(area), \(mode)") }
+            }
+        }
+    }
+
+    /// Plans, drift, school and milestones are drawn as lines and marks, always next to words.
+    @Test func meaningColorsReachThreeToOne() {
+        for (mode, traits) in Self.modes {
+            for (name, color) in [("aurora", Palette.aurora), ("solar", Palette.solar), ("lavender", Palette.lavender), ("gold", Palette.gold)] {
+                for back in [Palette.canvas, Palette.surface] {
+                    let value = Self.ratio(color, back, traits)
+                    #expect(value >= 3, "\(name), \(mode): \(value)")
+                }
             }
         }
     }

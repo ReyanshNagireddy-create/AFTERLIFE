@@ -1,7 +1,7 @@
 import AVKit
 import SwiftUI
 
-/// A week, month or year, one page at a time. The sun crosses the sky as the pages turn.
+/// A week, month or year, one page at a time. Evening turns to night and then to morning as the pages turn.
 struct RecapPlayer: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -15,6 +15,8 @@ struct RecapPlayer: View {
     @State private var showsList = false
     @State private var shares = false
     @State private var choosesHighlight = false
+    @State private var drawn = 0.0
+    @State private var lean = 1.0
     @FocusState private var isWriting: Bool
 
     private static let secondsPerPage = 6.0
@@ -25,7 +27,8 @@ struct RecapPlayer: View {
                 Group {
                     if showsList { summary(recap) } else { player(recap) }
                 }
-                .pageBackground().navigationTitle(recap.title).navigationBarTitleDisplayMode(.inline)
+                .background { stage(recap) }
+                .navigationTitle(recap.title).navigationBarTitleDisplayMode(.inline).toolbarBackground(.hidden, for: .navigationBar)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() }.accessibilityIdentifier("closeRecap") }
                     ToolbarItem(placement: .primaryAction) {
@@ -37,17 +40,38 @@ struct RecapPlayer: View {
                         .accessibilityIdentifier("recapOptions")
                     }
                 }
-                .sheet(isPresented: $shares) { ShareRecapView(recap: recap).foregroundStyle(Palette.ink) }
-                .sheet(isPresented: $choosesHighlight) { HighlightPicker(range: range).foregroundStyle(Palette.ink) }
+                .sheet(isPresented: $shares) { ShareRecapView(recap: recap).foregroundStyle(Palette.ink).environment(\.isOnSky, false) }
+                .sheet(isPresented: $choosesHighlight) { HighlightPicker(range: range).foregroundStyle(Palette.ink).environment(\.isOnSky, false) }
             } else {
                 EmptyNote(title: "Nothing recorded here", message: "Once you log or save something from these days, there’s something to look back on.")
                     .padding(Metrics.margin).frame(maxHeight: .infinity, alignment: .top).pageBackground().toolbar { CloseButton(title: "Close") }
             }
         }
+        .foregroundStyle(Palette.ink).environment(\.isOnSky, true).preferredColorScheme(.dark)
         .onAppear {
             if span == .week { model.markRecapSeen(range) }
             isPlaying = !reduceMotion && !voiceOver
+            if reduceMotion { drawn = 1 } else { withAnimation(.easeOut(duration: 3)) { drawn = 1 } }
         }
+    }
+
+    /// The landscape behind every page, with this stretch of time as stars above it.
+    private func stage(_ recap: Recap) -> some View {
+        let index = min(page, recap.pages.count - 1), hasPhoto = photo(recap.pages[index]) != nil && !showsList
+        // A list, or the keyboard, moves words up over the bright sky.
+        let isDeep = showsList || isWriting
+        return ZStack {
+            // Low enough that the moon clears the progress bar. On it, it looks like a slider's handle.
+            SkyView(waterline: 0.40, isVisible: !shares, phase: index == 0 ? .twilight : index == recap.pages.count - 1 ? .dawn : .midnight)
+            SpreadStars(spread: ConstellationEngine.spread(model.workspace, over: range), depth: 0.52, drawn: drawn).padding(.top, 96).opacity(hasPhoto ? 0 : isDeep ? 0.5 : 1)
+            LinearGradient(stops: [.init(color: Palette.canvas.opacity(0.35), location: 0), .init(color: Palette.canvas.opacity(isDeep ? 0.7 : 0), location: 0.2), .init(color: Palette.canvas.opacity(isDeep ? 0.8 : 0), location: 0.44), .init(color: Palette.canvas.opacity(0.78), location: 0.64), .init(color: Palette.canvas.opacity(0.92), location: 1)], startPoint: .top, endPoint: .bottom)
+        }
+        .animation(Motion.environment, value: hasPhoto).animation(Motion.settle, value: isWriting).ignoresSafeArea()
+    }
+
+    private func photo(_ current: RecapPage) -> MediaAsset? {
+        if case .highlight(_, _, _, let assetID?) = current { return model.workspace.assets[id: assetID] }
+        return nil
     }
 
     // MARK: Pages
@@ -58,7 +82,7 @@ struct RecapPlayer: View {
         return VStack(spacing: 0) {
             HStack(spacing: 5) {
                 ForEach(recap.pages.indices, id: \.self) { item in
-                    Capsule().fill(item <= index ? Palette.action : Palette.hairline).frame(height: 4)
+                    Capsule().fill(.white.opacity(item <= index ? 0.95 : 0.28)).frame(height: 3)
                 }
             }
             .padding(.horizontal, Metrics.margin).padding(.top, 8)
@@ -67,10 +91,17 @@ struct RecapPlayer: View {
             GeometryReader { space in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 24) {
-                        art(current, recap: recap, index: index).frame(height: max(180, space.size.height * 0.5))
+                        if let asset = photo(current) {
+                            // The whole photo in its own shape, moving very slowly closer.
+                            Color.clear.aspectRatio(asset.shape(tallest: 0.7), contentMode: .fit).overlay { StoredPhoto(asset: asset, maxPixels: 1400).scaleEffect(lean) }
+                                .clipShape(.rect(cornerRadius: Metrics.corner, style: .continuous)).padding(.horizontal, Metrics.margin).padding(.top, 20)
+                                .frame(maxWidth: .infinity, maxHeight: max(180, space.size.height * 0.62))
+                                .onAppear { lean = 1; if !reduceMotion { withAnimation(.linear(duration: 9)) { lean = 1.07 } } }
+                        }
+                        Spacer(minLength: photo(current) == nil ? max(140, space.size.height * 0.46) : 0)
                         content(current).padding(.horizontal, Metrics.margin).padding(.bottom, 16)
                     }
-                    .frame(minHeight: space.size.height, alignment: .top)
+                    .frame(minHeight: space.size.height, alignment: .bottom)
                 }
                 .scrollBounceBehavior(.basedOnSize)
             }
@@ -87,25 +118,16 @@ struct RecapPlayer: View {
         .sensoryFeedback(.selection, trigger: index)
     }
 
-    @ViewBuilder private func art(_ current: RecapPage, recap: Recap, index: Int) -> some View {
-        if case .highlight(_, _, _, let assetID?) = current, let asset = model.workspace.assets[id: assetID] {
-            // An overlay takes the space it's given; a filled image on its own would push past it.
-            Color.clear.overlay { StoredPhoto(asset: asset, maxPixels: 1400) }.clipped()
-        } else {
-            HorizonView(moments: recap.areas.count, progress: recap.pages.count > 1 ? Double(index) / Double(recap.pages.count - 1) : 0.5, seed: UInt64(truncatingIfNeeded: range.first.number))
-        }
-    }
-
     @ViewBuilder private func content(_ current: RecapPage) -> some View {
         let words = current.words
         VStack(alignment: .leading, spacing: 10) {
             if case .intention(let text) = current {
-                Text("What would you like to make room for next week?").font(.title.bold())
+                Text("What would you like to make room for next week?").font(.title.weight(.semibold))
                 IntentionField(start: range.first, text: text, isWriting: $isWriting)
                 Button("Plan the first step") { dismiss(); model.tab = .today; Task { try? await Task.sleep(for: .milliseconds(400)); model.sheet = .planItem(nil) } }.buttonStyle(QuietButtonStyle()).accessibilityIdentifier("planFromRecap")
             } else {
-                Text(words.headline).font(words.headline.count > 40 ? .title.bold() : .largeTitle.bold()).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader).accessibilityIdentifier("recapHeadline")
-                if !words.detail.isEmpty { Text(words.detail).font(.title3).foregroundStyle(Palette.secondary).fixedSize(horizontal: false, vertical: true) }
+                Text(words.headline).font(words.headline.count > 40 ? .title.weight(.semibold) : .system(size: 44, weight: .semibold)).minimumScaleFactor(0.7).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader).accessibilityIdentifier("recapHeadline")
+                if !words.detail.isEmpty { Text(words.detail).font(.title3).foregroundStyle(Palette.ink.opacity(0.82)).fixedSize(horizontal: false, vertical: true) }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -134,12 +156,11 @@ struct RecapPlayer: View {
     private func summary(_ recap: Recap) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                HorizonView(moments: recap.areas.count, progress: 0.6, seed: UInt64(truncatingIfNeeded: range.first.number)).frame(height: 200).padding(.horizontal, -Metrics.margin)
                 ForEach(recap.pages, id: \.id) { item in
                     if !item.words.headline.isEmpty {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(item.words.headline).font(.title3.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
-                            if !item.words.detail.isEmpty { Text(item.words.detail).foregroundStyle(Palette.secondary).fixedSize(horizontal: false, vertical: true) }
+                            if !item.words.detail.isEmpty { Text(item.words.detail).foregroundStyle(Palette.ink.opacity(0.8)).fixedSize(horizontal: false, vertical: true) }
                         }
                         .accessibilityElement(children: .combine)
                     }
@@ -159,7 +180,7 @@ private struct IntentionField: View {
     var body: some View {
         TextField("One small thing", text: $text, prompt: Text("One small thing"), axis: .vertical).roomyPrompt()
             .lineLimit(1...4).font(.title3).focused(isWriting).submitLabel(.done)
-            .padding(16).background(Palette.surface, in: .rect(cornerRadius: Metrics.smallCorner, style: .continuous))
+            .padding(16).glass(in: .rect(cornerRadius: Metrics.smallCorner, style: .continuous))
             .onChange(of: text) { old, new in
                 // Return finishes instead of adding a line.
                 if new.last == "\n" { text = old; isWriting.wrappedValue = false }
@@ -239,7 +260,7 @@ struct ShareRecapView: View {
                     VStack(spacing: 4) {
                         Toggle("Include my own words", isOn: $options.ownWords).accessibilityIdentifier("shareWords")
                         Toggle("Include photos", isOn: $options.photos).accessibilityIdentifier("sharePhotos")
-                        Toggle("Dark", isOn: $options.isDark)
+                        Toggle("Stay in the night", isOn: $options.isDark)
                         Text("The preview is exactly what you’ll share. Your words and photos stay out unless you add them.").font(.subheadline).foregroundStyle(Palette.secondary).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 8)
                     }
                     .surface()
@@ -303,7 +324,7 @@ struct ShareRecapView: View {
                 photos[id] = await model.media.image(named: asset.fileName, maxPixels: 1400)
             }
         }
-        return RecapScene(recap: recap, options: options, photos: photos)
+        return RecapScene(recap: recap, options: options, photos: photos, spread: ConstellationEngine.spread(model.workspace, over: recap.range), renderer: await SkyRenderer.load())
     }
 
     private func drawPoster() async {

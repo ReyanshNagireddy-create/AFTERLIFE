@@ -52,13 +52,19 @@ import XCTest
         app.swipeDown(velocity: .fast)
         tap("settings")
         shot("settings")
-        for page in ["goals", "activities", "What it has learned", "reminders", "yourData"] {
-            let row = element(page).exists ? element(page) : app.buttons[page].firstMatch
+        for page in ["goals", "activities", "What it has learned", "attention", "mirror", "sources", "reminders", "yourData"] {
+            // On a small phone the later rows don't exist until they're near the screen.
+            func row() -> XCUIElement { element(page).exists ? element(page) : app.buttons[page].firstMatch }
+            for _ in 0..<8 where !row().exists { app.swipeUp(velocity: .slow) }
+            let row = row()
             reach(row)
             row.tap()
-            _ = app.navigationBars.buttons["Settings"].waitForExistence(timeout: 3)
+            // Today’s gear, behind the sheet, is called “Settings” too, so only the title says which page this is.
+            let list = app.navigationBars["Settings"]
+            XCTAssertTrue(list.waitForNonExistence(timeout: 6), "“\(page)” didn’t open")
             shot("settings-\(page.lowercased().replacingOccurrences(of: " ", with: "-"))")
-            app.navigationBars.buttons.element(boundBy: 0).tap()
+            app.buttons["BackButton"].firstMatch.tap()
+            XCTAssertTrue(list.waitForExistence(timeout: 6), "“\(page)” didn’t close")
         }
     }
 
@@ -83,7 +89,10 @@ import XCTest
             shot("sheet-\(item.lowercased().replacingOccurrences(of: " ", with: "-"))")
             close()
         }
-        tap("lookBack")
+        tap("place.photos")
+        wait("photo")
+        shot("photos")
+        tap("place.recaps")
         wait("period")
         shot("look-back")
         tap("period")
@@ -100,6 +109,7 @@ import XCTest
     /// A note to yourself from writing to opening, then a challenge from starting to inviting.
     func testNoteToMyselfAndChallenge() {
         launch(store: "notes", fixture: "empty", tab: "memories")
+        tap("place.timeline")
         tap("addMemoryMenu")
         app.buttons["Note to my future self"].firstMatch.tap()
         type("For the end of term", into: "capsuleTitle")
@@ -113,6 +123,7 @@ import XCTest
         app.terminate()
 
         launch(store: "notes", reset: false, tab: "memories", start: "2027-03-10T20:00:00Z")
+        tap("place.timeline")
         wait("openCapsule")
         shot("capsule-due")
         tap("openCapsule")
@@ -141,19 +152,81 @@ import XCTest
 
     func testLargestText() { photograph("ax", scrolls: 2, arguments: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]) }
 
+    /// Light words sit straight on the landscape, so each of its six skies is checked for them.
+    func testWordsOnEverySky() {
+        for (name, start) in [("dawn", "2026-03-04T11:00:00Z"), ("morning", "2026-03-04T14:00:00Z"), ("afternoon", "2026-03-04T18:30:00Z"),
+                              ("golden", "2026-03-04T23:00:00Z"), ("twilight", "2026-03-05T00:40:00Z"), ("midnight", "2026-03-05T04:15:00Z")] {
+            launch(store: "skies", fixture: "sample", tab: "today", start: start)
+            wait("weekCount")
+            Thread.sleep(forTimeInterval: 2.5)
+            shot("sky-\(name)")
+            for words in [element("weekCount"), app.staticTexts["How much time do you have?"].firstMatch, app.staticTexts["minutes"].firstMatch, element("minutes.custom"), element("setTime")] {
+                let ratio = contrast(of: words)
+                XCTAssertGreaterThanOrEqual(ratio, 4.5, "“\(words.label)” at \(name)")
+            }
+        }
+    }
+
+    /// The same for every other page with words straight on the live sky: the welcome, a session and its questions.
+    func testWordsOnEverySkyElsewhere() {
+        var problems: [String] = []
+        for (name, start) in [("dawn", "2026-03-04T11:00:00Z"), ("morning", "2026-03-04T14:00:00Z"), ("afternoon", "2026-03-04T18:30:00Z"),
+                              ("golden", "2026-03-04T23:00:00Z"), ("twilight", "2026-03-05T00:40:00Z"), ("midnight", "2026-03-05T04:15:00Z")] {
+            func measure(_ page: String) {
+                Thread.sleep(forTimeInterval: 1.6)
+                shot("words-\(page)-\(name)")
+                let picture = XCUIScreen.main.screenshot().image.cgImage
+                let words = (app.staticTexts.allElementsBoundByIndex + app.buttons.allElementsBoundByIndex).filter { $0.isHittable && $0.isEnabled && !$0.label.isEmpty }
+                XCTAssertGreaterThan(words.count, 2, page)
+                for item in words {
+                    let ratio = contrast(of: item, in: picture)
+                    if ratio < 4.5 { problems.append("\(page) at \(name): \(String(format: "%.1f", ratio)) “\(item.label)” \(item.identifier)") }
+                }
+            }
+            launch(store: "skies-elsewhere", start: start)
+            wait("getStarted"); measure("welcome")
+            tap("getStarted"); tap("skipOnboarding")
+            tap("start"); wait("timeLeft"); tap("pause"); measure("session")
+            // The other questions share this page's sky.
+            tap("finish"); wait("outcome.done"); measure("outcome")
+        }
+        XCTAssertEqual(problems, [])
+    }
+
     func testAudit() throws {
+        var problems: [String] = []
         for tab in tabs {
             launch(store: "audit", reset: tab == "today", fixture: "sample", tab: tab)
             XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 15))
-            // Two known cases are allowed. Everything else fails the test.
+            // The landscape fades in over half a second, and contrast measured halfway means nothing.
+            Thread.sleep(forTimeInterval: 2.5)
+            // Three known cases are allowed. Everything else fails the test.
             // 1. Contrast of words showing faintly through the floating tab bar, measured mid-scroll. Colors are checked in ContrastTests.
             // 2. "10 min" is read out as "10 minutes", which the audit takes for clipped text.
+            // 3. Contrast over the landscape or glass, which the audit can't sample. It's measured here instead, and has to reach 4.5 to 1.
+            //    When the audit can't say which words it means, every word on the page is measured.
             let bar = app.tabBars.firstMatch.frame.minY - 44
+            var isNameless = false
             try app.performAccessibilityAudit(for: [.contrast, .hitRegion, .sufficientElementDescription, .dynamicType, .textClipped, .trait]) { issue in
-                guard let element = issue.element else { return false }
+                guard let element = issue.element else {
+                    if issue.auditType == .contrast { isNameless = true } else { problems.append("\(tab): \(issue.detailedDescription)") }
+                    return true
+                }
                 if issue.auditType == .contrast, element.frame.maxY > bar { return true }
-                return issue.auditType == .textClipped && element.identifier == "suggestionMinutes"
+                if issue.auditType == .textClipped, element.identifier == "suggestionMinutes" { return true }
+                let measured = issue.auditType == .contrast ? self.contrast(of: element) : 0
+                if measured >= 4.5 { return true }
+                // Every problem is gathered, so one run names them all. The check below fails the test.
+                problems.append("\(tab): \(issue.compactDescription) \(measured > 0 ? String(format: "%.1f", measured) : "") “\(element.label)” \(element.identifier) \(element.frame)")
+                return true
             }
+            guard isNameless else { continue }
+            let words = (app.buttons.allElementsBoundByIndex + app.staticTexts.allElementsBoundByIndex).filter { $0.isHittable && !$0.label.isEmpty && $0.frame.maxY < bar }
+            XCTAssertFalse(words.isEmpty)
+            for item in words where contrast(of: item) < 4.5 { problems.append("\(tab): Contrast \(String(format: "%.1f", contrast(of: item))) “\(item.label)” \(item.identifier) \(item.frame)") }
+            print("AUDIT measured \(words.count) labels on \(tab)")
         }
+        for problem in problems { print("AUDIT", problem) }
+        XCTAssertEqual(problems, [])
     }
 }

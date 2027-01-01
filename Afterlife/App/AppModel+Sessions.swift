@@ -13,6 +13,7 @@ extension AppModel {
         guard let pick = suggestion else { return }
         guard begin(snapshot(pick.activity, minutes: pick.minutes, goal: pick.goal), minutes: pick.minutes) else { return }
         answerSuggestion(.accepted)
+        forgetEarlierSuggestions()
     }
 
     /// Starts one session. If another is open, that one is shown instead of being replaced.
@@ -46,6 +47,7 @@ extension AppModel {
 
     func cancelSession() {
         change { SessionEngine.cancel($0, at: $1) }
+        reviewDraft = nil
         showsSession = false
         shownThisRound = []
         refreshSuggestion()
@@ -59,7 +61,7 @@ extension AppModel {
 
     // MARK: Confirming
 
-    func confirmSession(_ id: UUID, outcome: Outcome, seconds: Int, rating: WorthRating?, note: String, photo: Data?) async {
+    func confirmSession(_ id: UUID, outcome: Outcome, seconds: Int, rating: WorthRating?, note: String, photo: Data?, celebrates: Bool = false) async {
         guard let session = workspace.sessions[id: id], session.status == .awaitingReview else { return }
         let confirmed = SessionEngine.confirm(session, outcome: outcome, seconds: seconds, rating: rating, note: note)
         commit { ws in
@@ -67,8 +69,11 @@ extension AppModel {
             ws.plan.update(confirmed.planItemID) { $0.status = outcome == .skipped ? .skipped : .done }
             Self.updateTrial(&ws, for: confirmed)
         }
+        // The star exists as soon as the record does. Everything after this is only for looking at.
+        if confirmed.isMoment { newestStar = confirmed.id }
         if let photo { await saveMemory(nil, day: confirmed.day, title: confirmed.activity.title, note: "", photo: .replace(photo), goalID: confirmed.activity.goalID, sessionID: confirmed.id) }
-        showsSession = false
+        reviewDraft = nil
+        if celebrates && confirmed.isMoment { arrivingStar = confirmed.id } else { showsSession = false }
         shownThisRound = []
         refreshSuggestion()
     }
@@ -111,7 +116,8 @@ extension AppModel {
     nonisolated static func updateTrial(_ ws: inout Workspace, for session: SessionRecord) {
         guard let slot = ws.assignments[id: session.assignmentID], let experiment = ws.experiments[id: slot.experimentID] else { return }
         let value: Double? = switch experiment.metric {
-        case .startedWithin15: session.outcome == .skipped ? nil : ExperimentEngine.startedInWindow(session, assignment: slot).map { $0 ? 1 : 0 }
+        case .startedWithin15, .startedWithin10:
+            session.outcome == .skipped ? nil : ExperimentEngine.startedInWindow(session, assignment: slot, within: experiment.metric.startWindowMinutes ?? 15).map { $0 ? 1 : 0 }
         case .feltWorthwhile: session.rating == .yes ? 1 : session.rating == .no ? 0 : nil
         case .minutes: Double(session.credit) / 60
         case .yesNo: nil

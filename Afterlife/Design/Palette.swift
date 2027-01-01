@@ -1,39 +1,53 @@
 import SwiftUI
 
 /// Color tokens. Each resolves for light, dark and increased contrast.
+///
+/// Dark is the home of this design: Deep Space, Midnight, Moonlight and Stardust. Light keeps the
+/// same blue cast. Color is kept for meaning, so buttons and selection are ink, not a hue.
 enum Palette {
-    static let canvas = dynamic(light: 0xF7F6F2, dark: 0x0D141B)
-    static let surface = dynamic(light: 0xFFFFFF, dark: 0x18232E)
+    static let canvas = dynamic(light: 0xF2F5FF, dark: 0x070B14)
+    static let surface = dynamic(light: 0xFFFFFF, dark: 0x101827)
     /// A step above `surface`, for controls that sit on it.
-    static let control = dynamic(light: 0xEEEDE6, dark: 0x233240)
-    static let ink = dynamic(light: 0x18232C, dark: 0xF5F6F0)
-    static let secondary = dynamic(light: 0x52616B, dark: 0xAFBCC5, lightHigh: 0x35424B, darkHigh: 0xD5DEE4)
-    /// Primary action and selection. Deep teal by day, mint by night.
-    static let action = dynamic(light: 0x116558, dark: 0x7ED9BE, lightHigh: 0x0A463D, darkHigh: 0xA6EBD7)
-    static let onAction = dynamic(light: 0xFFFFFF, dark: 0x0D141B)
-    static let hairline = dynamic(light: 0xDCDAD0, dark: 0x2C3B49, lightHigh: 0x7B8790, darkHigh: 0x8495A3)
+    static let control = dynamic(light: 0xE3E8F5, dark: 0x1D2840)
+    static let ink = dynamic(light: 0x101827, dark: 0xF2F5FF)
+    static let secondary = dynamic(light: 0x4C5975, dark: 0x9CAAC2, lightHigh: 0x323D55, darkHigh: 0xCBD5E6)
+    static let hairline = dynamic(light: 0xD3DAEA, dark: 0x25314A, lightHigh: 0x76839C, darkHigh: 0x8493AE)
+
+    /// The main button: moonlight at night, ink by day.
+    static let primary = dynamic(light: 0x101827, dark: 0xF2F5FF)
+    static let onPrimary = dynamic(light: 0xFFFFFF, dark: 0x070B14)
+
+    /// Links, selection marks and anything planned.
+    static let action = dynamic(light: 0x0A6A5E, dark: 0x83E8D6, lightHigh: 0x064A41, darkHigh: 0xB2F4E8)
+    static let onAction = dynamic(light: 0xFFFFFF, dark: 0x070B14)
 
     /// Deleting and erasing. Always with words that say what goes.
     static let danger = dynamic(light: 0xB3261E, dark: 0xFF9A8F, lightHigh: 0x8C1D18, darkHigh: 0xFFC2BB)
 
-    // Illustration only. Never used for text on light surfaces.
-    static let apricot = dynamic(light: 0xF79D65, dark: 0xF7A873)
-    /// A pale wash of the sun, for the sample strip. Ink and teal both read on it.
-    static let dawn = dynamic(light: 0xFBE3D3, dark: 0x3A2C25)
-    static let violet = dynamic(light: 0x7864AD, dark: 0x9B88CF)
-    static let teal = dynamic(light: 0x116558, dark: 0x3E9C88)
+    /// Plans are aurora, drift past a plan is solar, and school is lavender, everywhere they appear.
+    static let aurora = dynamic(light: 0x0B7F70, dark: 0x83E8D6)
+    static let solar = dynamic(light: 0xB85714, dark: 0xFFAB78)
+    static let lavender = dynamic(light: 0x6B57C8, dark: 0xAA98FF)
+    static let gold = dynamic(light: 0x8F6A00, dark: 0xF2CE6B)
 
-    /// Chart and label tints per area, checked for color-blind separation and contrast in both
-    /// modes (see DESIGN.md). Every use is paired with a symbol or a name. `custom` is a neutral.
-    static func area(_ area: Area) -> Color {
-        switch area {
-        case .study: dynamic(light: 0x6650A4, dark: 0xA08DDB)
-        case .create: dynamic(light: 0xC2622D, dark: 0xD9793F)
-        case .move: dynamic(light: 0x00866F, dark: 0x1FAA84)
-        case .build: dynamic(light: 0x2B66BE, dark: 0x4C86E6)
-        case .friends: dynamic(light: 0xB8437A, dark: 0xD2679A)
-        case .rest: dynamic(light: 0x77780F, dark: 0xA19C28)
-        case .custom: dynamic(light: 0x64727C, dark: 0x8495A3)
+    /// The strip that says sample data is showing.
+    static let dawn = dynamic(light: 0xE4E0FA, dark: 0x1D1A35)
+    /// The two sides of an experiment. White letters read on both.
+    static let violet = dynamic(light: 0x6B57C8, dark: 0x7F6AE0)
+    static let teal = dynamic(light: 0x0B7F70, dark: 0x1F9683)
+
+    static func area(_ area: Area) -> Color { category(area.category) }
+
+    /// Checked for color-blind separation in this order, in both appearances (see DESIGN.md).
+    /// Every use is paired with a shape, a symbol or a name.
+    static func category(_ category: StarCategory) -> Color {
+        switch category {
+        case .learning: dynamic(light: 0x1C7FD0, dark: 0x3E9BEA)
+        case .creativity: dynamic(light: 0xC45F16, dark: 0xDE7A33)
+        case .growth: dynamic(light: 0x0C8A66, dark: 0x27AB80)
+        case .rest: dynamic(light: 0x7440C4, dark: 0x9268DE)
+        case .relationships: dynamic(light: 0xC93F80, dark: 0xE2689F)
+        case .milestone: gold
         }
     }
 
@@ -56,21 +70,41 @@ extension UIColor {
 enum Metrics {
     static let margin: CGFloat = 20
     static let unit: CGFloat = 8
-    static let corner: CGFloat = 22
-    static let smallCorner: CGFloat = 16
+    static let corner: CGFloat = 26
+    static let smallCorner: CGFloat = 18
     static let target: CGFloat = 44
 }
 
+/// One set of timings for the whole app.
 enum Motion {
-    static let quick = Animation.easeOut(duration: 0.18)
-    static let settle = Animation.spring(duration: 0.32, bounce: 0.12)
-    /// The one longer gesture: a new line being drawn across the horizon.
-    static let draw = Animation.easeInOut(duration: 0.9)
+    /// A finger going down.
+    static let press = Animation.easeOut(duration: 0.12)
+    /// Choosing between things.
+    static let quick = Animation.snappy(duration: 0.22, extraBounce: 0)
+    /// A card opening, or a new suggestion arriving.
+    static let settle = Animation.spring(duration: 0.35, bounce: 0.14)
+    /// One place becoming another.
+    static let screen = Animation.spring(duration: 0.4, bounce: 0)
+    /// The light changing.
+    static let environment = Animation.easeInOut(duration: 1.2)
+    /// Finishing something.
+    static let achievement = Animation.spring(duration: 1.5, bounce: 0.18)
+}
+
+/// Haptics used with intent. Nothing plays while scrolling.
+enum Touch {
+    static let choose = SensoryFeedback.selection
+    static let begin = SensoryFeedback.impact(weight: .medium, intensity: 0.8)
+    static let complete = SensoryFeedback.success
+    static let keep = SensoryFeedback.impact(flexibility: .soft, intensity: 0.7)
+    static let snap = SensoryFeedback.impact(weight: .light, intensity: 0.45)
 }
 
 extension Font {
-    /// Rounded, fixed-width digits for times.
-    static func time(_ style: Font.TextStyle, weight: Font.Weight = .semibold) -> Font {
-        .system(style, design: .rounded, weight: weight).monospacedDigit()
+    /// Fixed-width digits for times.
+    static func time(_ style: Font.TextStyle, weight: Font.Weight = .medium) -> Font {
+        .system(style, weight: weight).monospacedDigit()
     }
+    /// Large, light numerals. The one place type is allowed to be big.
+    static func numeral(_ size: CGFloat) -> Font { .system(size: size, weight: .light).monospacedDigit() }
 }

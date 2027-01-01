@@ -2,41 +2,115 @@
 
 ## The idea
 
-A sunrise made of contour lines. Every completed action this week adds one line, and rest counts the same as anything else. The sun and lines never stand for health, worth or a score.
+A lake between mountains, under whatever sky it is outside. The light follows the phone's clock, with no location. Each thing you finish becomes one star, and rest shines as brightly as anything else. Stars never stand for health, worth or a score.
+
+**One live sky per screen.** Today, a session, the welcome pages and the skies preview each draw the landscape live. Everywhere else it's a still picture inside a card, so charts and words stay calm.
+
+## The sky
+
+Six lights: dawn, morning, afternoon, golden hour, twilight and midnight. The app blends between them by the minute, and a change takes 1.2 seconds. The mountains, water, clouds, stars and grain are all calculated, so there are no image files and no loop to notice.
+
+- **How hard it works:** 30 pictures a second while you're touching it and 24 otherwise. 15 with less detail in Low Power Mode or when the phone is warm. A still picture when the phone is hot. Nothing at all when hidden or in the background.
+- **Reduce Motion:** a still picture, no drift or tilt.
+- **Words on the sky:** the picture darkens behind them, more by day than by night. Tests measure the real pixels at all six lights and fail below 4.5 to 1: Today, the welcome, a session and its questions.
+- **Preview:** Debug builds have **Settings → Developer → Skies**, with all six and a slider through the day.
 
 ## Tokens
 
-All in `Afterlife/Design/Palette.swift`. Each color has light, dark and increased-contrast values.
+All in `Afterlife/Design/Palette.swift`. Night is the design's home. Light mode is a full appearance of its own, and most colors have an increased-contrast version too.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| canvas | `#F7F6F2` | `#0D141B` | Page |
-| surface | `#FFFFFF` | `#18232E` | Cards |
-| control | `#EEEDE6` | `#233240` | Chips and quiet buttons |
-| ink | `#18232C` | `#F5F6F0` | Words |
-| secondary | `#52616B` | `#AFBCC5` | Supporting words |
-| action | `#116558` | `#7ED9BE` | Main button, selection |
-| apricot | `#F79D65` | `#F7A873` | Illustration only |
-| violet | `#7864AD` | `#9B88CF` | Illustration, routine A |
-| dawn | `#FBE3D3` | `#3A2C25` | Sample data strip |
+| canvas | `#F2F5FF` | `#070B14` | Page |
+| surface | `#FFFFFF` | `#101827` | Cards |
+| control | `#E3E8F5` | `#1D2840` | Chips and quiet buttons |
+| ink, primary | `#101827` | `#F2F5FF` | Words, main button |
+| secondary | `#4C5975` | `#9CAAC2` | Supporting words |
+| action | `#0A6A5E` | `#83E8D6` | Links and selection |
+| aurora | `#0B7F70` | `#83E8D6` | Plans |
+| solar | `#B85714` | `#FFAB78` | Time past a plan |
+| lavender | `#6B57C8` | `#AA98FF` | School |
 | danger | `#B3261E` | `#FF9A8F` | Buttons that delete or erase |
 
-- **Type:** San Francisco, with rounded fixed-width digits for times.
-- **Space:** 20-point margins, 8-point rhythm, corners of 16 and 22 points, 44-point targets.
-- **Motion:** 180 ms for taps, 320 ms for moves. One exception: a new horizon line draws itself over 0.9 s. With Reduce Motion on, it simply appears.
-- **Contrast:** `ContrastTests` checks every word-and-background pairing in light, dark and increased contrast. The lowest is 5.2 to 1. Chart colors reach at least 3 to 1 and always come with a name or symbol.
+### Kinds of star
+
+| Kind | Light | Dark | Shape |
+| --- | --- | --- | --- |
+| Learning | `#1C7FD0` | `#3E9BEA` | Diamond |
+| Creativity | `#C45F16` | `#DE7A33` | Four points |
+| Personal growth | `#0C8A66` | `#27AB80` | Triangle |
+| Rest | `#7440C4` | `#9268DE` | Crescent |
+| Relationships | `#C93F80` | `#E2689F` | Circle |
+| Milestone | `#8F6A00` | `#F2CE6B` | Five points |
+
+A kind always has its shape or name beside it, so color is never the only clue. Stacked charts always use one order: learning, creativity, growth, rest, relationships.
+
+- **Type:** San Francisco, with fixed-width digits for times. Big light numerals are kept for the time you have and the time that's left.
+- **Space:** 20-point margins, 8-point rhythm, corners of 18 and 26 points, 44-point targets.
+- **Glass:** iOS 26's own glass on floating controls, frosted material before that, and solid with Reduce Transparency.
+
+| Motion | Time |
+| --- | --- |
+| Press | 120 ms |
+| Choosing | 220 ms |
+| A card opening | 350 ms |
+| One screen becoming another | 400 ms |
+| The light changing | 1.2 s |
+| Finishing something | 1.5 s |
+
+Animations can be interrupted, and nothing waits for one: a session is saved before its star appears. Haptics mark choosing a time, starting, finishing, saving and picking a star. None play while scrolling.
 
 ## Screens
 
 | Tab | Built around | Leads to |
 | --- | --- | --- |
-| Today | One suggestion and the horizon | Session, reflection, plan, quick log, why this suggestion |
-| Insights | One observation, then precise charts | Day records, table view, custom dates, phone time, Screen Time (Connected) |
-| Future | Moving a plan and seeing the hours change | The arithmetic, saved plans, comparison, skill path, firsts |
-| Experiments | Two routines on a shared timeline | Setup, today's routine, history, result |
-| Memories | Photos and words, like a journal | Editor, capsules, challenges, weekly recap, month and year |
+| Today | How long you have, one suggestion, and "Opening an app?" | Session, reflection, plans, this week's stars |
+| Insights | One observation, then the week's chart | Weekly Replay, Butterfly Effect, Algorithm Mirror, schoolwork, phone time |
+| Future | A path across the lake that you can drag along | The math, saved plans, skill path, firsts |
+| Experiments | A question, and two routines woven over days | Setup, today's routine, history, result |
+| Memories | The constellation | Timeline, photos, recaps, capsules, challenges |
 
 Settings opens from the top right of every tab.
+
+## Showing what's known
+
+The same marks are used in the replay, the numbers and the exports.
+
+| Mark | Means |
+| --- | --- |
+| Thin outline | Planned |
+| Solid line | Recorded, exact to the second |
+| Amber | Past the plan |
+| Hatching and ≈ | Estimated, from signals or your own guess |
+| Diamond | Turned in |
+| Fading end | It started, and nobody knows when it ended |
+
+- Seconds appear only where a time was recorded to the second.
+- Planned minutes never count as time spent. An unanswered plan is "Outcome unknown".
+- A day with nothing recorded is unknown, not zero, unless you say the record is complete.
+- Phone time, plans and Screen Time are never added into one total.
+
+## How reminders learn
+
+Only from your answer to "Was that reminder helpful?". Finishing early, silence and shorter phone use teach it nothing.
+
+- Each kind of reminder starts even, as if you'd already said two yes and two no. Answers halve in weight every 28 days.
+- It looks at similar situations first and leans on everything else until there are enough of them.
+- Unless you turn on **Try different reminders**, you always get exactly the one you picked.
+- **Try different reminders** uses one of the other kinds you allow on 1 plan in 10. "Too often" stops it at once.
+- A sentence about what it learned needs at least five answers. The page also shows the range the true share is probably in, the answers behind it, and what would change its mind.
+- You can correct an answer, forget a pattern, pause, or start over. Forgetting sticks after a restart.
+- The two-week comparison is separate: a random schedule fixed at the start, with the same rules as any experiment here.
+
+## How the Butterfly Effect compares
+
+One question, set in advance: on days with at least ten minutes of other phone time in the half hour before you planned to start, did you start later than on similar days with almost none?
+
+- Only days you marked as complete count, one observation a day.
+- School days are matched with school days, and only with work of about the same size.
+- Nothing is summed up until there are six matched pairs across three weeks. Then it shows the middle value for each side, every pair, the days left out, and what else could explain it.
+- **Show me the opposite** lists the pairs that went the other way.
+- No causal words, no arrows, no procrastination score.
 
 ## How suggestions are ranked
 

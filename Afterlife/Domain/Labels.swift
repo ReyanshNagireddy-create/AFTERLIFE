@@ -184,6 +184,7 @@ extension TrialMetric {
     var title: String {
         switch self {
         case .startedWithin15: String(localized: "Started within 15 minutes")
+        case .startedWithin10: String(localized: "Started within 10 minutes")
         case .feltWorthwhile: String(localized: "Felt worth my time")
         case .yesNo: String(localized: "A yes or no question")
         case .minutes: String(localized: "Minutes spent")

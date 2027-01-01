@@ -8,11 +8,15 @@ struct AfterlifeApp: App {
     private let notifications: NotificationRouter
 
     init() {
-        let model = AppModel(services: .live(), screenTime: BuildCapabilities.screenTime())
+        let model = AppRuntime.model
         _model = State(initialValue: model)
-        notifications = NotificationRouter { model.open($0) }
+        notifications = NotificationRouter(open: { model.open($0) }, answer: { plan, revision, action in
+            await model.start()
+            await model.answerReminder(plan, revision: revision, action: action)
+        })
         // Set before launch finishes so a tap that starts the app is not lost.
         UNUserNotificationCenter.current().delegate = notifications
+        UNUserNotificationCenter.current().setNotificationCategories(IntentReminder.categories)
         ExportFolder.clear()
     }
 

@@ -1,0 +1,4 @@
+// Optional: lets Afterlife read your own Google Classroom assignments.
+// Copy to School.local.xcconfig (ignored by git) and paste an iOS client ID from Google Cloud.
+// Docs/SETUP.md explains the steps. There is no client secret: an app on a phone can't keep one.
+AFTERLIFE_GOOGLE_CLIENT_ID = 000000000000-example.apps.googleusercontent.com

@@ -21,7 +21,7 @@ protocol RecordStoring: Actor {
 actor RecordStore: RecordStoring {
     /// `url == nil` keeps everything in memory, which is how sample data stays isolated.
     static func open(at url: URL?) throws -> RecordStore {
-        let schema = Schema(versionedSchema: AfterlifeSchemaV2.self)
+        let schema = Schema(versionedSchema: AfterlifeSchemaV3.self)
         let configuration = if let url {
             ModelConfiguration("Afterlife", schema: schema, url: url, cloudKitDatabase: .none)
         } else {
@@ -62,6 +62,12 @@ actor RecordStore: RecordStoring {
         workspace.milestones = try read(MilestoneRow.self, &damaged)
         workspace.scenarios = try read(ScenarioRow.self, &damaged)
         workspace.challenges = try read(ChallengeRow.self, &damaged)
+        workspace.aliases = try read(AliasRow.self, &damaged)
+        workspace.intents = try read(IntentPlanRow.self, &damaged)
+        workspace.events = try read(EventRow.self, &damaged)
+        workspace.tasks = try read(SchoolTaskRow.self, &damaged)
+        workspace.workBlocks = try read(WorkBlockRow.self, &damaged)
+        workspace.routines = try read(RoutineRow.self, &damaged)
         return LoadedWorkspace(workspace: workspace, damaged: damaged)
     }
 
@@ -86,6 +92,12 @@ actor RecordStore: RecordStoring {
             try write(changes.milestones, MilestoneRow.self)
             try write(changes.scenarios, ScenarioRow.self)
             try write(changes.challenges, ChallengeRow.self)
+            try write(changes.aliases, AliasRow.self)
+            try write(changes.intents, IntentPlanRow.self)
+            try write(changes.events, EventRow.self)
+            try write(changes.tasks, SchoolTaskRow.self)
+            try write(changes.workBlocks, WorkBlockRow.self)
+            try write(changes.routines, RoutineRow.self)
             try modelContext.save()
         } catch {
             modelContext.rollback()
@@ -118,6 +130,12 @@ actor RecordStore: RecordStoring {
         changes.milestones.deletes = difference.milestones.deletes
         changes.scenarios.deletes = difference.scenarios.deletes
         changes.challenges.deletes = difference.challenges.deletes
+        changes.aliases.deletes = difference.aliases.deletes
+        changes.intents.deletes = difference.intents.deletes
+        changes.events.deletes = difference.events.deletes
+        changes.tasks.deletes = difference.tasks.deletes
+        changes.workBlocks.deletes = difference.workBlocks.deletes
+        changes.routines.deletes = difference.routines.deletes
         try apply(changes)
     }
 
@@ -129,6 +147,8 @@ actor RecordStore: RecordStoring {
             try clear(AssignmentRow.self); try clear(ObservationRow.self); try clear(MemoryRow.self)
             try clear(AssetRow.self); try clear(CapsuleRow.self); try clear(WeekNoteRow.self)
             try clear(MilestoneRow.self); try clear(ScenarioRow.self); try clear(ChallengeRow.self)
+            try clear(AliasRow.self); try clear(IntentPlanRow.self); try clear(EventRow.self)
+            try clear(SchoolTaskRow.self); try clear(WorkBlockRow.self); try clear(RoutineRow.self)
             try modelContext.save()
         } catch {
             modelContext.rollback()
@@ -141,7 +161,10 @@ actor RecordStore: RecordStoring {
     private func read<Row: StoredRow>(_ type: Row.Type, _ damaged: inout Int) throws -> [Row.Value] {
         let decoder = JSONDecoder()
         var values: [Row.Value] = []
-        for row in try modelContext.fetch(FetchDescriptor<Row>(sortBy: [SortDescriptor(\Row.createdAt)])) {
+        // Sorted here, not by the database. In an optimized build SwiftData can't match `\Row.createdAt`,
+        // a key path made through the protocol, to a column, and it stops the app at launch.
+        let rows = try modelContext.fetch(FetchDescriptor<Row>()).map { (createdAt: $0.createdAt, payload: $0.payload) }
+        for row in rows.sorted(by: { $0.createdAt < $1.createdAt }) {
             if let value = try? decoder.decode(Row.Value.self, from: row.payload) { values.append(value) } else { damaged += 1 }
         }
         return values
@@ -197,6 +220,12 @@ actor RecordStore: RecordStoring {
         set.milestones.upserts = workspace.milestones
         set.scenarios.upserts = workspace.scenarios
         set.challenges.upserts = workspace.challenges
+        set.aliases.upserts = workspace.aliases
+        set.intents.upserts = workspace.intents
+        set.events.upserts = workspace.events
+        set.tasks.upserts = workspace.tasks
+        set.workBlocks.upserts = workspace.workBlocks
+        set.routines.upserts = workspace.routines
         return set
     }
 }

@@ -9,12 +9,14 @@ extension AppModel {
         guard next != choices else { return }
         choices = next
         shownThisRound = []
+        forgetEarlierSuggestions()
         refreshSuggestion()
     }
 
     func anotherIdea(because feedback: SuggestionFeedback = .another) {
         guard let shown = suggestion else { return }
         answerSuggestion(feedback)
+        if feedback == .another { leaveSuggestion() }
         shownThisRound.insert(shown.id)
         refreshSuggestion()
     }
@@ -238,7 +240,8 @@ extension AppModel {
 
     func toggleMilestone(_ id: UUID) {
         let now = clock.now
-        commit { $0.milestones.update(id) { $0.confirmedAt = $0.confirmedAt == nil ? now : nil } }
+        let day = today
+        commit { $0.milestones.update(id) { $0.confirmedDay = $0.confirmedAt == nil ? day : nil; $0.confirmedAt = $0.confirmedAt == nil ? now : nil } }
     }
 
     func saveMilestones(_ list: [Milestone], goalID: UUID) {

@@ -1,17 +1,22 @@
 # QA
 
-Last full run: 30 December 2026. Xcode 26.2 (17C52), iOS 26.2 simulators, source fingerprint `40c7fb781e4a` (`tools/fingerprint.sh`).
+Last full run: 31 December 2026. Xcode 26.2 (17C52), iOS 26.2 simulators, source fingerprint `9fd969960e44` (`tools/fingerprint.sh`).
+
+**That run came before the launch crash was fixed.** The fix changed how `RecordStore` sorts what it reads. Since then the 216 Local unit tests have passed against the optimized app on both simulators. The full run hasn't been repeated yet.
+
+Everything below was done in the simulator with fictional data, except where the device checklist says otherwise.
 
 ## Results
 
-| App | Tests | Passed | Failed | Skipped | Result bundles in `.build/verification` |
-| --- | --- | --- | --- | --- | --- |
-| AfterlifeLocal | 108 unit, 12 UI | 120 | 0 | 0 | `AfterlifeLocal-split1-1798676274`, `AfterlifeLocal-split1-1798676780` |
-| AfterlifeConnected | 115 unit, 2 UI | 117 | 0 | 0 | `AfterlifeConnected-split1-1798676698`, `AfterlifeConnected-split1-1798677266` |
+| App | Simulator | Unit | UI | Failed |
+| --- | --- | --- | --- | --- |
+| AfterlifeLocal | 12 Pro Max | 216 | 19 | 0 |
+| AfterlifeLocal | SE | 216 | 19 | 0 |
+| AfterlifeConnected | 12 Pro Max | 223 | 2 | 0 |
 
-The Connected unit tests are the same 108 plus 7 of its own. Debug and Release builds of both apps succeed with no warnings.
+The Connected unit tests are the Local ones plus 7 of its own. The two recording tours are skipped in ordinary runs. They ran separately and passed.
 
-Nothing here ran on a physical iPhone.
+The run before this one wasn't clean. One iPhone SE test, `testTodayAndSettingsSheets`, failed: its own scrolling put a Settings row under the title and tapped it there, so the page never opened. The app was fine. The test now scrolls back to the row and checks each page's title, and then passed five times in a row on the SE. The same run also ran out of disk space on the 12 Pro Max.
 
 ## Commands
 
@@ -24,82 +29,98 @@ Set a simulator first: `export SIMULATOR_UDID=<identifier>`
 | The same for Connected | `tools/build.sh AfterlifeConnected test` |
 | Run built tests on two simulators at once | `tools/test_split.sh AfterlifeLocal "<udid>=AfterlifeTests" "<udid>=AfterlifeUITests"` |
 | Release build without signing | See [Docs/SETUP.md](Docs/SETUP.md) |
+| Run the unit tests against the optimized app | `tools/test_release.sh AfterlifeLocal` |
+| Record the scripted tour | `tools/tour.sh testActivities <file.mp4>` or `testAttention` |
 | Inspect a Release app | `tools/check_release.sh <path to .app>` |
 
 Two things can fail a test without the app being at fault:
 
 - **The first tap after starting a simulator can be lost.** Run one short test first and ignore its result.
-- **Too many open simulators.** On a 16 GB Mac with five open, touches timed out ("Timed out while synthesizing event"). Close the others or test one simulator at a time.
+- **Too many open simulators.** On this 16 GB Mac with five open, touches timed out and swap filled the disk until a run was cut off. Close the others and test one at a time, or run one test class at a time when the disk is low.
 
-The test scripts fail if the app or test host restarts, because Xcode can otherwise report a crashed run as passed. That's how the Screen Time disconnect crash was found.
+**Run `tools/test_release.sh` before putting a build on a phone.** On 1 January 2027 the first build opened on the iPhone crashed at launch, three times out of three, although every Debug test had passed. Inspecting a Release app isn't the same as running it.
+
+The test scripts fail if the app or test host restarts, because Xcode can otherwise report a crashed run as passed. That's how the Screen Time disconnect crash was found. They also fail if iOS wrote a crash report for the app during the run (`tools/crash_reports.sh`). Two crashes had been missed without that check: one while animating on a busy processor, one after answering a reminder with the app closed. Both are described in `CHANGELOG.md`.
 
 ## What the tests cover
 
 | Area | Covered by |
 | --- | --- |
-| First launch | Clean start, skip, half-finished setup restored, sample leaves real records alone |
-| Sessions | Pause, relaunch mid-session, force quit, cancel, finishing twice, changed clock, corrections, no negative time, one record only |
-| Learning | Neutral start, 28-day half weight, missing and unsure answers ignored, order changes, hidden and too-long ideas left out, stable order, forgetting survives a relaunch |
-| History | No double counting, week starts, midnight, travel, daylight saving both ways, partial weeks, unknown versus zero |
-| Experiments | Balanced stable schedules, weekdays, pausing, not following, too little data, the 13-of-14 case (50%, 71.4%, +21.4 points), sign flips when routines swap, medians, archived results, a length for each routine |
-| Future | 720 minutes, 540 minutes, zero follow-through, history unchanged, undo, milestones |
-| Memories | No photo, missing file, bad photo, empty week, repeatable recap, stopped video, private by default, temporary files removed, notes to yourself, challenges |
-| Storage | Relaunch, migration, backup and restore, duplicates, impossible values, oversized and unsafe files, failed restore rolled back, erase leaves no text behind |
-| Capabilities | Denied, revoked, no duplicate reminders, stale widget, disconnecting, nothing private in the shared folder |
-| Contrast | Every text and background pairing in four appearances |
+| Plans and the bell | One running at a time, one fixed deadline, early "+5 min" adds exactly 300 seconds, late "+5 min" counts from the tap, quiet hours, denied notifications, no reminder, canceled shortcut, repeated taps, changed clock and time zone, "Outcome unknown" |
+| Timeline | Second-exact, minute, date-only and estimated times shown differently; opened and closed signals paired, missing, doubled and out of order; overlaps counted once; planned time never counted as spent |
+| Weekly numbers | Known answers for each number, unfinished weeks cut at the same moment, small samples, the numbers agreeing with the records and the export |
+| Schoolwork | Date-only deadlines, changed deadlines, returned and turned in again, late work, spreadsheet errors, a second account kept out |
+| Classroom | Sign-in request and reply, missing permission, expiry, paging, partial failure, limits, a school that refuses. All with made-up replies. |
+| Butterfly Effect | Six pairs over three weeks, one observation a day, matching, unknown versus none, opposites, no headline too early |
+| Reminder learning | Even start, 28-day half weight, 1 in 10 tries, "Too often", five answers before any claim, forgetting, pausing, resetting, only answers count |
+| Export | Formulas made harmless, names left out, single records left out, the PDF as well as the spreadsheet |
+| Constellation | Same record, same place; edits and deletions; travel; filters; pinch, drag and tap math; where it opens after time away |
+| Landscape | The shader compiles and draws, six skies at their own hours, no jumps, less work when hot, in Low Power Mode or with Reduce Motion |
+| Activities | First launch, sessions, force quit, learning, history, experiments, projections, memories, backups, migration from versions 1 and 2, erase |
+| Contrast | Every pair of colors in four appearances. On the landscape, real pixels at all six lights, at least 4.5 to 1: Today, the welcome, a session and its questions |
 
-UI journeys: a full 15-minute flow from a clean install on a fast clock; force quit during a session; sample data explored and exited; a memory created, edited, exported and deleted; a recap to its last page; scrolling a full journal; notes to yourself and challenges; the widget before and after opting in; Connected with no approval.
+UI journeys on both sizes: a plan from start to finish; an unanswered plan; replaying a week and leaving a record out of an export; Butterfly Effect, Mirror and schoolwork; the constellation; a clean install to the first star; force quit during a session; a memory from start to finish; a recap to its last page; the sample explored and left; every tab, sheet and settings page; the largest text size. Connected adds the widget before and after opting in, and Screen Time with no approval.
 
-## Looked at by eye
+**Apple's accessibility audit** passes on all five tabs, with three documented exceptions in `ScreenTests.testAudit`. The third is contrast over the landscape and glass, which the audit can't sample; the test measures those words from pixels instead.
 
-Screenshots are in `.build/shots` (ignored by git, fictional data only).
+## Pictures and recordings
 
-| Set | Screens |
+All in `.build/v2` (ignored by git, fictional data only).
+
+| File | Shows |
 | --- | --- |
-| Light, 12 Pro Max | Onboarding, all tabs, session, pause, reflection, recap, sharing, sheets, settings, notes, challenges |
-| Dark, 12 Pro Max | All tabs and sheets |
-| Dark with increased contrast, Reduce Motion on | All tabs, experiment, memory and sharing screens |
-| Largest accessibility text, iPhone SE | All tabs, sheets and settings |
-| Home screen, iPhone SE | Icon, small and medium widgets. The Lock Screen widget hasn't been seen. |
-
-Apple's automated accessibility audit passes on all five tabs, with two documented exceptions in `ScreenTests.testAudit`: text faintly visible through the floating tab bar, and "10 min" being read aloud as "10 minutes".
+| `before-after.png` | The five tabs in version 1 and now, with the same made-up data |
+| `max-activities.mp4`, `se-activities.mp4` | Launch, choosing a time, a session, the new star, moving through the constellation, a weekly recap |
+| `max-attention.mp4`, `se-attention.mp4` | A plan with +5 min, scrubbing the replay, Butterfly Effect, Algorithm Mirror |
+| `screens/` | Every screen the tests opened, on both sizes |
 
 ## Measured
 
-On this Mac's simulator, so a phone will differ. The history is a made-up year with 2,838 sessions.
+On this Mac, so a phone will differ.
 
-| What | Time |
+| What | Result |
 | --- | --- |
-| Work out Insights | 18 ms |
-| Rank suggestions | 3 ms |
-| Look for patterns | 2 ms |
-| Build a year recap | 10 ms |
-| Save the whole history | 1.0 s |
-| Load the whole history | 138 ms |
-| Export it (2.9 MB) | 71 ms |
-| Render a 5.6-second recap video | 2.6 s |
-| Processor use while a session runs | 0.8% of one core |
-| Memory while a session runs | 59 MB |
+| Today with its live sky, not touched | Under 3% of one core, 45 MB |
+| A running session with its live sky | About 8 to 12% of one core, 71 MB |
+| Drawing one picture of the sky, full size | 1.5 to 3.7 ms |
+| Shaping the mountains, once per size | 33 to 41 ms |
 
-## Still to check on a real iPhone
+The last two come from a small test program that runs the same shader on this Mac's graphics chip.
 
-None of these are done.
+**No frame rate has been measured on an iPhone or claimed.** The design targets are in [DESIGN.md](DESIGN.md).
 
-- [ ] Install AfterlifeLocal on the iPhone 12 Pro Max and complete a 15-minute session
-- [ ] Lock the phone during a session, and force quit during one
-- [ ] Turn on a reminder, receive it, and open the app from it
-- [ ] Restart the phone and open the app before unlocking
-- [ ] VoiceOver from start to finish: Today, a session, a chart, an experiment
-- [ ] Add photos taken on the phone, including one still in iCloud
-- [ ] Make and share a recap video
-- [ ] Export a backup to Files and restore it
-- [ ] Battery and warmth over a normal day
-- [ ] Connected: approve Screen Time, choose apps, see today and the past week, then remove access in Settings
-- [ ] Connected: small, medium and Lock Screen widgets, including after midnight
+## Device checklist
+
+| Check | State |
+| --- | --- |
+| Install AfterlifeLocal on the iPhone 12 Pro Max | Tested: installed on iOS 26.7.3 |
+| Open it and keep it open | Failed on 1 January 2027: crashed at launch. Fixed, and the fixed build is installed. iOS hasn't allowed it to open yet, because it wants the developer trusted again. |
+| Home Screen shortcut: Start Intent, then the app opens | Awaiting device. Works in the simulator, from Apple's Shortcuts app: purpose, minutes, then News opened. |
+| Canceling the shortcut leaves no plan and no reminder | Awaiting device. In the simulator, canceling a two-step shortcut saved nothing and the second app stayed closed. |
+| "Is Opened" and "Is Closed" automations, including opening Control Center | Awaiting device |
+| Bell on a locked phone | Awaiting device. In the simulator the reminder arrived on the locked screen with its three buttons. Its sound wasn't checked. |
+| Bell with Silent mode, with Focus, with headphones | Awaiting device |
+| Done and +5 min from the lock screen | Awaiting device. In the simulator, both worked with the app closed and the phone locked. +5 min moved the deadline exactly 300 seconds. End without feedback was answered from a banner with the app closed. |
+| Session over 30 minutes with the phone locked, and after a force quit | Awaiting device. Tested with a simulated clock. |
+| Restart the phone and open the app before unlocking | Awaiting device |
+| Calendar permission and import | Awaiting device |
+| Google Classroom sign-in | Blocked: needs a Google client ID, and maybe the school's approval |
+| Screen Time approval and report | Blocked: needs a paid Apple Developer membership |
+| Widgets on a phone, including after midnight | Blocked: same membership |
+| VoiceOver by ear: Today, a plan, the replay, the constellation as a list | Awaiting device |
+| Frame rate, battery and warmth of the landscape | Awaiting device |
+| Tilting the phone moves the landscape slightly | Awaiting device. A simulator has no motion sensor. |
+| Haptics | Awaiting device |
+| Photos from the phone, including one still in iCloud | Awaiting device |
+| Export a backup to Files and restore it | Awaiting device |
+
+## Known flaws
+
+- **The tab bar turns light for up to a second** the first time Memories opens, and when a white page gives way to the night sky. iOS 26 picks its own look for glass and takes a moment to change it.
 
 ## Not covered
 
-- **iOS 17 and 18.** The app is built for iOS 17 and newer features are guarded, but only an iOS 26.2 simulator is installed here.
+- **iOS 17 and 18.** The app is built for iOS 17 and newer features are guarded, but only iOS 26.2 is installed here.
 - **Screen Time reports with real data.** iOS doesn't provide them in the simulator.
-- **VoiceOver by ear.** Labels are checked by Apple's audit, not by listening.
+- **A real school account.**
 - **A signed archive, TestFlight or App Store review.** None attempted.

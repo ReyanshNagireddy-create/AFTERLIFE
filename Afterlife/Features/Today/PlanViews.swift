@@ -11,12 +11,30 @@ struct PlanSection: View {
         let shown = showsAll ? open + closed : Array((open + closed).prefix(3))
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                SectionTitle(title: "Today’s plan")
+                SectionTitle(title: "Today")
                 if open.count > 1 { Button("Reorder") { model.sheet = .editPlan }.buttonStyle(TextButtonStyle()) }
                 Button("Add to plan", systemImage: "plus") { model.sheet = .planItem(nil) }.labelStyle(.iconOnly).buttonStyle(TextButtonStyle()).accessibilityIdentifier("addPlan")
             }
+            // What's already in the sky today, beside what's still planned.
+            let finished = model.workspace.moments(in: DayRange(model.today, model.today)).filter { moment in !items.contains { $0.id == moment.planItemID } }
+            if !finished.isEmpty {
+                VStack(spacing: 0) {
+                    ForEach(finished) { moment in
+                        Button { model.sheet = .editSession(moment.id) } label: {
+                            HStack(spacing: 14) {
+                                StarMark(category: moment.activity.area.category, size: 14).frame(width: 20)
+                                Text(moment.activity.title).frame(maxWidth: .infinity, alignment: .leading).multilineTextAlignment(.leading)
+                                Text(Phrase.duration(moment.credit)).font(.time(.subheadline)).foregroundStyle(Palette.secondary)
+                            }
+                            .padding(.horizontal, 12).frame(minHeight: 48).contentShape(.rect)
+                        }
+                        .buttonStyle(.plain).accessibilityElement(children: .combine).accessibilityHint("Edits this entry")
+                    }
+                }
+                .surface(padding: 6)
+            }
             if items.isEmpty {
-                Text("Nothing planned, and that’s fine. Add something if it helps.").foregroundStyle(Palette.secondary)
+                if finished.isEmpty { Text("Nothing planned, and that’s fine. Add something if it helps.").foregroundStyle(Palette.secondary) }
             } else {
                 VStack(spacing: 0) {
                     ForEach(shown) { item in
@@ -24,7 +42,7 @@ struct PlanSection: View {
                         if item.id != shown.last?.id { Divider().padding(.leading, 52) }
                     }
                 }
-                .background(Palette.surface, in: .rect(cornerRadius: Metrics.corner, style: .continuous))
+                .surface(padding: 6)
                 if items.count > 3 {
                     Button { withAnimation(Motion.settle) { showsAll.toggle() } } label: { Text(showsAll ? "Show less" : "Show all \(items.count)") }.buttonStyle(TextButtonStyle())
                 }
@@ -203,7 +221,7 @@ struct PlanItemEditor: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") { save() }.disabled(title.trimmingCharacters(in: .whitespaces).isEmpty).accessibilityIdentifier("savePlan")
+                    Button("Save") { save() }.unavailable(title.trimmingCharacters(in: .whitespaces).isEmpty).accessibilityIdentifier("savePlan")
                 }
             }
         }

@@ -16,7 +16,16 @@ struct WelcomeFlow: View {
             case .suggestion, .finished: FirstSuggestionPage()
             }
         }
-        .pageBackground()
+        // One sky behind every step, so answering never leaves the place it started in.
+        .background {
+            ZStack {
+                SkyView(waterline: 0.46)
+                LinearGradient(stops: [.init(color: Palette.canvas.opacity(0), location: 0.32), .init(color: Palette.canvas.opacity(0.42), location: 0.58), .init(color: Palette.canvas.opacity(0.86), location: 1)], startPoint: .top, endPoint: .bottom)
+                Palette.canvas.opacity(step == .welcome ? 0 : 0.58)
+            }
+            .ignoresSafeArea()
+        }
+        .foregroundStyle(Palette.ink).environment(\.isOnSky, true).environment(\.colorScheme, .dark)
         .animation(Motion.settle, value: step)
     }
 
@@ -41,16 +50,14 @@ struct WelcomeFlow: View {
 
 private struct WelcomePage: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var lines = 1
     @State private var isPreparing = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HorizonView(moments: lines, progress: 0.32, seed: 21).frame(maxHeight: .infinity).ignoresSafeArea(edges: .top)
+        ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 Text("Make a little more room for what matters.")
-                    .font(.system(.largeTitle, weight: .bold)).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+                    .font(.system(size: 40, weight: .semibold)).minimumScaleFactor(0.7).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+                    .shadow(color: Palette.canvas.opacity(0.6), radius: 14)
                 VStack(spacing: 10) {
                     Button("Get started") { model.updateProfile { $0.onboarding = .areas } }
                         .buttonStyle(PrimaryButtonStyle()).accessibilityIdentifier("getStarted")
@@ -58,20 +65,14 @@ private struct WelcomePage: View {
                         isPreparing = true
                         Task { await model.enterSample(); isPreparing = false }
                     } label: { Text("Explore a sample week") }
-                        .buttonStyle(QuietButtonStyle()).disabled(isPreparing).accessibilityIdentifier("exploreSample")
+                        .buttonStyle(SkyButtonStyle(fills: true)).disabled(isPreparing).accessibilityIdentifier("exploreSample")
                     Text("The sample is fictional and stays separate from anything you add.")
-                        .font(.footnote).foregroundStyle(Palette.secondary).multilineTextAlignment(.center).frame(maxWidth: .infinity)
+                        .font(.footnote).foregroundStyle(Palette.ink.opacity(0.78)).multilineTextAlignment(.center).frame(maxWidth: .infinity)
                 }
             }
             .padding(Metrics.margin)
         }
-        .task {
-            guard !reduceMotion else { lines = 6; return }
-            for next in 2...6 {
-                try? await Task.sleep(for: .milliseconds(420))
-                lines = next
-            }
-        }
+        .defaultScrollAnchor(.bottom).scrollBounceBehavior(.basedOnSize)
     }
 }
 
@@ -88,8 +89,8 @@ struct QuestionPage<Content: View>: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(title).font(.system(.title, weight: .bold)).accessibilityAddTraits(.isHeader)
-                    if let detail { Text(detail).foregroundStyle(Palette.secondary) }
+                    Text(title).font(.title.weight(.semibold)).accessibilityAddTraits(.isHeader)
+                    if let detail { Text(detail).foregroundStyle(Palette.ink.opacity(0.82)) }
                 }
                 content
             }
@@ -98,7 +99,7 @@ struct QuestionPage<Content: View>: View {
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) {
             Button(button, action: action).buttonStyle(PrimaryButtonStyle()).disabled(!isEnabled).accessibilityIdentifier("continue")
-                .padding(.horizontal, Metrics.margin).padding(.vertical, 12).background(Palette.canvas)
+                .padding(.horizontal, Metrics.margin).padding(.vertical, 12).background(alignment: .bottom) { LinearGradient(colors: [Palette.canvas.opacity(0), Palette.canvas.opacity(0.9)], startPoint: .top, endPoint: .bottom).padding(.top, -28).ignoresSafeArea() }
         }
     }
 }
@@ -143,15 +144,15 @@ private struct GoalPage: View {
                 field("A small first action", prompt: "Photograph a reflection", text: $action, id: "firstAction")
                 if !area.examples.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("Or start from an example").font(.subheadline).foregroundStyle(Palette.secondary)
+                        Text("Or start from an example").font(.subheadline).foregroundStyle(Palette.ink.opacity(0.82))
                         ForEach(area.examples, id: \.goal) { example in
                             Button { goal = example.goal; action = example.action } label: {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(example.goal).font(.body.weight(.semibold))
-                                    Text(example.action).font(.subheadline).foregroundStyle(Palette.secondary)
+                                    Text(example.action).font(.subheadline).foregroundStyle(Palette.ink.opacity(0.78))
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading).padding(14)
-                                .background(Palette.control, in: .rect(cornerRadius: 14, style: .continuous))
+                                .background(.white.opacity(0.10), in: .rect(cornerRadius: Metrics.smallCorner, style: .continuous))
                             }
                             .buttonStyle(.plain)
                         }
@@ -180,8 +181,8 @@ private struct GoalPage: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title).font(.subheadline.weight(.medium))
             TextField(title, text: text, prompt: Text(prompt).foregroundStyle(Palette.secondary), axis: .vertical).roomyPrompt()
-                .lineLimit(1...3).padding(14).background(Palette.surface, in: .rect(cornerRadius: 14, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Palette.hairline))
+                .lineLimit(1...3).padding(14).background(Palette.surface.opacity(0.85), in: .rect(cornerRadius: Metrics.smallCorner, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: Metrics.smallCorner, style: .continuous).strokeBorder(.white.opacity(0.22)))
                 .accessibilityIdentifier(id)
         }
     }
@@ -251,11 +252,11 @@ private struct FirstSuggestionPage: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                Text("Here’s one to try").font(.system(.title, weight: .bold)).accessibilityAddTraits(.isHeader)
+                Text("Here’s one to try").font(.title.weight(.semibold)).accessibilityAddTraits(.isHeader)
                 if let pick = model.suggestion {
                     VStack(alignment: .leading, spacing: 12) {
                         AreaLabel(area: pick.activity.area, title: pick.goal?.title)
-                        Text(pick.activity.title).font(.title2.bold()).fixedSize(horizontal: false, vertical: true)
+                        Text(pick.activity.title).font(.title2.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
                         Text(pick.reason(minutes: model.choices.minutes)).foregroundStyle(Palette.secondary)
                         Text(Phrase.duration(pick.minutes * 60)).font(.time(.title3)).foregroundStyle(Palette.action)
                     }
@@ -272,7 +273,7 @@ private struct FirstSuggestionPage: View {
                     Button("Plan for later") { model.planSuggestion(day: model.today + 1); model.finishOnboarding() }.buttonStyle(QuietButtonStyle())
                 }
             }
-            .padding(.horizontal, Metrics.margin).padding(.vertical, 12).background(Palette.canvas)
+            .padding(.horizontal, Metrics.margin).padding(.vertical, 12).background(alignment: .bottom) { LinearGradient(colors: [Palette.canvas.opacity(0), Palette.canvas.opacity(0.9)], startPoint: .top, endPoint: .bottom).padding(.top, -28).ignoresSafeArea() }
         }
     }
 }

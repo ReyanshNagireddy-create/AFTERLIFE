@@ -62,6 +62,8 @@ struct Profile: Record, Identifiable {
     var chosenMilestoneID: UUID?
     var seenAchievements: Set<AchievementKind> = []
     var dismissedPatterns: Set<String> = []
+    /// Added in 2.0. `nil` in older records means nothing was switched on.
+    var attentionSettings: AttentionSettings?
 
     init(now: Date) { createdAt = now; modifiedAt = now }
 }
@@ -293,12 +295,21 @@ enum TrialCondition: String, Codable, CaseIterable, Sendable, Identifiable {
 enum TrialMetric: String, Codable, CaseIterable, Sendable, Identifiable {
     /// Did the chosen task start within fifteen minutes of the time picked beforehand?
     case startedWithin15
+    /// The same question with a ten-minute window, used for homework plans.
+    case startedWithin10
     case feltWorthwhile
     case yesNo
     case minutes
     var id: String { rawValue }
     var isBinary: Bool { self != .minutes }
-    var asksForStartTime: Bool { self == .startedWithin15 }
+    var asksForStartTime: Bool { startWindowMinutes != nil }
+    var startWindowMinutes: Int? {
+        switch self {
+        case .startedWithin15: 15
+        case .startedWithin10: 10
+        case .feltWorthwhile, .yesNo, .minutes: nil
+        }
+    }
 }
 
 enum TrialDesign: String, Codable, Sendable { case randomizedPairs, beforeAfter }
@@ -468,6 +479,8 @@ struct Milestone: Record, Identifiable {
     var order: Int
     var rule: MilestoneRule
     var confirmedAt: Date?
+    /// The calendar day it was where the person was, so travelling later doesn't move it. Missing on older records.
+    var confirmedDay: LocalDay?
 }
 
 struct SavedScenario: Record, Identifiable {

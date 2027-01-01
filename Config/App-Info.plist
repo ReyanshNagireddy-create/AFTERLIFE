@@ -4,6 +4,10 @@
 <dict>
 	<key>AfterlifeAppGroup</key>
 	<string>$(AFTERLIFE_APP_GROUP)</string>
+	<key>AfterlifeGoogleClientID</key>
+	<string>$(AFTERLIFE_GOOGLE_CLIENT_ID)</string>
+	<key>CFBundleName</key>
+	<string>Afterlife</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -18,7 +22,7 @@
 		<key>UIColorName</key>
 		<string>LaunchBackground</string>
 		<key>UIImageName</key>
-		<string>LaunchHorizon</string>
+		<string>LaunchStar</string>
 		<key>UIImageRespectsSafeAreaInsets</key>
 		<false/>
 	</dict>

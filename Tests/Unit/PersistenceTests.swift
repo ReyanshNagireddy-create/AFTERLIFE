@@ -23,11 +23,31 @@ import Testing
         return files
     }
     func sorted(_ ws: Workspace) -> Workspace {
+        // Every list, because a store gives rows back in no particular order.
         var c = ws
-        c.goals.sort { $0.recordKey < $1.recordKey }; c.activities.sort { $0.recordKey < $1.recordKey }; c.plan.sort { $0.recordKey < $1.recordKey }
-        c.sessions.sort { $0.recordKey < $1.recordKey }; c.reflections.sort { $0.recordKey < $1.recordKey }; c.suggestions.sort { $0.recordKey < $1.recordKey }
-        c.assignments.sort { $0.recordKey < $1.recordKey }; c.observations.sort { $0.recordKey < $1.recordKey }; c.memories.sort { $0.recordKey < $1.recordKey }
-        c.assets.sort { $0.recordKey < $1.recordKey }; c.milestones.sort { $0.recordKey < $1.recordKey }
+        c.goals.sort { $0.recordKey < $1.recordKey }
+        c.activities.sort { $0.recordKey < $1.recordKey }
+        c.plan.sort { $0.recordKey < $1.recordKey }
+        c.series.sort { $0.recordKey < $1.recordKey }
+        c.sessions.sort { $0.recordKey < $1.recordKey }
+        c.reflections.sort { $0.recordKey < $1.recordKey }
+        c.suggestions.sort { $0.recordKey < $1.recordKey }
+        c.experiments.sort { $0.recordKey < $1.recordKey }
+        c.assignments.sort { $0.recordKey < $1.recordKey }
+        c.observations.sort { $0.recordKey < $1.recordKey }
+        c.memories.sort { $0.recordKey < $1.recordKey }
+        c.assets.sort { $0.recordKey < $1.recordKey }
+        c.capsules.sort { $0.recordKey < $1.recordKey }
+        c.weekNotes.sort { $0.recordKey < $1.recordKey }
+        c.milestones.sort { $0.recordKey < $1.recordKey }
+        c.scenarios.sort { $0.recordKey < $1.recordKey }
+        c.challenges.sort { $0.recordKey < $1.recordKey }
+        c.aliases.sort { $0.recordKey < $1.recordKey }
+        c.intents.sort { $0.recordKey < $1.recordKey }
+        c.events.sort { $0.recordKey < $1.recordKey }
+        c.tasks.sort { $0.recordKey < $1.recordKey }
+        c.workBlocks.sort { $0.recordKey < $1.recordKey }
+        c.routines.sort { $0.recordKey < $1.recordKey }
         return c
     }
 

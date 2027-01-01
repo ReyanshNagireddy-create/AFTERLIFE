@@ -101,7 +101,7 @@ private struct ChallengeEditor: View {
                         model.saveChallenge(challenge)
                         dismiss()
                     }
-                    .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty).accessibilityIdentifier("saveChallenge")
+                    .unavailable(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty).accessibilityIdentifier("saveChallenge")
                 }
             }
         }
@@ -167,8 +167,8 @@ private struct ShareChallengeView: View {
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
         }
         .task {
-            let challenge = challenge, progress = showsProgress, isDark = scheme == .dark
-            image = await Task.detached { ChallengeCard.draw(challenge, showsProgress: progress, isDark: isDark) }.value
+            let challenge = challenge, progress = showsProgress, isDark = scheme == .dark, renderer = await SkyRenderer.load()
+            image = await Task.detached { ChallengeCard.draw(challenge, showsProgress: progress, isDark: isDark, renderer: renderer) }.value
         }
         .sheet(item: $outgoing, onDismiss: ExportFolder.clear) { file in ActivitySheet(url: file.url) { outgoing = nil } }
         .onDisappear(perform: ExportFolder.clear)
@@ -185,22 +185,35 @@ private struct ShareChallengeView: View {
 }
 
 enum ChallengeCard {
-    static func draw(_ challenge: Challenge, showsProgress: Bool, isDark: Bool) -> UIImage {
+    static func draw(_ challenge: Challenge, showsProgress: Bool, isDark: Bool, renderer: SkyRenderer? = nil) -> UIImage {
         let size = CGSize(width: 1080, height: 1080)
-        let ink: HorizonInk = isDark ? .night : .day
-        let text = UIColor(hex: isDark ? 0xF5F6F0 : 0x18232C), quiet = UIColor(hex: isDark ? 0xAFBCC5 : 0x52616B)
+        let text = UIColor(hex: 0xF2F5FF), quiet = UIColor(hex: 0xC3CEE2)
         let total = challenge.lastDay - challenge.firstDay + 1
         return RecapRenderer.image(size) { context in
-            context.setFillColor(UIColor(hex: ink.sky).cgColor)
-            context.fill(CGRect(origin: .zero, size: size))
-            let lines = showsProgress ? challenge.checkedDays.count : min(total, 7)
-            HorizonPainter.paint(HorizonGeometry(size: CGSize(width: 1080, height: 500), lines: lines, progress: 0.5, seed: UInt64(truncatingIfNeeded: challenge.firstDay.number)), ink: ink, in: context)
-            var y: CGFloat = 540
-            y += RecapRenderer.draw(challenge.title, RecapRenderer.font(76, .bold), text, at: CGPoint(x: 80, y: y), width: 920, lines: 3) + 14
-            if !challenge.activity.isEmpty { y += RecapRenderer.draw(challenge.activity, RecapRenderer.font(40, .medium), text, at: CGPoint(x: 80, y: y), width: 920, lines: 2) + 14 }
+            RecapRenderer.land(renderer, light: .pure(isDark ? .midnight : .twilight), waterline: 0.46, seconds: 20, in: CGRect(origin: .zero, size: size), context)
+            let dark = UIColor(hex: 0x070B14), colors = [dark.withAlphaComponent(0).cgColor, dark.withAlphaComponent(0.88).cgColor] as CFArray
+            if let gradient = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB), colors: colors, locations: [0, 1]) { context.drawLinearGradient(gradient, start: CGPoint(x: 0, y: 380), end: CGPoint(x: 0, y: 760), options: .drawsAfterEndLocation) }
+            days(challenge, total: total, showsProgress: showsProgress, in: context)
+            var y: CGFloat = 590
+            y += RecapRenderer.draw(challenge.title, RecapRenderer.font(76, .semibold), text, at: CGPoint(x: 80, y: y), width: 920, lines: 3) + 14
+            if !challenge.activity.isEmpty { y += RecapRenderer.draw(challenge.activity, RecapRenderer.font(40, .regular), text, at: CGPoint(x: 80, y: y), width: 920, lines: 2) + 14 }
             let detail = showsProgress ? String(localized: "\(challenge.checkedDays.count) of \(Phrase.days(total)) so far") : Phrase.range(DayRange(challenge.firstDay, challenge.lastDay))
-            RecapRenderer.draw(detail, RecapRenderer.font(40, .medium), quiet, at: CGPoint(x: 80, y: y), width: 920, lines: 1)
+            RecapRenderer.draw(detail, RecapRenderer.font(40, .regular), quiet, at: CGPoint(x: 80, y: y), width: 920, lines: 1)
             RecapRenderer.draw("Afterlife", RecapRenderer.font(30, .semibold), quiet, at: CGPoint(x: 80, y: 1006), width: 920, lines: 1)
+        }
+    }
+
+    /// One place on the arc for each day, and a star on the days that were done.
+    private static func days(_ challenge: Challenge, total: Int, showsProgress: Bool, in context: CGContext) {
+        let shown = min(total, 60), radius = min(22, 420 / CGFloat(shown))
+        for index in 0..<shown {
+            let share = shown == 1 ? 0.5 : Double(index) / Double(shown - 1), angle = Double.pi * (0.94 - 0.88 * share)
+            let point = CGPoint(x: 540 + CGFloat(cos(angle)) * 430, y: 470 - CGFloat(sin(angle)) * 330)
+            if showsProgress && challenge.checkedDays.contains(challenge.firstDay + index) { StarPainter.paint(.milestone, at: point, size: max(9, radius), glow: 0.3, in: context) } else {
+                context.setStrokeColor(UIColor.white.withAlphaComponent(0.55).cgColor)
+                context.setLineWidth(2.5)
+                context.strokeEllipse(in: CGRect(x: point.x - radius * 0.42, y: point.y - radius * 0.42, width: radius * 0.84, height: radius * 0.84))
+            }
         }
     }
 }

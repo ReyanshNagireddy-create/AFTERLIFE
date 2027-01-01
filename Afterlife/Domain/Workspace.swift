@@ -22,10 +22,32 @@ struct Workspace: Codable, Equatable, Sendable {
     var milestones: [Milestone] = []
     var scenarios: [SavedScenario] = []
     var challenges: [Challenge] = []
+    // Added in 2.0
+    var aliases: [AppAlias] = []
+    var intents: [IntentPlan] = []
+    var events: [TimelineEvent] = []
+    var tasks: [SchoolTask] = []
+    var workBlocks: [WorkBlock] = []
+    var routines: [RoutineBlock] = []
 
     init(now: Date) { profile = Profile(now: now) }
 
     init(profile: Profile) { self.profile = profile }
+
+    /// Older backups don't have the 2.0 tables. A missing table is empty; a damaged one still fails.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        func table<T: Decodable>(_ key: CodingKeys) throws -> [T] { try c.decode([T].self, forKey: key) }
+        func newer<T: Decodable>(_ key: CodingKeys) throws -> [T] { try c.decodeIfPresent([T].self, forKey: key) ?? [] }
+        profile = try c.decode(Profile.self, forKey: .profile)
+        goals = try table(.goals); activities = try table(.activities); plan = try table(.plan); series = try table(.series)
+        sessions = try table(.sessions); reflections = try table(.reflections); suggestions = try table(.suggestions)
+        experiments = try table(.experiments); assignments = try table(.assignments); observations = try table(.observations)
+        memories = try table(.memories); assets = try table(.assets); capsules = try table(.capsules); weekNotes = try table(.weekNotes)
+        milestones = try table(.milestones); scenarios = try table(.scenarios); challenges = try table(.challenges)
+        aliases = try newer(.aliases); intents = try newer(.intents); events = try newer(.events)
+        tasks = try newer(.tasks); workBlocks = try newer(.workBlocks); routines = try newer(.routines)
+    }
 }
 
 struct RecordChanges<Value: Record>: Sendable {
@@ -54,13 +76,20 @@ struct ChangeSet: Sendable {
     var milestones = RecordChanges<Milestone>()
     var scenarios = RecordChanges<SavedScenario>()
     var challenges = RecordChanges<Challenge>()
+    var aliases = RecordChanges<AppAlias>()
+    var intents = RecordChanges<IntentPlan>()
+    var events = RecordChanges<TimelineEvent>()
+    var tasks = RecordChanges<SchoolTask>()
+    var workBlocks = RecordChanges<WorkBlock>()
+    var routines = RecordChanges<RoutineBlock>()
 
     var isEmpty: Bool {
         profile.isEmpty && goals.isEmpty && activities.isEmpty && plan.isEmpty && series.isEmpty
             && sessions.isEmpty && reflections.isEmpty && suggestions.isEmpty && experiments.isEmpty
             && assignments.isEmpty && observations.isEmpty && memories.isEmpty && assets.isEmpty
             && capsules.isEmpty && weekNotes.isEmpty && milestones.isEmpty && scenarios.isEmpty
-            && challenges.isEmpty
+            && challenges.isEmpty && aliases.isEmpty && intents.isEmpty && events.isEmpty && tasks.isEmpty
+            && workBlocks.isEmpty && routines.isEmpty
     }
 }
 
@@ -88,6 +117,12 @@ extension Workspace {
         set.milestones = Self.diff(old.milestones, &milestones, now)
         set.scenarios = Self.diff(old.scenarios, &scenarios, now)
         set.challenges = Self.diff(old.challenges, &challenges, now)
+        set.aliases = Self.diff(old.aliases, &aliases, now)
+        set.intents = Self.diff(old.intents, &intents, now)
+        set.events = Self.diff(old.events, &events, now)
+        set.tasks = Self.diff(old.tasks, &tasks, now)
+        set.workBlocks = Self.diff(old.workBlocks, &workBlocks, now)
+        set.routines = Self.diff(old.routines, &routines, now)
         return set
     }
 

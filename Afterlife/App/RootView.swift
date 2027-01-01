@@ -7,7 +7,8 @@ struct RootView: View {
         @Bindable var model = model
         Group {
             switch model.phase {
-            case .loading: Palette.canvas.ignoresSafeArea()
+            // The same picture as the launch screen, so nothing jumps while records load.
+            case .loading: ZStack { Color(.launchBackground); Image(.launchStar) }.ignoresSafeArea().accessibilityHidden(true)
             case .failed: StorageProblemView()
             case .ready:
                 if model.workspace.profile.onboarding == .finished { MainTabs() } else { WelcomeFlow() }
@@ -23,16 +24,19 @@ struct RootView: View {
 
 struct MainTabs: View {
     @Environment(AppModel.self) private var model
+    @State private var coversSession = false
 
     var body: some View {
         @Bindable var model = model
         TabView(selection: $model.tab) {
-            TodayView().tabItem { Label("Today", systemImage: "sun.horizon") }.tag(AppTab.today)
+            TodayView().tabItem { Label("Today", systemImage: "mountain.2") }.tag(AppTab.today)
             InsightsView().tabItem { Label("Insights", systemImage: "chart.bar") }.tag(AppTab.insights)
             FutureView().tabItem { Label("Future", systemImage: "point.topleft.down.to.point.bottomright.curvepath") }.tag(AppTab.future)
             ExperimentsView().tabItem { Label("Experiments", systemImage: "arrow.left.arrow.right") }.tag(AppTab.experiments)
-            MemoriesView().tabItem { Label("Memories", systemImage: "photo.on.rectangle") }.tag(AppTab.memories)
+            MemoriesView().tabItem { Label("Memories", systemImage: "moon.stars") }.tag(AppTab.memories)
         }
+        // The bar is over the landscape on Today, which is always dark.
+        .tint(model.showsNight ? Color(uiColor: UIColor(hex: 0x83E8D6)) : Palette.action)
         .safeAreaInset(edge: .top, spacing: 0) { if model.isSample { SampleBar() } }
         .overlay {
             GeometryReader { space in
@@ -41,9 +45,38 @@ struct MainTabs: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
             }
         }
-        .sheet(item: $model.sheet) { SheetContent(route: $0) }
-        .fullScreenCover(isPresented: $model.showsSession) { SessionScreen() }
+        .sheet(item: Binding(get: { model.sheet.flatMap { $0.fillsScreen ? nil : $0 } }, set: { if $0 == nil, model.sheet?.fillsScreen != true { model.sheet = nil } })) { SheetContent(route: $0) }
+        .fullScreenCover(item: Binding(get: { model.sheet.flatMap { $0.fillsScreen ? $0 : nil } }, set: { if $0 == nil, model.sheet?.fillsScreen == true { model.sheet = nil } })) { SheetContent(route: $0) }
+        .fullScreenCover(isPresented: $coversSession) { SessionCover(isPresented: $coversSession) }
+        .fullScreenCover(isPresented: Binding(get: { model.replayDay != nil }, set: { if !$0 { model.replayDay = nil } })) { ReplayScreen() }
         .onAppear { if model.workspace.openSession != nil { model.showsSession = true } }
+        // The cover itself never slides. The session fades in and out over the same sky.
+        .onChange(of: model.showsSession, initial: true) { _, shows in if shows { withoutAnimation { coversSession = true } } }
+    }
+}
+
+@MainActor private func withoutAnimation(_ change: () -> Void) {
+    var quiet = Transaction()
+    quiet.disablesAnimations = true
+    withTransaction(quiet, change)
+}
+
+/// Lets a session arrive and leave as a change of light instead of a page sliding over the landscape.
+private struct SessionCover: View {
+    @Environment(AppModel.self) private var model
+    @Binding var isPresented: Bool
+    @State private var isIn = false
+
+    var body: some View {
+        SessionScreen().opacity(isIn ? 1 : 0).presentationBackground(.clear)
+            .onChange(of: model.showsSession, initial: true) { _, shows in
+                withAnimation(.easeInOut(duration: 0.4)) { isIn = shows } completion: {
+                    // A session started again during the fade keeps the cover.
+                    guard !model.showsSession else { return }
+                    model.arrivingStar = nil
+                    withoutAnimation { isPresented = false }
+                }
+            }
     }
 }
 
@@ -67,6 +100,13 @@ struct SheetContent: View {
             case .experimentSetup(let id): ExperimentSetup(templateID: id)
             case .challenge(let id): ChallengeSheet(id: id)
             case .invitation(let challenge): InvitationSheet(challenge: challenge)
+            case .startIntent: StartIntentSheet()
+            case .attention: NavigationStack { AttentionSettingsView().toolbar { CloseButton() } }
+            case .shortcutGuide: NavigationStack { ShortcutGuide().toolbar { CloseButton() } }
+            case .sources: NavigationStack { SourcesView().toolbar { CloseButton() } }
+            case .school: NavigationStack { SchoolView().toolbar { CloseButton() } }
+            case .task(let id): TaskEditor(id: id)
+            case .mirror: NavigationStack { MirrorView().toolbar { CloseButton() } }
             }
         }
         .foregroundStyle(Palette.ink)

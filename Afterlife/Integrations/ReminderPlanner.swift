@@ -2,17 +2,22 @@ import Foundation
 
 struct PlannedReminder: Equatable, Sendable, Identifiable {
     enum Kind: Int, Sendable, Comparable {
-        case session, plan, capsule, experiment, planning, recap
+        case intent, session, plan, capsule, experiment, planning, recap
         static func < (a: Kind, b: Kind) -> Bool { a.rawValue < b.rawValue }
         /// Ones the app offers on its own. Timers and planned times were asked for directly.
-        var isProactive: Bool { self != .session && self != .plan }
+        var isProactive: Bool { self != .session && self != .plan && self != .intent }
     }
+    enum Sound: Sendable { case none, system, bell }
     var id: String
     var kind: Kind
     var fire: Date
     var title: String
     var body: String
     var link: URL
+    var sound = Sound.none
+    /// Set for screen-use plans. A button on an older revision does nothing.
+    var planID: UUID?
+    var revision = 0
 }
 
 /// Decides what should be scheduled for the next week. Pure, so the whole schedule can be
@@ -33,9 +38,10 @@ enum ReminderPlanner {
             if left > 0 {
                 direct.append(.init(id: prefix + "session", kind: .session, fire: now.wall.addingTimeInterval(Double(left)),
                                     title: String(localized: "Time’s up"), body: String(localized: "How did it go?"),
-                                    link: DeepLink.session(session.id).url))
+                                    link: DeepLink.session(session.id).url, sound: .system))
             }
         }
+        if let plan = workspace.activeIntent, let reminder = intentReminder(plan, settings: workspace.profile.attention, now: now) { direct.append(reminder) }
         for item in workspace.plan where item.reminder && item.status == .planned && days.contains(item.day) {
             guard let minute = item.minuteOfDay else { continue }
             direct.append(.init(id: prefix + "plan." + item.id.uuidString, kind: .plan, fire: item.day.date(minuteOfDay: minute, in: timeZone),
@@ -81,6 +87,29 @@ enum ReminderPlanner {
                 .filter { seen.insert($0.kind).inserted }.prefix(max(0, settings.dailyCap)).map { $0 }
         }
         return (direct.filter { $0.fire > now.wall } + kept).sorted { ($0.fire, $0.id) < ($1.fire, $1.id) }
+    }
+
+    static func intentID(_ plan: IntentPlan) -> String { prefix + "intent.\(plan.id.uuidString).r\(plan.revision)" }
+
+    /// One reminder for the exact deadline. Names no app, class or reason unless that was allowed.
+    static func intentReminder(_ plan: IntentPlan, settings: AttentionSettings, now: ClockReading) -> PlannedReminder? {
+        guard plan.isActive, plan.cue.kind != .off else { return nil }
+        let left = IntentEngine.remaining(plan, at: now)
+        guard left > 0 else { return nil }
+        // Whole seconds are the finest iOS schedules, so round up rather than ring early.
+        let exact = abs(now.wall.addingTimeInterval(left).timeIntervalSince(plan.deadline)) < 1 ? plan.deadline : now.wall.addingTimeInterval(left)
+        let fire = Date(timeIntervalSinceReferenceDate: exact.timeIntervalSinceReferenceDate.rounded(.up))
+        let minutes = Phrase.minutes((plan.extensions.last.map(\.seconds) ?? plan.originalSeconds) / 60)
+        let body: String = switch plan.cue.kind {
+        case .purposeReminder: settings.showsPurposeOnLockScreen ? String(localized: "You came to: \(settings.purposeTitle(plan.purposeID))") : ""
+        case .briefReflection: String(localized: "Did you get what you came for?")
+        case .nextActivity: settings.nextActivity.isEmpty ? "" : String(localized: "Next: \(settings.nextActivity)")
+        case .bell, .systemSound, .silentBanner, .off: ""
+        }
+        let sound: PlannedReminder.Sound = plan.cue.isSilenced ? .none : plan.cue.kind == .bell ? .bell : plan.cue.kind == .systemSound ? .system : .none
+        return PlannedReminder(id: intentID(plan), kind: .intent, fire: fire,
+                               title: plan.extensions.isEmpty ? String(localized: "Your \(minutes) are up. All done?") : String(localized: "Your extra \(minutes) are up. All done?"),
+                               body: body, link: DeepLink.today(minutes: nil).url, sound: sound, planID: plan.id, revision: plan.revision)
     }
 
     static func isQuiet(_ minute: Int, settings: ReminderSettings) -> Bool {

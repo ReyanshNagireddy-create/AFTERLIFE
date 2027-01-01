@@ -46,6 +46,9 @@ import XCTest
             picture.lifetime = .keepAlways
             add(picture)
             app.activate()
+            // Nothing has a settled place while the app is still zooming open.
+            XCTAssertTrue(app.wait(for: .runningForeground, timeout: 5))
+            Thread.sleep(forTimeInterval: 1.5)
         }
         func toggle(to value: String) {
             for _ in 0..<4 where !element("widgetShowsPlan").isHittable { app.swipeUp(velocity: .slow) }

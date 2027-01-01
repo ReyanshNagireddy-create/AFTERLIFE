@@ -34,11 +34,26 @@ final class AppModel {
     var sheet: SheetRoute?
     var showsSession = false
     var experimentPath: [UUID] = []
+    /// The day Weekly Replay opens on. `nil` when it's closed.
+    var replayDay: LocalDay?
+    var memoriesPlace = MemoriesPlace.sky
+    var memoryPath: [UUID] = []
+    /// Pages that are always dark, so the bar under them is too.
+    var showsNight: Bool { tab == .today || tab == .memories && memoriesPlace == .sky && memoryPath.isEmpty }
+    /// The star that was just added, so it can arrive once.
+    var newestStar: UUID?
+    /// Set while a just-saved star is finding its place on the session screen.
+    var arrivingStar: UUID?
+    var reviewDraft: ReviewDraft?
+    /// The reminder question someone waved away.
+    var hiddenCueQuestion: UUID?
 
     // Today
     var choices: TodayChoices
     private(set) var suggestion: RankedActivity?
     private(set) var suggestionRequest: SuggestionRequest?
+    private var earlierSuggestions: [RankedActivity] = []
+    var canGoBack: Bool { !earlierSuggestions.isEmpty }
     var shownThisRound: Set<String> = []
 
     @ObservationIgnored let services: Services
@@ -50,6 +65,7 @@ final class AppModel {
     @ObservationIgnored private var undoPoint: (before: Workspace, after: Workspace)?
     @ObservationIgnored private var setAside: (workspace: Workspace, store: (any RecordStoring)?, media: MediaStore, damaged: Int)?
     @ObservationIgnored private var pendingLink: URL?
+    @ObservationIgnored private var opening: Task<Void, Never>?
 
     var clock: AppClock { services.clock }
 
@@ -64,7 +80,18 @@ final class AppModel {
 
     // MARK: Lifecycle
 
+    /// Opens the records. Safe to call from a shortcut, a reminder button and the app at once: they
+    /// all wait for the same work.
     func start() async {
+        if phase == .ready { return }
+        if let opening { await opening.value; return }
+        let work = Task { await load() }
+        opening = work
+        await work.value
+        opening = nil
+    }
+
+    private func load() async {
         phase = .loading
         do {
             try services.prepareDirectory()
@@ -110,6 +137,7 @@ final class AppModel {
         let changedDay = day != today
         today = day
         settleSession()
+        settleIntent()
         commit { ws in
             if ws.profile.lastOpenedDay != day {
                 ws.profile.previousOpenedDay = ws.profile.lastOpenedDay
@@ -118,10 +146,12 @@ final class AppModel {
             PlanRoller.roll(&ws, today: day, now: now)
             // Presentation history is only useful for a while.
             ws.suggestions.removeAll { day - $0.day > 90 }
+            ws.expireAttention(today: day)
         }
         if suggestion == nil || changedDay || suggestionRequest?.dayPart != DayPart(now, in: clock.timeZone()) { refreshSuggestion() }
         reminderPermission = await services.notifications.permission()
         screenTime.refresh()
+        await noteDeliveredReminders()
         scheduleSideEffects()
     }
 
@@ -172,6 +202,18 @@ final class AppModel {
                           message: String(localized: "Your phone may be low on storage. Free up some space, then try again. Everything saved earlier is still here."))
     }
 
+    /// Closes whatever covers the tabs, then opens a sheet. Two can't be on screen at once.
+    func go(to route: SheetRoute, tab next: AppTab? = nil) {
+        let isCovered = replayDay != nil || sheet != nil
+        replayDay = nil
+        sheet = nil
+        if let next { tab = next }
+        Task {
+            if isCovered { try? await Task.sleep(for: .milliseconds(600)) }
+            sheet = route
+        }
+    }
+
     func say(_ text: String) { notice = Notice(text: text) }
 
     // MARK: Reminders and widget
@@ -187,6 +229,16 @@ final class AppModel {
             self.services.widget.publish(self.widgetSnapshot())
             await ReminderScheduler.reconcile(planned, with: self.services.notifications)
         }
+    }
+
+    /// Brings reminders up to date right away. Shortcuts and reminder buttons have only a moment.
+    func syncReminders() async {
+        guard !isSample, phase == .ready else { return }
+        sideEffects?.cancel()
+        let planned = ReminderPlanner.plan(workspace, now: clock.read(), timeZone: clock.timeZone())
+        services.widget.publish(widgetSnapshot())
+        await ReminderScheduler.reconcile(planned, with: services.notifications)
+        reminderPermission = await services.notifications.permission()
     }
 
     func widgetSnapshot() -> WidgetSnapshot {
@@ -235,6 +287,26 @@ final class AppModel {
             ws.suggestions.append(event)
         }
     }
+
+    /// Remembers what was on the card, so swiping back can bring it home.
+    func leaveSuggestion() {
+        guard let suggestion else { return }
+        earlierSuggestions.append(suggestion)
+        if earlierSuggestions.count > 12 { earlierSuggestions.removeFirst() }
+    }
+
+    /// Goes back one card. The earlier "another idea" is taken back too, so changing your mind teaches nothing.
+    func previousIdea() {
+        guard let earlier = earlierSuggestions.popLast() else { return }
+        commit { ws in
+            if let last = ws.suggestions.last, last.feedback == nil { ws.suggestions.removeLast() }
+            if let index = ws.suggestions.lastIndex(where: { $0.shownID == earlier.id && $0.feedback == .another }) { ws.suggestions[index].feedback = nil }
+        }
+        shownThisRound.remove(earlier.id)
+        suggestion = earlier
+    }
+
+    func forgetEarlierSuggestions() { earlierSuggestions = [] }
 
     func answerSuggestion(_ feedback: SuggestionFeedback) {
         guard let shown = suggestion else { return }
@@ -288,6 +360,9 @@ final class AppModel {
         notice = nil
         undoPoint = nil
         shownThisRound = []
+        earlierSuggestions = []
+        replayDay = nil
+        newestStar = nil
         choices = TodayChoices(workspace.profile)
     }
 
@@ -339,6 +414,7 @@ final class AppModel {
         } catch { phase = .failed }
         await media.removeAll()
         await services.notifications.removeAll()
+        await services.school.disconnect()
         services.widget.clear()
         screenTime.disconnect()
         ExportFolder.clear()
@@ -418,6 +494,20 @@ struct TodayChoices: Equatable {
     init(_ profile: Profile) { self.init(minutes: profile.defaultMinutes, energy: profile.defaultEnergy, place: profile.defaultPlace) }
 }
 
+/// The four ways to look at what's been kept.
+enum MemoriesPlace: String, CaseIterable, Identifiable {
+    case sky, timeline, photos, recaps
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .sky: String(localized: "Stars")
+        case .timeline: String(localized: "Timeline")
+        case .photos: String(localized: "Photos")
+        case .recaps: String(localized: "Recaps")
+        }
+    }
+}
+
 /// Sheets that can be opened from more than one place.
 enum SheetRoute: Identifiable, Equatable {
     case settings
@@ -435,6 +525,16 @@ enum SheetRoute: Identifiable, Equatable {
     case experimentSetup(String?)
     case challenge(UUID?)
     case invitation(Challenge)
+    case startIntent
+    case attention
+    case shortcutGuide
+    case sources
+    case school
+    case task(UUID?)
+    case mirror
+
+    /// A recap takes the whole screen. Everything else is a sheet.
+    var fillsScreen: Bool { if case .recap = self { true } else { false } }
 
     var id: String {
         switch self {
@@ -453,6 +553,13 @@ enum SheetRoute: Identifiable, Equatable {
         case .experimentSetup(let id): "experiment" + (id ?? "")
         case .challenge(let id): "challenge" + (id?.uuidString ?? "")
         case .invitation(let challenge): "invitation" + challenge.id.uuidString
+        case .startIntent: "startIntent"
+        case .attention: "attention"
+        case .shortcutGuide: "shortcutGuide"
+        case .sources: "sources"
+        case .school: "school"
+        case .task(let id): "task" + (id?.uuidString ?? "")
+        case .mirror: "mirror"
         }
     }
 }

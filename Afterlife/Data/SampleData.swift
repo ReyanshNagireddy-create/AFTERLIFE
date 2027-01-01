@@ -24,7 +24,7 @@ enum SampleData {
 
     static func build(clock: AppClock, media: MediaStore, days: Int, perDay: ClosedRange<Int>, withArt: Bool) async -> Workspace {
         let now = clock.now, today = clock.today, zone = clock.timeZone()
-        var random = SeededGenerator(seed: 2026)
+        var random = SeededGenerator(seed: 2026), names = SeededGenerator(seed: 77)
         let began = (today - days).date(minuteOfDay: 600, in: zone)
         var ws = Workspace(now: began)
         ws.profile.onboarding = .finished
@@ -40,6 +40,7 @@ enum SampleData {
         for goal in ws.goals { AppModel.syncFirstAction(&ws, goal: goal, now: began) }
         ws.milestones = SkillEngine.starterPath(for: photo, now: began) + SkillEngine.starterPath(for: biology, now: began)
         ws.milestones[0].confirmedAt = (today - days + 3).date(minuteOfDay: 900, in: zone)
+        ws.milestones[0].confirmedDay = today - days + 3
         ws.profile.chosenMilestoneID = ws.milestones[1].id
 
         // Activities with a believable lean: short photo work goes well, long evening study less so.
@@ -66,6 +67,8 @@ enum SampleData {
                                             activity: ActivitySnapshot(activityID: activity.id, title: activity.title, minutes: activity.suggestedMinutes, area: activity.area,
                                                                        goalID: goal?.area == activity.area ? goal?.id : nil, steps: activity.steps, doneWhen: activity.doneWhen),
                                             startedAt: start, timeZoneID: zone.identifier, day: day, dayPart: DayPart(start, in: zone), plannedSeconds: activity.suggestedMinutes * 60)
+                // Fixed, so the sample's sky is the same sky every time.
+                session.id = UUID(seededBy: &names)
                 session.status = .awaitingReview
                 session.accumulated = Double(seconds)
                 session.endedAt = start.addingTimeInterval(Double(seconds))
@@ -84,7 +87,8 @@ enum SampleData {
 
         addExperiment(to: &ws, today: today, zone: zone)
         addPlan(to: &ws, today: today, now: now, photo: photo, biology: biology)
-        await addMemories(to: &ws, today: today, now: now, media: media, photo: photo, withArt: withArt)
+        await addMemories(to: &ws, today: today, now: now, media: media, photo: photo, zone: zone, withArt: withArt)
+        addAttention(to: &ws, today: today, now: now, zone: zone, days: days)
         return ws
     }
 
@@ -124,34 +128,40 @@ enum SampleData {
                    PlanItem(day: today, activity: snapshot("catalog.create.choose", photo), order: 1, now: now)]
     }
 
-    private static func addMemories(to ws: inout Workspace, today: LocalDay, now: Date, media: MediaStore, photo: Goal, withArt: Bool) async {
-        let entries: [(Int, String, String, UInt64?)] = [
-            (3, String(localized: "The puddle outside the library"), String(localized: "Waited for the ripples to stop. The whole building was in it."), 31),
-            (8, String(localized: "First frame I’d print"), "", 57),
+    private static func addMemories(to ws: inout Workspace, today: LocalDay, now: Date, media: MediaStore, photo: Goal, zone: TimeZone, withArt: Bool) async {
+        let entries: [(offset: Int, title: String, note: String, art: Art?)] = [
+            (3, String(localized: "The lake before anyone was up"), String(localized: "Waited for the wind to stop. The whole ridge was in the water."), Art(phase: .dawn, width: 1500, height: 1125, waterline: 0.40)),
+            (8, String(localized: "First frame I’d print"), "", Art(phase: .golden, width: 1080, height: 1440, waterline: 0.34)),
             (12, String(localized: "Talked the whole way home with Ana"), String(localized: "Took the long route on purpose."), nil),
-            (19, String(localized: "Rooftop light"), String(localized: "Ten minutes later it was gone."), 83)]
+            (16, String(localized: "Moon over the far shore"), "", Art(phase: .midnight, width: 1200, height: 1200, waterline: 0.30)),
+            (19, String(localized: "Last light on the ridge"), String(localized: "Ten minutes later it was gone."), Art(phase: .twilight, width: 1600, height: 900, waterline: 0.36))]
         for (offset, title, note, art) in entries {
             var asset: MediaAsset?
-            if withArt, let art, let data = artwork(seed: art, night: art == 83) { asset = try? await media.importPhoto(data, now: now) }
+            if withArt, let art, let data = await artwork(art) { asset = try? await media.importPhoto(data, now: now) }
             if let asset { ws.assets.append(asset) }
             var memory = Memory(day: today - offset, title: title, note: note, assetID: asset?.id, goalID: art == nil ? nil : photo.id, now: now)
-            memory.createdAt = now.addingTimeInterval(-Double(offset) * 86_400)
+            memory.createdAt = (today - offset).date(minuteOfDay: art?.phase.minute ?? 16 * 60 + 40, in: zone)
+            // Tied to something finished that day, when there was something of the same kind.
+            memory.sessionID = ws.sessions.last { $0.isMoment && $0.day == today - offset && $0.activity.area == (art == nil ? .friends : .create) }?.id
             ws.memories.append(memory)
         }
         ws.capsules = [TimeCapsule(title: String(localized: "For the end of the project"), note: String(localized: "Look at the first ten photos before you decide it wasn’t worth it."), revealDay: today + 12, now: now)]
     }
 
-    /// Procedural picture in the horizon's own language, so no real photo is needed.
-    static func artwork(seed: UInt64, night: Bool) -> Data? {
-        let size = CGSize(width: 1200, height: 1500)
-        let format = UIGraphicsImageRendererFormat()
-        format.scale = 1
-        format.opaque = true
-        return UIGraphicsImageRenderer(size: size, format: format).jpegData(withCompressionQuality: 0.9) { context in
-            var ink = night ? HorizonInk.night : .day
-            ink.sky = night ? 0x1B2440 : 0xF6D9C0
-            ink.ground = night ? 0x101728 : 0xEBC7A6
-            HorizonPainter.paint(HorizonGeometry(size: size, lines: 14, progress: Double(seed % 10) / 10, seed: seed), ink: ink, in: context.cgContext, paintsSky: true)
-        }
+    struct Art { var phase: SkyPhase; var width: Int; var height: Int; var waterline: Float }
+
+    /// A picture drawn by the app's own landscape, so no real photo is needed.
+    static func artwork(_ art: Art) async -> Data? {
+        let renderer = await SkyRenderer.load(), size = CGSize(width: art.width, height: art.height)
+        if let picture = renderer?.still(SkyShot(configuration: .pure(art.phase), waterline: art.waterline, seconds: Double(art.width)), width: art.width, height: art.height) { return UIImage(cgImage: picture).jpegData(compressionQuality: 0.9) }
+        return RecapRenderer.image(size) { RecapRenderer.land(nil, light: .pure(art.phase), waterline: art.waterline, seconds: 20, in: CGRect(origin: .zero, size: size), $0) }.jpegData(compressionQuality: 0.9)
+    }
+}
+
+private extension UUID {
+    init(seededBy random: inout SeededGenerator) {
+        let a = random.next(), b = random.next()
+        func byte(_ value: UInt64, _ index: Int) -> UInt8 { UInt8(truncatingIfNeeded: value >> (UInt64(index) * 8)) }
+        self.init(uuid: (byte(a, 0), byte(a, 1), byte(a, 2), byte(a, 3), byte(a, 4), byte(a, 5), byte(a, 6), byte(a, 7), byte(b, 0), byte(b, 1), byte(b, 2), byte(b, 3), byte(b, 4), byte(b, 5), byte(b, 6), byte(b, 7)))
     }
 }

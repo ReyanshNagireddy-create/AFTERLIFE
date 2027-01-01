@@ -6,10 +6,10 @@ struct FutureView: View {
     @State private var goalID: UUID?
     @State private var draft: ScenarioPlan?
     @State private var showsMath = false
+    @State private var showsChart = false
     @State private var compared: UUID?
     @State private var savesPlan = false
     @State private var planName = ""
-    @ScaledMetric(relativeTo: .largeTitle) private var heroSize = 60.0
 
     var body: some View {
         let goals = model.workspace.activeGoals
@@ -55,14 +55,8 @@ struct FutureView: View {
         let a = FutureEngine.project(ScenarioPlan(minutes: base.minutes, sessionsPerWeek: base.sessionsPerWeek, followThrough: base.followThrough, startDay: plan.startDay, weeks: plan.weeks, weekdays: base.weekdays))
         let b = FutureEngine.project(plan)
         VStack(alignment: .leading, spacing: 18) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(Phrase.hours(minutes: b.adjustedMinutes)).font(.system(size: heroSize, weight: .bold, design: .rounded)).monospacedDigit().minimumScaleFactor(0.4).lineLimit(1)
-                    .contentTransition(.numericText()).animation(Motion.quick, value: b.adjustedMinutes).accessibilityIdentifier("projectedHours")
-                Text("possible by \(Phrase.fullDate(b.lastDay)) if this plan happened").foregroundStyle(Palette.secondary)
-            }
-            .accessibilityElement(children: .combine)
-            ProjectionChart(first: a, second: b, firstName: other?.name ?? String(localized: "Current plan"), secondName: String(localized: "Adjusted plan"), isChanged: plan != now || other != nil)
-            Picker("Look ahead", selection: edit(\.weeks, plan)) { ForEach(FutureEngine.horizons, id: \.self) { Text("\($0) wk").tag($0).accessibilityLabel(Phrase.weeks($0)) } }.pickerStyle(.segmented)
+            FuturePath(plan: plan, projection: b, logged: logged(goal), tint: goal.area.category)
+            HorizonPicker(plan: plan) { weeks in change(plan) { $0.weeks = weeks } }
             VStack(spacing: 14) {
                 MinuteStepper(title: "Each session", minutes: edit(\.minutes, plan))
                 if plan.weekdays.isEmpty {
@@ -73,6 +67,11 @@ struct FutureView: View {
                 .accessibilityValue(plan.followThrough.formatted(.percent.precision(.fractionLength(0)))).accessibilityIdentifier("followThrough")
                 Slider(value: edit(\.followThrough, plan), in: 0...1, step: 0.05) { Text("Follow-through") }.accessibilityHidden(true)
                 DatePicker("Starting", selection: Binding(get: { plan.startDay.date(minuteOfDay: 720, in: model.clock.timeZone()) }, set: { date in change(plan) { $0.startDay = LocalDay(date, in: model.clock.timeZone()) } }), displayedComponents: .date)
+            }
+            if plan != now || other != nil || showsChart {
+                ProjectionChart(first: a, second: b, firstName: other?.name ?? String(localized: "Current plan"), secondName: String(localized: "Adjusted plan"), isChanged: plan != now || other != nil).transition(.opacity)
+            } else {
+                Button("Show as a chart") { withAnimation(Motion.quick) { showsChart = true } }.buttonStyle(TextButtonStyle())
             }
             DisclosureGroup("Certain days only") {
                 WeekdayPicker(selection: edit(\.weekdays, plan), weekStart: model.weekStart).padding(.top, 8)
@@ -92,6 +91,11 @@ struct FutureView: View {
             }
             saved(goal)
         }
+    }
+
+    /// How many days ago each logged session of the last four weeks was.
+    private func logged(_ goal: Goal) -> [Int] {
+        model.workspace.sessions.filter { $0.isMoment && $0.activity.goalID == goal.id && $0.day > model.today - 28 && $0.day <= model.today }.map { model.today - $0.day }
     }
 
     private func change(_ plan: ScenarioPlan, _ update: (inout ScenarioPlan) -> Void) {
@@ -231,8 +235,8 @@ private struct SkillPath: View {
                     Button { opened = step } label: {
                         HStack(alignment: .top, spacing: 14) {
                             VStack(spacing: 0) {
-                                Image(systemName: step.isMet ? "checkmark.circle.fill" : "circle").font(.title3).foregroundStyle(step.isMet ? Palette.action : Palette.secondary)
-                                if index < steps.count - 1 { Rectangle().fill(step.isMet ? Palette.action : Palette.hairline).frame(width: 2).frame(minHeight: 34) }
+                                Image(systemName: step.isMet ? "star.fill" : "star").font(.title3).foregroundStyle(step.isMet ? Palette.gold : Palette.secondary).accessibilityLabel(step.isMet ? "Reached" : "Not reached yet")
+                                if index < steps.count - 1 { Rectangle().fill(step.isMet ? Palette.gold : Palette.hairline).frame(width: 1.5).frame(minHeight: 34) }
                             }
                             VStack(alignment: .leading, spacing: 3) {
                                 HStack(spacing: 6) {
@@ -411,10 +415,16 @@ private struct Achievements: View {
 private struct RevealSheet: View {
     @Environment(\.dismiss) private var dismiss
     var kind: AchievementKind
-    @State private var lines = 0
+    @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var drawn = 0.0
     var body: some View {
         VStack(spacing: 24) {
-            HorizonView(moments: lines, progress: 0.5, seed: UInt64(kind.title.count) &* 13).frame(height: 240)
+            ZStack {
+                SkyStill(phase: .twilight, waterline: 0.28)
+                SpreadStars(spread: ConstellationEngine.spread(model.workspace, over: DayRange(model.today - 27, model.today)), depth: 0.74, drawn: drawn)
+            }
+            .frame(height: 260).clipped()
             VStack(spacing: 8) {
                 Image(systemName: kind.symbol).font(.title).foregroundStyle(Palette.action).accessibilityHidden(true)
                 Text(kind.title).font(.title2.bold()).multilineTextAlignment(.center)
@@ -424,6 +434,11 @@ private struct RevealSheet: View {
         }
         .padding(.bottom, 24).foregroundStyle(Palette.ink).frame(maxWidth: .infinity, maxHeight: .infinity).background(Palette.canvas.ignoresSafeArea())
         .presentationDetents([.medium, .large])
-        .task { try? await Task.sleep(for: .milliseconds(350)); lines = 5 }
+        .task {
+            guard !reduceMotion else { drawn = 1; return }
+            try? await Task.sleep(for: .milliseconds(350))
+            withAnimation(.easeOut(duration: 1.5)) { drawn = 1 }
+        }
+        .sensoryFeedback(Touch.complete, trigger: drawn > 0)
     }
 }

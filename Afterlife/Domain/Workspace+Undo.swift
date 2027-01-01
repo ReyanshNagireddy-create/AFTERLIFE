@@ -21,6 +21,12 @@ extension Workspace {
         Self.restore(before.milestones, after.milestones, &milestones)
         Self.restore(before.scenarios, after.scenarios, &scenarios)
         Self.restore(before.challenges, after.challenges, &challenges)
+        Self.restore(before.aliases, after.aliases, &aliases)
+        Self.restore(before.intents, after.intents, &intents)
+        Self.restore(before.events, after.events, &events)
+        Self.restore(before.tasks, after.tasks, &tasks)
+        Self.restore(before.workBlocks, after.workBlocks, &workBlocks)
+        Self.restore(before.routines, after.routines, &routines)
     }
 
     private static func restore<T: Record>(_ before: [T], _ after: [T], _ current: inout [T]) {

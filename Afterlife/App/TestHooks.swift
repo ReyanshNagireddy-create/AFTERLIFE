@@ -15,12 +15,17 @@ enum TestHooks {
             services.directory = URL.temporaryDirectory.appending(path: "AfterlifeTestHost")
             services.notifications = SilentNotifications()
             services.widget = NoWidget()
+            services.school = NoSchool()
+            services.calendar = NoCalendar()
         }
         guard let name = environment["AFTERLIFE_TEST_STORE"] else { return }
         let safe = name.filter { $0.isLetter || $0.isNumber || $0 == "-" }
         services.directory = URL.applicationSupportDirectory.appending(path: "AfterlifeTests-\(safe)")
         if environment["AFTERLIFE_RESET"] == "1" { try? FileManager.default.removeItem(at: services.directory) }
         services.seed = { 42 }
+        // Tests never sign in to anything or read a real calendar.
+        services.school = NoSchool()
+        services.calendar = NoCalendar()
         if environment["AFTERLIFE_WIDGET"] != "system" { services.widget = NoWidget() }
         if environment["AFTERLIFE_NOTIFICATIONS"] != "system" { services.notifications = SilentNotifications() }
         let rate = environment["AFTERLIFE_CLOCK_RATE"].flatMap(Double.init) ?? 1

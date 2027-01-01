@@ -33,6 +33,7 @@ import Testing
         #expect(Phrase.percent(try #require(result.b.rate)) == "71.4%")
         #expect(abs(try #require(result.difference) - 21.428_571) < 0.001)
         #expect(Phrase.points(try #require(result.difference)) == "+21.4 percentage points")
+        #expect(Phrase.points(-6.66) == "−6.7 percentage points", "The same minus sign as every other difference")
         #expect(result.recorded == 13 && result.planned == 14 && result.hasEnough)
         #expect(result.missingDays == [plan.filter { $0.condition == .a }[3].day])
     }
